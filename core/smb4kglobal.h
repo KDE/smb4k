@@ -411,13 +411,6 @@ SMB4KCORE_EXPORT const QString findUmountExecutable();
 SMB4KCORE_EXPORT const QString dataLocation();
 
 /**
- * Wait the given @p time until proceeding. This wait function is non-blocking.
- *
- * @param time          The waiting time in msec
- */
-SMB4KCORE_EXPORT void wait(int time);
-
-/**
  * Query the local arp cache and retrieve the MAC address for the given
  * IP address if available.
  *

@@ -18,7 +18,6 @@
 #include <QApplicationStatic>
 #include <QDebug>
 #include <QDirIterator>
-#include <QEventLoop>
 #include <QRecursiveMutex>
 #include <QStandardPaths>
 #include <QTimer>
@@ -470,7 +469,6 @@ SharePtr Smb4KGlobal::findShareByMountPoint(const QString &mountPoint)
         return share;
     }
 
-
     mutex.lock();
 
     for (const SharePtr &s : std::as_const(p->mountedSharesList)) {
@@ -778,13 +776,6 @@ const QString Smb4KGlobal::findUmountExecutable()
 const QString Smb4KGlobal::dataLocation()
 {
     return QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation) + QDir::separator() + QStringLiteral("smb4k");
-}
-
-void Smb4KGlobal::wait(int time)
-{
-    QEventLoop loop;
-    QTimer::singleShot(time, &loop, &QEventLoop::quit);
-    loop.exec();
 }
 
 const QString Smb4KGlobal::findMacAddress(const QString &ipAddress)
