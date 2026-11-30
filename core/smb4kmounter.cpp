@@ -56,17 +56,22 @@ class Smb4KMounterPrivate
 public:
     int remountTimeout;
     int remountAttempts;
-    int timerId;
+    int standardTimerId;
+    int mountTimerId;
     int checkTimeout;
     QList<SharePtr> newlyMounted;
     QList<SharePtr> newlyUnmounted;
-    QList<SharePtr> retries;
     QList<SharePtr> remounts;
+    QList<SharePtr> retries;
     bool detectAllShares;
     bool longActionRunning;
     QStorageInfo storageInfo;
     QUdpSocket udpSocket;
     QTcpSocket tcpSocket;
+    QList<SharePtr> mountQueue;
+    int wakeOnLanWaitingTime;
+    SharePtr shareToBeMounted;
+    bool wakeOnLanStarted;
 };
 
 class Smb4KMounterStatic
@@ -86,16 +91,21 @@ Smb4KMounter::Smb4KMounter(QObject *parent)
 {
     setAutoDelete(false);
 
-    d->timerId = -1;
+    d->standardTimerId = -1;
+    d->mountTimerId = -1;
     d->remountTimeout = 0;
     d->remountAttempts = 0;
     d->checkTimeout = 0;
     d->longActionRunning = false;
     d->detectAllShares = Smb4KMountSettings::detectAllShares();
+    d->wakeOnLanWaitingTime = 0;
+    d->wakeOnLanStarted = false;
 
     connect(Smb4KProfileManager::self(), &Smb4KProfileManager::aboutToChangeProfile, this, &Smb4KMounter::slotAboutToChangeProfile);
     connect(Smb4KProfileManager::self(), &Smb4KProfileManager::activeProfileChanged, this, &Smb4KMounter::slotActiveProfileChanged);
-    connect(Smb4KCredentialsManager::self(), &Smb4KCredentialsManager::credentialsUpdated, this, &Smb4KMounter::slotCredentialsUpdated);
+
+    connect(Smb4KCredentialsManager::self(), &Smb4KCredentialsManager::loginCredentialsRead, this, &Smb4KMounter::slotStartMountProcess);
+    connect(Smb4KCredentialsManager::self(), &Smb4KCredentialsManager::loginCredentialsUpdated, this, &Smb4KMounter::slotLoginCredentialsUpdated);
     connect(Smb4KMountSettings::self(), &Smb4KMountSettings::configChanged, this, &Smb4KMounter::slotConfigChanged);
 
     connect(Smb4KSystemInterface::self(), &Smb4KSystemInterface::onlineStateChanged, this, &Smb4KMounter::slotOnlineStateChanged);
@@ -115,8 +125,8 @@ Smb4KMounter::~Smb4KMounter()
         d->newlyUnmounted.takeFirst().clear();
     }
 
-    while (!d->retries.isEmpty()) {
-        d->retries.takeFirst().clear();
+    while (!d->mountQueue.isEmpty()) {
+        d->mountQueue.takeFirst().clear();
     }
 
     while (!d->remounts.isEmpty()) {
@@ -204,8 +214,6 @@ void Smb4KMounter::triggerRemounts(bool fillList)
 
 void Smb4KMounter::mountShare(const SharePtr &share)
 {
-    Q_ASSERT(share);
-
     if (!share) {
         return;
     }
@@ -225,122 +233,28 @@ void Smb4KMounter::mountShare(const SharePtr &share)
         return;
     }
 
-    // Wake-On-LAN: Wake the host up before mounting any shares
-    if (Smb4KSettings::enableWakeOnLAN()) {
-        CustomSettingsPtr customSettings = Smb4KCustomSettingsManager::self()->findCustomSettings(share->url().resolved(QUrl(QStringLiteral(".."))));
+    d->mountQueue << share;
 
-        if (customSettings && customSettings->wakeOnLanSendBeforeMount()) {
-            Q_EMIT aboutToStart(WakeUp);
-
-            QHostAddress address;
-
-            // Use the host's IP address directly from the share object.
-            if (share->hasHostIpAddress()) {
-                address.setAddress(share->hostIpAddress());
-            } else {
-                address.setAddress(QStringLiteral("255.255.255.255"));
-            }
-
-            // Magic Wake-On-LAN sequence
-            QByteArray sequence = wakeOnLanMagicSequence(customSettings->macAddress());
-
-            d->udpSocket.writeDatagram(sequence, address, 9);
-
-            // Wait the defined time
-            wait(1000 * Smb4KSettings::wakeOnLANWaitingTime());
-
-            Q_EMIT finished(WakeUp);
-        }
+    if (d->mountTimerId == -1) {
+        d->mountTimerId = startTimer(timeoutIncrement);
     }
-
-    Smb4KCredentialsManager::self()->readLoginCredentials(share);
-
-    QVariantMap mountArguments;
-    int fileDescriptor = -1;
-
-    if (!fillMountActionArgs(share, &fileDescriptor, mountArguments)) {
-        if (fileDescriptor >= 0) {
-            close(fileDescriptor);
-        }
-        return;
-    }
-
-    KAuth::Action mountAction(QStringLiteral("org.kde.smb4k.mounthelper.mount"));
-    mountAction.setHelperId(QStringLiteral("org.kde.smb4k.mounthelper"));
-    mountAction.setArguments(mountArguments);
-
-    KAuth::ExecuteJob *job = mountAction.execute();
-    addSubjob(job);
-
-    Q_EMIT aboutToStart(MountShare);
-
-    if (job->exec()) {
-        QString errorMsg = job->data().value(QStringLiteral("mh_error_message")).toString();
-
-        if (!errorMsg.isEmpty()) {
-#if defined(Q_OS_LINUX)
-            if (errorMsg.contains(QStringLiteral("mount error 13")) || errorMsg.contains(QStringLiteral("mount error(13)")) /* authentication error */) {
-                d->retries << share;
-                Q_EMIT requestCredentials(share);
-            } else if (errorMsg.contains(QStringLiteral("Unable to find suitable address."))) {
-                // Swallow this
-            } else {
-                Smb4KNotification::mountingFailed(share, errorMsg);
-            }
-#elif defined(Q_OS_FREEBSD) || defined(Q_OS_NETBSD)
-            if (errorMsg.contains(QStringLiteral("Authentication error")) || errorMsg.contains(QStringLiteral("Permission denied"))) {
-                d->retries << share;
-                Q_EMIT requestCredentials(share);
-            } else {
-                Smb4KNotification::mountingFailed(share, errorMsg);
-            }
-#else
-            qWarning() << "Smb4KMounter::slotMountJobFinished(): Error handling not implemented!";
-            Smb4KNotification::mountingFailed(share, errorMsg);
-#endif
-        }
-    } else {
-        Smb4KNotification::actionFailed(job->error(), job->errorString());
-    }
-
-    if (fileDescriptor >= 0) {
-        close(fileDescriptor);
-    }
-
-    removeSubjob(job);
-
-    Q_EMIT finished(MountShare);
 }
 
 void Smb4KMounter::mountShares(const QList<SharePtr> &shares)
 {
+    if (shares.isEmpty()) {
+        return;
+    }
+
     d->longActionRunning = true;
 
     for (const SharePtr &share : shares) {
         mountShare(share);
     }
-
-    d->longActionRunning = false;
-
-    if (Smb4KSystemInterface::self()->initialImportDone()) {
-        if (d->newlyMounted.size() > 1) {
-            Smb4KNotification::sharesMounted(d->newlyMounted.size());
-        } else {
-            if (d->newlyMounted.size() == 1) {
-                Smb4KNotification::shareMounted(d->newlyMounted.first());
-            }
-        }
-    }
-
-    while (!d->newlyMounted.isEmpty()) {
-        d->newlyMounted.takeFirst().clear();
-    }
 }
 
 void Smb4KMounter::unmountShare(const SharePtr &share, bool silent)
 {
-    Q_ASSERT(share);
-
     if (!share || share->isForeign()) {
         return;
     }
@@ -456,35 +370,90 @@ void Smb4KMounter::saveSharesForRemount()
 
 void Smb4KMounter::timerEvent(QTimerEvent *event)
 {
-    Q_UNUSED(event);
-
-    d->remountTimeout += timeoutIncrement;
-    d->checkTimeout += timeoutIncrement;
-
-    if (isRunning() || !Smb4KSystemInterface::self()->isOnline()) {
-        return;
-    }
-
-    // Try to remount shares
-    if (d->remountAttempts < Smb4KMountSettings::remountAttempts() && Smb4KSystemInterface::self()->initialImportDone()) {
-        if (d->remountAttempts == 0) {
-            triggerRemounts(true);
+    if (event->timerId() == d->mountTimerId) {
+        if (d->shareToBeMounted) {
+            return;
         }
 
-        if ((60000 * Smb4KMountSettings::remountInterval()) < d->remountTimeout) {
-            triggerRemounts(false);
-            d->remountTimeout = 0;
-        }
-    }
+        // FIXME: For the same server only wake it up once.
 
-    // Check the size, accessibility, etc. of the shares
-    if (d->checkTimeout >= 2500) {
-        for (const SharePtr &share : mountedSharesList()) {
-            checkMountedShare(share);
-            Q_EMIT updated(share);
+        if (Smb4KSettings::enableWakeOnLAN()) {
+            if (!d->wakeOnLanStarted) {
+                SharePtr share = d->mountQueue.first();
+                QUrl serverUrl = share->url().adjusted(QUrl::RemoveUserInfo | QUrl::RemovePath | QUrl::RemovePort | QUrl::StripTrailingSlash);
+                CustomSettingsPtr customSettings = Smb4KCustomSettingsManager::self()->findCustomSettings(serverUrl);
+
+                if (customSettings && customSettings->wakeOnLanSendBeforeMount()) {
+                    Q_EMIT aboutToStart(WakeUp);
+
+                    QHostAddress address;
+
+                    // Use the host's IP address directly from the share object.
+                    if (share->hasHostIpAddress()) {
+                        address.setAddress(share->hostIpAddress());
+                    } else {
+                        address.setAddress(QStringLiteral("255.255.255.255"));
+                    }
+
+                    // Magic Wake-On-LAN sequence
+                    QByteArray sequence = wakeOnLanMagicSequence(customSettings->macAddress());
+
+                    d->udpSocket.writeDatagram(sequence, address, 9);
+                    d->wakeOnLanStarted = true;
+
+                    return;
+                }
+            } else {
+                d->wakeOnLanWaitingTime += timeoutIncrement;
+
+                if (d->wakeOnLanWaitingTime < (1000 * Smb4KSettings::wakeOnLANWaitingTime())) {
+                    return;
+                }
+
+                d->wakeOnLanWaitingTime = 0;
+                d->wakeOnLanStarted = false;
+                Q_EMIT finished(WakeUp);
+            }
         }
 
-        d->checkTimeout = 0;
+        d->shareToBeMounted = d->mountQueue.takeFirst();
+
+        // If the URL already contains credentials, do not read them from the
+        // secure storage (again), but start the mount process directly.
+        if (!d->shareToBeMounted->url().userName().isEmpty()) {
+            slotStartMountProcess(d->shareToBeMounted->url());
+        } else {
+            Smb4KCredentialsManager::self()->readLoginCredentials(d->shareToBeMounted);
+        }
+    } else if (event->timerId() == d->standardTimerId) {
+        d->remountTimeout += timeoutIncrement;
+        d->checkTimeout += timeoutIncrement;
+
+        if (isRunning() || !Smb4KSystemInterface::self()->isOnline()) {
+            return;
+        }
+
+        // Try to remount shares
+        if (d->remountAttempts < Smb4KMountSettings::remountAttempts() && Smb4KSystemInterface::self()->initialImportDone()) {
+            if (d->remountAttempts == 0) {
+                triggerRemounts(true);
+            }
+
+            if ((60000 * Smb4KMountSettings::remountInterval()) < d->remountTimeout) {
+                triggerRemounts(false);
+                d->remountTimeout = 0;
+            }
+        }
+
+        // Check the size, accessibility, etc. of the shares
+        if (d->checkTimeout >= 2500) {
+            for (const SharePtr &share : mountedSharesList()) {
+                checkMountedShare(share);
+                Q_EMIT updated(share);
+            }
+
+            d->checkTimeout = 0;
+        }
     }
 }
 
@@ -1153,8 +1122,8 @@ SharePtr Smb4KMounter::createMountedShare(const QString &mountPoint) const
 
 void Smb4KMounter::slotStartJobs()
 {
-    if (d->timerId == -1) {
-        d->timerId = startTimer(timeoutIncrement);
+    if (d->standardTimerId == -1) {
+        d->standardTimerId = startTimer(timeoutIncrement);
     }
 }
 
@@ -1203,7 +1172,7 @@ void Smb4KMounter::slotActiveProfileChanged(const QString &newProfile)
     Q_UNUSED(newProfile);
 
     // Stop the timer.
-    killTimer(d->timerId);
+    killTimer(d->standardTimerId);
 
     abort();
 
@@ -1213,8 +1182,8 @@ void Smb4KMounter::slotActiveProfileChanged(const QString &newProfile)
     }
 
     // Clear all retries.
-    while (!d->retries.isEmpty()) {
-        d->retries.takeFirst().clear();
+    while (!d->mountQueue.isEmpty()) {
+        d->mountQueue.takeFirst().clear();
     }
 
     // Unmount all shares
@@ -1225,7 +1194,7 @@ void Smb4KMounter::slotActiveProfileChanged(const QString &newProfile)
     d->remountAttempts = 0;
 
     // Restart the timer
-    d->timerId = startTimer(timeoutIncrement);
+    d->standardTimerId = startTimer(timeoutIncrement);
 }
 
 void Smb4KMounter::slotConfigChanged()
@@ -1266,28 +1235,130 @@ void Smb4KMounter::slotConfigChanged()
     }
 }
 
-void Smb4KMounter::slotCredentialsUpdated(const QUrl &url)
+void Smb4KMounter::slotLoginCredentialsUpdated(const QUrl &url)
 {
-    if (!url.isEmpty() && !d->retries.isEmpty()) {
-        for (int i = 0; i < d->retries.size(); i++) {
-            QUrl parentUrl = d->retries[i]->url().resolved(QUrl(QStringLiteral(".."))).adjusted(QUrl::StripTrailingSlash);
+    if (!url.isValid() || url.isEmpty() || d->retries.isEmpty()) {
+        return;
+    }
 
-            if (QString::compare(d->retries[i]->url().toString(QUrl::RemoveUserInfo | QUrl::RemovePort),
-                                 url.toString(QUrl::RemoveUserInfo | QUrl::RemovePort),
-                                 Qt::CaseInsensitive)
-                    == 0
-                || QString::compare(parentUrl.toString(QUrl::RemoveUserInfo | QUrl::RemovePort),
-                                    url.toString(QUrl::RemoveUserInfo | QUrl::RemovePort),
-                                    Qt::CaseInsensitive)
-                    == 0) {
-                SharePtr share = d->retries.takeAt(i);
-                share->setUserName(url.userName());
-                share->setPassword(url.password());
+    // Get the share from the queue
+    SharePtr share;
 
-                mountShare(share);
-            }
+    for (int i = 0; i < d->retries.size(); i++) {
+        if (url.matches(d->retries.at(i)->url(), QUrl::RemoveUserInfo | QUrl::RemovePort)) {
+            share = d->retries.takeAt(i);
+
+            // NOTE: Actually, with the current implementation, setting the
+            // credentials here is not necessary, because they are read
+            // anyway (see mountShare()). However, we set them here anyway
+            // for the case we change the implemenation in the future.
+            QUrl tempUrl = share->url();
+            tempUrl.setUserInfo(url.userInfo());
+
+            share->setUrl(tempUrl);
+            break;
         }
     }
+
+    if (!share) {
+        return;
+    }
+
+    // Initialize a new mount attempt
+    QTimer::singleShot(50, [&]() {
+        mountShare(share);
+    });
+}
+
+void Smb4KMounter::slotStartMountProcess(const QUrl &url)
+{
+    if (!url.isValid() || url.isEmpty()) {
+        return;
+    }
+
+    if (!d->shareToBeMounted || !d->shareToBeMounted->url().matches(url, QUrl::RemoveUserInfo)) {
+        return;
+    }
+
+    QVariantMap mountArguments;
+    int fileDescriptor = -1;
+
+    if (!fillMountActionArgs(d->shareToBeMounted, &fileDescriptor, mountArguments)) {
+        if (fileDescriptor >= 0) {
+            close(fileDescriptor);
+        }
+        return;
+    }
+
+    KAuth::Action mountAction(QStringLiteral("org.kde.smb4k.mounthelper.mount"));
+    mountAction.setHelperId(QStringLiteral("org.kde.smb4k.mounthelper"));
+    mountAction.setArguments(mountArguments);
+
+    KAuth::ExecuteJob *job = mountAction.execute();
+    addSubjob(job);
+
+    Q_EMIT aboutToStart(MountShare);
+
+    if (job->exec()) {
+        QString errorMsg = job->data().value(QStringLiteral("mh_error_message")).toString();
+
+        if (!errorMsg.isEmpty()) {
+#if defined(Q_OS_LINUX)
+            if (errorMsg.contains(QStringLiteral("mount error 13")) || errorMsg.contains(QStringLiteral("mount error(13)")) /* authentication error */) {
+                d->retries << d->shareToBeMounted;
+                Q_EMIT requestLoginCredentials(d->shareToBeMounted);
+            } else if (errorMsg.contains(QStringLiteral("Unable to find suitable address."))) {
+                // Swallow this
+            } else {
+                Smb4KNotification::mountingFailed(d->shareToBeMounted, errorMsg);
+            }
+#elif defined(Q_OS_FREEBSD) || defined(Q_OS_NETBSD)
+            if (errorMsg.contains(QStringLiteral("Authentication error")) || errorMsg.contains(QStringLiteral("Permission denied"))) {
+                d->retries << d->shareToBeMountedW;
+                Q_EMIT requestLoginCredentials(d->shareToBeMounted));
+            } else {
+                Smb4KNotification::mountingFailed(d->shareToBeMounted, errorMsg);
+            }
+#else
+            qWarning() << "Smb4KMounter::slotMountJobFinished(): Error handling not implemented!";
+            Smb4KNotification::mountingFailed(d->shareToBeMounted, errorMsg);
+#endif
+        }
+    } else {
+        Smb4KNotification::actionFailed(job->error(), job->errorString());
+    }
+
+    if (fileDescriptor >= 0) {
+        close(fileDescriptor);
+    }
+
+    removeSubjob(job);
+    d->shareToBeMounted.clear();
+
+    if (d->mountQueue.isEmpty()) {
+        killTimer(d->mountTimerId);
+        d->mountTimerId = -1;
+
+        if (d->longActionRunning) {
+            d->longActionRunning = false;
+        }
+
+        if (Smb4KSystemInterface::self()->initialImportDone()) {
+            if (d->newlyMounted.size() > 1) {
+                Smb4KNotification::sharesMounted(d->newlyMounted.size());
+            } else {
+                if (d->newlyMounted.size() == 1) {
+                    Smb4KNotification::shareMounted(d->newlyMounted.first());
+                }
+            }
+        }
+
+        while (!d->newlyMounted.isEmpty()) {
+            d->newlyMounted.takeFirst().clear();
+        }
+    }
+
+    Q_EMIT finished(MountShare);
 }
 
 void Smb4KMounter::slotShareMounted(const QString &mountPoint)

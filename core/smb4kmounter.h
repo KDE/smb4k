@@ -174,7 +174,7 @@ Q_SIGNALS:
      * @param share             The share for which the credentials
      *                          are requested
      */
-    void requestCredentials(const SharePtr &share);
+    void requestLoginCredentials(const SharePtr &share);
 
 protected:
     /**
@@ -226,7 +226,17 @@ protected Q_SLOTS:
      * @param url       The URL of the network item whose credentials were
      *                  updated
      */
-    void slotCredentialsUpdated(const QUrl &url);
+    void slotLoginCredentialsUpdated(const QUrl &url);
+
+    /**
+     * Called when either the credentials for a certain share with URL
+     * @url were read from the secure storage or when they are already
+     * provided in the URL. This slot extracts the login credentials
+     * from the URL and  and starts the mount process.
+     *
+     * @param url       The URL of the network item
+     */
+    void slotStartMountProcess(const QUrl &url);
 
     /**
      * This slot is called when a share was mounted. It takes the
