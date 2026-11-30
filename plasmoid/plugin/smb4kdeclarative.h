@@ -414,7 +414,7 @@ protected Q_SLOTS:
      *
      * @param networkItem         The network item
      */
-    void slotCredentialsRequested(const NetworkItemPtr &networkItem);
+    void slotLoginCredentialsRequested(const NetworkItemPtr &networkItem);
 
 private:
     const QScopedPointer<Smb4KDeclarativePrivate> d;

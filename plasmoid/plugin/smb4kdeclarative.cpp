@@ -71,12 +71,12 @@ Smb4KDeclarative::Smb4KDeclarative(QObject *parent)
     connect(Smb4KClient::self(), &Smb4KClient::shares, this, &Smb4KDeclarative::slotSharesListChanged);
     connect(Smb4KClient::self(), &Smb4KClient::aboutToStart, this, &Smb4KDeclarative::busy);
     connect(Smb4KClient::self(), &Smb4KClient::finished, this, &Smb4KDeclarative::idle);
-    connect(Smb4KClient::self(), &Smb4KClient::requestCredentials, this, &Smb4KDeclarative::slotCredentialsRequested);
+    connect(Smb4KClient::self(), &Smb4KClient::requestLoginCredentials, this, &Smb4KDeclarative::slotLoginCredentialsRequested);
 
     connect(Smb4KMounter::self(), &Smb4KMounter::mountedSharesListChanged, this, &Smb4KDeclarative::slotMountedSharesListChanged);
     connect(Smb4KMounter::self(), &Smb4KMounter::aboutToStart, this, &Smb4KDeclarative::busy);
     connect(Smb4KMounter::self(), &Smb4KMounter::finished, this, &Smb4KDeclarative::idle);
-    connect(Smb4KMounter::self(), &Smb4KMounter::requestCredentials, this, &Smb4KDeclarative::slotCredentialsRequested);
+    connect(Smb4KMounter::self(), &Smb4KMounter::requestLoginCredentials, this, &Smb4KDeclarative::slotLoginCredentialsRequested);
 
     connect(Smb4KBookmarkHandler::self(), &Smb4KBookmarkHandler::updated, this, &Smb4KDeclarative::slotBookmarksListChanged);
 
@@ -295,7 +295,7 @@ void Smb4KDeclarative::mountBookmark(Smb4KBookmarkObject *object)
 
 void Smb4KDeclarative::unmount(Smb4KNetworkObject *object)
 {
-    if (object && object->type()) {
+    if (object && object->type() == Smb4KNetworkObject::Share) {
         if (object->mountPoint().isValid()) {
             SharePtr share = Smb4KGlobal::findShareByMountPoint(object->mountPoint().path());
 
@@ -662,7 +662,7 @@ void Smb4KDeclarative::slotProfileUsageChanged(bool /*use*/)
     Q_EMIT profileUsageChanged();
 }
 
-void Smb4KDeclarative::slotCredentialsRequested(const NetworkItemPtr &networkItem)
+void Smb4KDeclarative::slotLoginCredentialsRequested(const NetworkItemPtr &networkItem)
 {
     d->requestQueue.append(networkItem);
 
