@@ -1,7 +1,7 @@
 /*
     This class provides the credentials manager used by Smb4K
 
-    SPDX-FileCopyrightText: 2024-2025 Alexander Reinholdt <alexander.reinholdt@kdemail.net>
+    SPDX-FileCopyrightText: 2024-2026 Alexander Reinholdt <alexander.reinholdt@kdemail.net>
     SPDX-License-Identifier: GPL-2.0-or-later
 */
 
@@ -14,6 +14,9 @@
 
 // Qt includes
 #include <QObject>
+
+// QtKeychain include
+#include <qt6keychain/keychain.h>
 
 // forward declarations
 class Smb4KCredentialsManagerPrivate;
@@ -28,6 +31,31 @@ class Smb4KCredentialsManagerPrivate;
 class SMB4KCORE_EXPORT Smb4KCredentialsManager : public QObject
 {
     Q_OBJECT
+
+    friend class Smb4KCredentialsManagerPrivate;
+
+    enum Task {
+        ReadCredentials,
+        ReadDefaultCredentials,
+        WriteCredentials,
+        WriteDefaultCredentials,
+        DeleteCredentials,
+        NoTask
+    };
+
+    class Item {
+    public:
+        QString key;
+        NetworkItemPtr networkItem = NetworkItemPtr::create();
+        int task = NoTask;
+        int retries = 0;
+        void clear() {
+            key.clear();
+            networkItem = NetworkItemPtr::create();
+            task = NoTask;
+            retries = 0;
+        }
+    };
 
 public:
     /**
@@ -46,15 +74,14 @@ public:
     static Smb4KCredentialsManager *self();
 
     /**
-     * Read the login credentials for the given @p networkItem from
-     * the secure storage.
+     * Start reading the login credentials for the given @p networkItem
+     * from the secure storage. You have to connect to the
+     * @see credentialsRead() signal to retrieve the credentials.
      *
      * @param networkItem   The network item for which the login
      *                      credentials should be read.
-     *
-     * @returns TRUE if reading from the secure storage was successful.
      */
-    bool readLoginCredentials(const NetworkItemPtr &networkItem);
+    void readLoginCredentials(const NetworkItemPtr &networkItem);
 
     /**
      * Write the login credentials for the given @p networkItem to the
@@ -62,42 +89,24 @@ public:
      *
      * @param networkItem   The network item for which the login
      *                      credentials should be saved.
-     *
-     * @returns TRUE if writing to the secure storage was successful.
      */
-    bool writeLoginCredentials(const NetworkItemPtr &networkItem);
+    void writeLoginCredentials(const NetworkItemPtr &networkItem);
 
     /**
-     * Read the default login @p credentials for the currently active
+     * Read the default login credentials for the currently active
      * profile from the secure storage.
-     *
-     * @param username      The default username
-     *
-     * @param password      The default password
-     *
-     * @returns TRUE if reading from the secure storage was successful.
      */
-    bool readDefaultLoginCredentials(QString *username, QString *password);
+    void readDefaultLoginCredentials();
 
     /**
      * Write the default login credentials for the currently active
      * profile to the secure storage.
      *
-     * @param username      The default username
+     * @param userName      The default user name
      *
      * @param password      The default password
-     *
-     * @returns TRUE if writing to the secure storage was successful.
      */
-    bool writeDefaultLoginCredentials(const QString &username, const QString &password);
-
-    /**
-     * This function returns TRUE if default credentials are defined and
-     * FALSE otherwise.
-     *
-     * @returns TRUE if default credentials are defined.
-     */
-    bool hasDefaultCredentials() const;
+    void writeDefaultLoginCredentials(const QString &userName, const QString &password);
 
 Q_SIGNALS:
     /**
@@ -105,47 +114,68 @@ Q_SIGNALS:
      *
      * @param QUrl          The URL for which the credentials were updated/added
      */
-    void credentialsUpdated(const QUrl &url);
+    void loginCredentialsUpdated(const QUrl &url);
+
+    /**
+     * This signal is emitted when the credentials for @p url were read.
+     *
+     * @param url           The URL for which the credentials were read
+     */
+    void loginCredentialsRead(const QUrl &url);
+
+    /**
+     * This signal is emitted when the function readDefaultLoginCredentials()
+     * was called.
+     *
+     * @param userName      The default user name
+     *
+     * @param password      The default password
+     */
+    void defaultLoginCredentialsRead(const QString &userName, const QString &password);
+
+protected Q_SLOTS:
+    /**
+     * This slot is called when credentials have been read.
+     *
+     * @param job           The read job
+     */
+    void slotLoginCredentialsRead(QKeychain::Job *job);
+
+    /**
+     * This slot is called when the credentials have been written.
+     *
+     * @param job           The write job
+     */
+    void slotLoginCredentialsWritten(QKeychain::Job *job);
+
+    /**
+     * This slot is called when the credentials have been deleted.
+     *
+     * @param job           The delete job
+     */
+    void slotLoginCredentialsDeleted(QKeychain::Job *job);
 
 private:
     /**
      * Read login credentials from the secure storage.
      *
-     * @param key           The key
-     *
-     * @param credentials   The credentials
-     *
-     * @returns QKeychain::NoError if everything worked out fine or an
-     * error code if something went wrong.
+     * @param item          The item
      */
-    int read(const QString &key, QString *credentials) const;
+    void read(const Item &item) const;
 
     /**
      * Write the login credentials to the secure storage.
      *
-     * @param key           The key
-     *
-     * @param credentials   The credentials
-     *
-     * @returns QKeychain::NoError if everything worked out fine or an
-     * error code if something went wrong.
+     * @param item          The item
      */
-    int write(const QString &key, const QString &credentials) const;
+    void write(const Item &item) const;
 
     /**
      * Delete the login credentials from the secure storage.
      *
-     * @param key           The key
-     *
-     * @returns QKeychain::NoError if everything worked out fine or an
-     * error code if something went wrong.
+     * @param item          The item
      */
-    int remove(const QString &key);
-
-    /**
-     * This function migrates the old credentials.
-     */
-    void migrate();
+    void remove(const Item &item);
 
     /**
      * Pointer to the Smb4KWalletManagerPrivate class

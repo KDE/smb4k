@@ -1,7 +1,7 @@
 /*
     This class provides the credentials manager used by Smb4K
 
-    SPDX-FileCopyrightText: 2024-2025 Alexander Reinholdt <alexander.reinholdt@kdemail.net>
+    SPDX-FileCopyrightText: 2024-2026 Alexander Reinholdt <alexander.reinholdt@kdemail.net>
     SPDX-License-Identifier: GPL-2.0-or-later
 */
 
@@ -14,16 +14,7 @@
 // Qt includes
 #include <QApplicationStatic>
 #include <QDebug>
-#include <QEventLoop>
-
-// QtKeychain include
-#include <qt6keychain/keychain.h>
-
-// KDE & Qt includes for migrate() function
-#include <KLocalizedString>
-#include <KMessageBox>
-#include <KWallet>
-#include <QApplication>
+#include <QTimer>
 
 class Smb4KCredentialsManagerStatic
 {
@@ -33,6 +24,9 @@ public:
 
 class Smb4KCredentialsManagerPrivate
 {
+public:
+    QList<Smb4KCredentialsManager::Item> queue;
+    Smb4KCredentialsManager::Item currentReadItem;
 };
 
 Q_APPLICATION_STATIC(Smb4KCredentialsManagerStatic, p);
@@ -41,8 +35,6 @@ Smb4KCredentialsManager::Smb4KCredentialsManager(QObject *parent)
     : QObject(parent)
     , d(new Smb4KCredentialsManagerPrivate)
 {
-    // For backward compatibility. Remove in the future again.
-    migrate();
 }
 
 Smb4KCredentialsManager::~Smb4KCredentialsManager() noexcept
@@ -54,346 +46,331 @@ Smb4KCredentialsManager *Smb4KCredentialsManager::self()
     return &p->instance;
 }
 
-bool Smb4KCredentialsManager::readLoginCredentials(const NetworkItemPtr &networkItem)
+void Smb4KCredentialsManager::readLoginCredentials(const NetworkItemPtr &networkItem)
 {
     Q_ASSERT(networkItem);
-    bool success = false;
 
-    if (networkItem) {
-        QString credentials;
-
-        switch (networkItem->type()) {
-        case Host: {
-            QString key = networkItem->url().toString(QUrl::RemoveUserInfo | QUrl::RemovePort);
-
-            int returnCode = read(key, &credentials);
-
-            if (returnCode == QKeychain::EntryNotFound) {
-                key = QStringLiteral("DEFAULT::") + Smb4KProfileManager::self()->activeProfile();
-                returnCode = read(key, &credentials);
-            }
-
-            success = (returnCode == QKeychain::NoError);
-
-            break;
-        }
-        case Share: {
-            SharePtr share = networkItem.staticCast<Smb4KShare>();
-            QString key;
-
-            if (!share->isHomesShare()) {
-                key = share->url().toString(QUrl::RemoveUserInfo | QUrl::RemovePort);
-            } else {
-                key = share->homeUrl().toString(QUrl::RemoveUserInfo | QUrl::RemovePort);
-            }
-
-            int returnCode = read(key, &credentials);
-
-            if (returnCode == QKeychain::EntryNotFound) {
-                key = share->url().adjusted(QUrl::RemovePath | QUrl::StripTrailingSlash).toString(QUrl::RemovePassword | QUrl::RemovePort);
-
-                returnCode = read(key, &credentials);
-
-                if (returnCode == QKeychain::EntryNotFound) {
-                    key = QStringLiteral("DEFAULT::") + Smb4KProfileManager::self()->activeProfile();
-                    returnCode = read(key, &credentials);
-                }
-            }
-
-            success = (returnCode == QKeychain::NoError);
-
-            break;
-        }
-        default: {
-            QString key = QStringLiteral("DEFAULT::") + Smb4KProfileManager::self()->activeProfile();
-            int returnCode = read(key, &credentials);
-            success = (returnCode == QKeychain::NoError);
-            break;
-        }
-        }
-
-        if (!credentials.isEmpty()) {
-            QUrl url = networkItem->url();
-            url.setUserInfo(credentials);
-
-            networkItem->setUrl(url);
-        }
+    if (!networkItem) {
+        return;
     }
 
-    return success;
+    Item item;
+    item.networkItem = networkItem;
+    item.task = ReadCredentials;
+
+    switch (networkItem->type()) {
+    case Host: {
+        item.key = networkItem->url().toString(QUrl::RemoveUserInfo | QUrl::RemovePort);
+        break;
+    }
+    case Share: {
+        SharePtr share = networkItem.staticCast<Smb4KShare>();
+
+        if (!share->isHomesShare()) {
+            item.key = share->url().toString(QUrl::RemoveUserInfo | QUrl::RemovePort);
+        } else {
+            item.key = share->homeUrl().toString(QUrl::RemoveUserInfo | QUrl::RemovePort);
+        }
+
+        break;
+    }
+    default: {
+        item.key = QStringLiteral("DEFAULT::") + Smb4KProfileManager::self()->activeProfile();
+        break;
+    }
+    }
+
+    read(item);
 }
 
-bool Smb4KCredentialsManager::writeLoginCredentials(const NetworkItemPtr &networkItem)
+void Smb4KCredentialsManager::writeLoginCredentials(const NetworkItemPtr &networkItem)
 {
     Q_ASSERT(networkItem);
-    bool success = false;
 
-    if (networkItem) {
-        switch (networkItem->type()) {
-        case Host: {
-            QString key = networkItem->url().toString(QUrl::RemoveUserInfo | QUrl::RemovePort);
-            success = (write(key, networkItem->url().userInfo()) == QKeychain::NoError);
-            break;
-        }
-        case Share: {
-            SharePtr share = networkItem.staticCast<Smb4KShare>();
-            QString key;
-
-            if (!share->isHomesShare()) {
-                key = share->url().toString(QUrl::RemoveUserInfo | QUrl::RemovePort);
-            } else {
-                key = share->homeUrl().toString(QUrl::RemoveUserInfo | QUrl::RemovePort);
-            }
-
-            success = (write(key, share->url().userInfo()) == QKeychain::NoError);
-            break;
-        }
-        default: {
-            break;
-        }
-        }
+    if (!networkItem) {
+        return;
     }
 
-    if (success) {
-        Q_EMIT credentialsUpdated(networkItem->url());
+    Item item;
+    item.networkItem = networkItem;
+    item.task = WriteCredentials;
+
+    switch (networkItem->type()) {
+    case Host: {
+        item.key = networkItem->url().toString(QUrl::RemoveUserInfo | QUrl::RemovePort);
+        break;
+    }
+    case Share: {
+        SharePtr share = networkItem.staticCast<Smb4KShare>();
+
+        if (!share->isHomesShare()) {
+            item.key = share->url().toString(QUrl::RemoveUserInfo | QUrl::RemovePort);
+        } else {
+            item.key = share->homeUrl().toString(QUrl::RemoveUserInfo | QUrl::RemovePort);
+        }
+
+        break;
+    }
+    default: {
+        break;
+    }
     }
 
-    return success;
+    write(item);
 }
 
-bool Smb4KCredentialsManager::readDefaultLoginCredentials(QString *username, QString *password)
+void Smb4KCredentialsManager::readDefaultLoginCredentials()
 {
-    QString credentials;
-    QString key = QStringLiteral("DEFAULT::") + Smb4KProfileManager::self()->activeProfile();
-
-    if (read(key, &credentials) == QKeychain::NoError) {
-        *username = credentials.section(QStringLiteral(":"), 0, 0);
-        *password = credentials.section(QStringLiteral(":"), 1, -1);
-        return true;
-    }
-
-    return false;
+    Item item;
+    item.task = ReadDefaultCredentials;
+    item.key = QStringLiteral("DEFAULT::") + Smb4KProfileManager::self()->activeProfile();
+    read(item);
 }
 
-bool Smb4KCredentialsManager::writeDefaultLoginCredentials(const QString &username, const QString &password)
+void Smb4KCredentialsManager::writeDefaultLoginCredentials(const QString &userName, const QString &password)
 {
-    bool success = false;
+    Item item;
 
-    if (!username.isEmpty() /* allow empty passwords */) {
-        QString key = QStringLiteral("DEFAULT::") + Smb4KProfileManager::self()->activeProfile();
-        success = (write(key, username + QStringLiteral(":") + password) == QKeychain::NoError);
+    if (!userName.isEmpty() /* allow empty passwords */) {
+        item.task = WriteDefaultCredentials;
+        item.key = QStringLiteral("DEFAULT::") + Smb4KProfileManager::self()->activeProfile();
+        QUrl fakeUrl;
+        fakeUrl.setScheme(QStringLiteral("smb"));
+        fakeUrl.setUserInfo(userName + QStringLiteral(":") + password);
+        item.networkItem->setUrl(fakeUrl);
+        write(item);
     } else {
-        QString key = QStringLiteral("DEFAULT::") + Smb4KProfileManager::self()->activeProfile();
-        success = (remove(key) == QKeychain::NoError);
+        item.task = DeleteCredentials;
+        item.key = QStringLiteral("DEFAULT::") + Smb4KProfileManager::self()->activeProfile();
+        remove(item);
     }
-
-    return success;
 }
 
-bool Smb4KCredentialsManager::hasDefaultCredentials() const
+void Smb4KCredentialsManager::read(const Item &item) const
 {
-    QString credentials;
-    QString key = QStringLiteral("DEFAULT::") + Smb4KProfileManager::self()->activeProfile();
-
-    if (read(key, &credentials) == QKeychain::NoError) {
-        return true;
+    if (item.task == NoTask) {
+        return;
     }
 
-    return false;
-}
-
-int Smb4KCredentialsManager::read(const QString &key, QString *credentials) const
-{
-    int returnValue = QKeychain::NoError;
-    QString errorMessage;
-
-    QEventLoop loop;
+    d->queue << item;
+    d->currentReadItem.clear();
 
     QKeychain::ReadPasswordJob *readPasswordJob = new QKeychain::ReadPasswordJob(QStringLiteral("Smb4K"));
+    connect(readPasswordJob, &QKeychain::ReadPasswordJob::finished, this, &Smb4KCredentialsManager::slotLoginCredentialsRead);
+
     readPasswordJob->setAutoDelete(true);
-    readPasswordJob->setKey(key);
-
-    QObject::connect(readPasswordJob, &QKeychain::ReadPasswordJob::finished, [&]() {
-        if ((returnValue = readPasswordJob->error()) == QKeychain::NoError) {
-            *credentials = readPasswordJob->textData();
-        } else {
-            errorMessage = readPasswordJob->errorString();
-        }
-
-        loop.quit();
-    });
-
+    readPasswordJob->setKey(item.key);
     readPasswordJob->start();
-
-    loop.exec();
-
-    switch (returnValue) {
-    case QKeychain::CouldNotDeleteEntry:
-    case QKeychain::AccessDenied:
-    case QKeychain::NoBackendAvailable:
-    case QKeychain::NotImplemented:
-    case QKeychain::OtherError: {
-        Smb4KNotification::keychainError(errorMessage);
-        break;
-    }
-    default: {
-        break;
-    }
-    }
-
-    return returnValue;
 }
 
-int Smb4KCredentialsManager::write(const QString &key, const QString &credentials) const
+void Smb4KCredentialsManager::write(const Item &item) const
 {
-    int returnValue = QKeychain::NoError;
-    QString errorMessage;
+    if (item.task == NoTask) {
+        return;
+    }
 
-    QEventLoop loop;
+    d->queue << item;
 
     QKeychain::WritePasswordJob *writePasswordJob = new QKeychain::WritePasswordJob(QStringLiteral("Smb4K"));
+    connect(writePasswordJob, &QKeychain::WritePasswordJob::finished, this, &Smb4KCredentialsManager::slotLoginCredentialsWritten);
+
     writePasswordJob->setAutoDelete(true);
-    writePasswordJob->setKey(key);
-    writePasswordJob->setTextData(credentials);
-
-    QObject::connect(writePasswordJob, &QKeychain::WritePasswordJob::finished, [&]() {
-        if ((returnValue = writePasswordJob->error()) != QKeychain::NoError) {
-            errorMessage = writePasswordJob->errorString();
-        }
-
-        loop.quit();
-    });
-
+    writePasswordJob->setKey(item.key);
+    writePasswordJob->setTextData(item.networkItem->url().userInfo());
     writePasswordJob->start();
-
-    loop.exec();
-
-    switch (returnValue) {
-    case QKeychain::CouldNotDeleteEntry:
-    case QKeychain::AccessDenied:
-    case QKeychain::NoBackendAvailable:
-    case QKeychain::NotImplemented:
-    case QKeychain::OtherError: {
-        Smb4KNotification::keychainError(errorMessage);
-        break;
-    }
-    default: {
-        break;
-    }
-    }
-
-    return returnValue;
 }
 
-int Smb4KCredentialsManager::remove(const QString &key)
+void Smb4KCredentialsManager::remove(const Item &item)
 {
-    int returnValue = QKeychain::NoError;
-    QString errorMessage;
+    if (item.task == NoTask) {
+        return;
+    }
 
-    QEventLoop loop;
+    d->queue << item;
 
     QKeychain::DeletePasswordJob *deletePasswordJob = new QKeychain::DeletePasswordJob(QStringLiteral("Smb4K"));
+    connect(deletePasswordJob, &QKeychain::DeletePasswordJob::finished, this, &Smb4KCredentialsManager::slotLoginCredentialsDeleted);
+
     deletePasswordJob->setAutoDelete(true);
-    deletePasswordJob->setKey(key);
-
-    QObject::connect(deletePasswordJob, &QKeychain::DeletePasswordJob::finished, [&]() {
-        if ((returnValue = deletePasswordJob->error()) != QKeychain::NoError) {
-            errorMessage = deletePasswordJob->errorString();
-        }
-
-        loop.quit();
-    });
-
+    deletePasswordJob->setKey(item.key);
     deletePasswordJob->start();
-
-    loop.exec();
-
-    switch (returnValue) {
-    case QKeychain::CouldNotDeleteEntry:
-    case QKeychain::AccessDenied:
-    case QKeychain::NoBackendAvailable:
-    case QKeychain::NotImplemented:
-    case QKeychain::OtherError: {
-        Smb4KNotification::keychainError(errorMessage);
-        break;
-    }
-    default: {
-        break;
-    }
-    }
-
-    return returnValue;
 }
 
-void Smb4KCredentialsManager::migrate()
+void Smb4KCredentialsManager::slotLoginCredentialsRead(QKeychain::Job *job)
 {
-    // Only consider migrating login credentials if Smb4K was already installed and
-    // no migration has been done before.
-    QString configFile = QStandardPaths::locate(Smb4KSettings::self()->config()->locationType(), Smb4KSettings::self()->config()->mainConfigName());
-    KConfigGroup authenticationGroup(Smb4KSettings::self()->config(), QStringLiteral("Authentication"));
+    QKeychain::ReadPasswordJob *readPasswordJob = qobject_cast<QKeychain::ReadPasswordJob *>(job);
 
-    if (QFile::exists(configFile) && !authenticationGroup.hasKey(QStringLiteral("MigratedToKeychain"))) {
-        int returnValue = QKeychain::NoError;
+    if (!readPasswordJob) {
+        // FIXME: Report an error, just in case!?
+        return;
+    }
 
-        Smb4KNotification::migratingLoginCredentials();
-
-        KWallet::Wallet *wallet =
-            KWallet::Wallet::openWallet(KWallet::Wallet::NetworkWallet(), QApplication::activeWindow() ? QApplication::activeWindow()->winId() : 0);
-
-        if (wallet && wallet->isOpen()) {
-            if (wallet->hasFolder(QStringLiteral("Smb4K"))) {
-                wallet->setFolder(QStringLiteral("Smb4K"));
-
-                bool ok = false;
-                QMap<QString, QMap<QString, QString>> allWalletEntries = wallet->mapList(&ok);
-
-                if (ok) {
-                    QMapIterator<QString, QMap<QString, QString>> it(allWalletEntries);
-
-                    while (it.hasNext()) {
-                        it.next();
-
-                        QString key, userInfo;
-
-                        if (it.key() == QStringLiteral("DEFAULT_LOGIN")) {
-                            // We migrate the default login to the default profile.
-                            key = QStringLiteral("DEFAULT::") /* the default profile is an empty string */;
-                            userInfo = it.value().value(QStringLiteral("Login")) + QStringLiteral(":") + it.value().value(QStringLiteral("Password"));
-                        } else {
-                            QUrl url;
-                            url.setUrl(it.key(), QUrl::TolerantMode);
-                            url.setUserName(it.value().value(QStringLiteral("Login")));
-                            url.setPassword(it.value().value(QStringLiteral("Password")));
-
-                            key = it.key();
-                            userInfo = url.userInfo();
-                        }
-
-                        // We don't want to have any collision, if KWallet is used as
-                        // secure storage.
-                        QString backupKey = it.key() + QStringLiteral(".backup");
-                        wallet->renameEntry(it.key(), backupKey);
-
-                        if ((returnValue = write(key, userInfo)) != QKeychain::NoError) {
-                            wallet->renameEntry(backupKey, it.key());
-                            break;
-                        }
-
-                        wallet->removeEntry(backupKey);
-                    }
-                }
-            }
+    for (int i = 0; i < d->queue.size(); i++) {
+        if (d->queue.at(i).key == job->key() && (d->queue.at(i).task == ReadCredentials || d->queue.at(i).task == ReadDefaultCredentials)) {
+            d->currentReadItem = d->queue.takeAt(i);
+            break;
         }
+    }
 
-        wallet->closeWallet(KWallet::Wallet::NetworkWallet(), false);
-        delete wallet;
+    if (d->currentReadItem.task == NoTask) {
+        return;
+    }
 
-        if (returnValue == QKeychain::NoError) {
-            authenticationGroup.writeEntry(QStringLiteral("MigratedToKeychain"), true);
-            authenticationGroup.sync();
+    int returnValue = readPasswordJob->error();
+
+    if (returnValue == QKeychain::NoError) {
+        if (d->currentReadItem.task == ReadCredentials) {
+            QUrl url = d->currentReadItem.networkItem->url();
+
+            if (url.isValid()) {
+                url.setUserInfo(readPasswordJob->textData());
+                Q_EMIT loginCredentialsRead(url);
+            }
+        } else if (d->currentReadItem.task == ReadDefaultCredentials) {
+            QString credentials = readPasswordJob->textData();
+            QString userName = credentials.section(QStringLiteral(":"), 0, 0);
+            QString password = credentials.section(QStringLiteral(":"), 1, -1);
+            Q_EMIT defaultLoginCredentialsRead(userName, password);
+        } else {
+            qDebug() << "Smb4KCredentialsManager::slotLoginCredentialsRead(): Feature not implemented?";
+        }
+    } else if (returnValue == QKeychain::EntryNotFound) {
+        switch (d->currentReadItem.networkItem->type()) {
+        case Host: {
+            if (d->currentReadItem.retries == 0) {
+                d->currentReadItem.key = QStringLiteral("DEFAULT::") + Smb4KProfileManager::self()->activeProfile();
+                d->currentReadItem.retries += 1;
+                QTimer::singleShot(50, [&]() {
+                    Item newItem = d->currentReadItem;
+                    read(newItem);
+                });
+            } else {
+                // No credentials found. Emit a URL without credentials
+                Q_EMIT loginCredentialsRead(d->currentReadItem.networkItem->url());
+            }
+            break;
+        }
+        case Share: {
+            if (d->currentReadItem.retries <= 1) {
+                if (d->currentReadItem.retries == 0) {
+                    SharePtr share = d->currentReadItem.networkItem.staticCast<Smb4KShare>();
+                    d->currentReadItem.key =
+                        share->url().adjusted(QUrl::RemovePath | QUrl::StripTrailingSlash).toString(QUrl::RemoveUserInfo | QUrl::RemovePort);
+                } else if (d->currentReadItem.retries == 1) {
+                    d->currentReadItem.key = QStringLiteral("DEFAULT::") + Smb4KProfileManager::self()->activeProfile();
+                }
+                d->currentReadItem.retries += 1;
+                QTimer::singleShot(50, [&]() {
+                    Item newItem = d->currentReadItem;
+                    read(newItem);
+                });
+            } else {
+                // No credentials found. Emit a URL without credentials
+                Q_EMIT loginCredentialsRead(d->currentReadItem.networkItem->url());
+            }
+            break;
+        }
+        default: {
+            break;
+        }
         }
     } else {
-        authenticationGroup.writeEntry(QStringLiteral("MigratedToKeychain"), false);
-        authenticationGroup.sync();
+        switch (returnValue) {
+        case QKeychain::CouldNotDeleteEntry:
+        case QKeychain::AccessDenied:
+        case QKeychain::NoBackendAvailable:
+        case QKeychain::NotImplemented:
+        case QKeychain::OtherError: {
+            Smb4KNotification::keychainError(readPasswordJob->errorString());
+            break;
+        }
+        default: {
+            break;
+        }
+        }
+    }
+}
+
+void Smb4KCredentialsManager::slotLoginCredentialsWritten(QKeychain::Job *job)
+{
+    QKeychain::WritePasswordJob *writePasswordJob = qobject_cast<QKeychain::WritePasswordJob *>(job);
+
+    if (!writePasswordJob) {
+        // FIXME: Report an error, just in case!?
+        return;
+    }
+
+    Item item;
+
+    for (int i = 0; i < d->queue.size(); i++) {
+        if (d->queue.at(i).key == job->key() && (d->queue.at(i).task == WriteCredentials || d->queue.at(i).task == WriteDefaultCredentials)) {
+            item = d->queue.takeAt(i);
+            break;
+        }
+    }
+
+    if (item.task == NoTask) {
+        return;
+    }
+
+    int returnValue = writePasswordJob->error();
+
+    if (returnValue == QKeychain::NoError) {
+        Q_EMIT loginCredentialsUpdated(item.networkItem->url());
+    } else {
+        switch (returnValue) {
+        case QKeychain::CouldNotDeleteEntry:
+        case QKeychain::AccessDenied:
+        case QKeychain::NoBackendAvailable:
+        case QKeychain::NotImplemented:
+        case QKeychain::OtherError: {
+            Smb4KNotification::keychainError(writePasswordJob->errorString());
+            break;
+        }
+        default: {
+            break;
+        }
+        }
+    }
+}
+
+void Smb4KCredentialsManager::slotLoginCredentialsDeleted(QKeychain::Job *job)
+{
+    QKeychain::DeletePasswordJob *deletePasswordJob = qobject_cast<QKeychain::DeletePasswordJob *>(job);
+
+    if (!deletePasswordJob) {
+        // FIXME: Report an error, just in case!?
+        return;
+    }
+
+    Item item;
+
+    for (int i = 0; i < d->queue.size(); i++) {
+        if (d->queue.at(i).key == job->key() && d->queue.at(i).task == DeleteCredentials) {
+            item = d->queue.takeAt(i);
+            break;
+        }
+    }
+
+    if (item.task == NoTask) {
+        return;
+    }
+
+    int returnValue = deletePasswordJob->error();
+
+    if (returnValue != QKeychain::NoError) {
+        switch (returnValue) {
+        case QKeychain::CouldNotDeleteEntry:
+        case QKeychain::AccessDenied:
+        case QKeychain::NoBackendAvailable:
+        case QKeychain::NotImplemented:
+        case QKeychain::OtherError: {
+            Smb4KNotification::keychainError(deletePasswordJob->errorString());
+            break;
+        }
+        default: {
+            break;
+        }
+        }
     }
 }
