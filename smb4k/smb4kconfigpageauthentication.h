@@ -1,7 +1,7 @@
 /*
     The configuration page for the authentication settings of Smb4K
 
-    SPDX-FileCopyrightText: 2003-2024 Alexander Reinholdt <alexander.reinholdt@kdemail.net>
+    SPDX-FileCopyrightText: 2003-2026 Alexander Reinholdt <alexander.reinholdt@kdemail.net>
     SPDX-License-Identifier: GPL-2.0-or-later
 */
 
@@ -73,10 +73,23 @@ protected Q_SLOTS:
      */
     void slotDefaultPasswordEdited(const QString &password);
 
+    /**
+     * This slot is called when the default login credentials were read
+     * from the secure storage.
+     *
+     * @param userName        The default user name
+     *
+     * @param password        The default password
+     */
+    void slotDefaultLoginCredentialsRead(const QString &userName, const QString &password);
+
 private:
     void loadDefaultLoginCredentials();
     KLineEdit *m_defaultUserName;
     KPasswordLineEdit *m_defaultPassword;
+    bool m_initialLoadingDone;
+    bool m_userNameMaybeModified;
+    bool m_passwordMaybeModified;
     bool m_defaultCredentialsModified;
 };
 
