@@ -88,8 +88,8 @@ Smb4KMainWindow::Smb4KMainWindow()
     KConfigGroup configGroup(Smb4KSettings::self()->config(), QStringLiteral("MainWindow"));
     setAutoSaveSettings(configGroup, true);
 
-    connect(Smb4KClient::self(), &Smb4KClient::requestCredentials, this, &Smb4KMainWindow::slotCredentialsRequested);
-    connect(Smb4KMounter::self(), &Smb4KMounter::requestCredentials, this, &Smb4KMainWindow::slotCredentialsRequested);
+    connect(Smb4KClient::self(), &Smb4KClient::requestLoginCredentials, this, &Smb4KMainWindow::slotLoginCredentialsRequested);
+    connect(Smb4KMounter::self(), &Smb4KMounter::requestLoginCredentials, this, &Smb4KMainWindow::slotLoginCredentialsRequested);
 }
 
 Smb4KMainWindow::~Smb4KMainWindow()
@@ -346,55 +346,49 @@ void Smb4KMainWindow::setupMountIndicator()
 
 void Smb4KMainWindow::setupDynamicActionList(QDockWidget *dock)
 {
-    if (dock) {
-        //
-        // Remove all connections to Smb4KMainWindow::slotEnableBookmarkAction() and
-        // disable the bookmark action.
-        //
-        disconnect(this, SLOT(slotEnableBookmarkAction()));
-        actionCollection()->action(QStringLiteral("bookmark_action"))->setEnabled(false);
-
-        //
-        // Disable the bookmark action
-        //
-        m_bookmarkMenu->setBookmarkActionEnabled(false);
-
-        //
-        // Prepare the dynamic action list for the main window
-        //
-        QList<QAction *> dynamicList;
-        QList<QAction *> actionsList;
-
-        if (dock == m_networkBrowserDockWidget) {
-            actionsList = m_networkBrowserDockWidget->actionCollection()->actions();
-        } else if (dock == m_sharesViewDockWidget) {
-            actionsList = m_sharesViewDockWidget->actionCollection()->actions();
-        }
-
-        for (QAction *action : std::as_const(actionsList)) {
-            if (action->objectName() == QStringLiteral("bookmark_action")) {
-                m_bookmarkMenu->setBookmarkActionEnabled(action->isEnabled());
-                connect(action, &QAction::changed, this, &Smb4KMainWindow::slotEnableBookmarkAction);
-                continue;
-            } else if (action->objectName() == QStringLiteral("filemanager_action")) {
-                continue;
-            } else if (action->objectName() == QStringLiteral("konsole_action")) {
-                continue;
-            } else if (action->objectName() == QStringLiteral("icon_view_action")) {
-                continue;
-            } else if (action->objectName() == QStringLiteral("list_view_action")) {
-                continue;
-            }
-
-            dynamicList << action;
-        }
-
-        //
-        // Remove old and insert new dynamic action list
-        //
-        unplugActionList(QStringLiteral("dynamic_list"));
-        plugActionList(QStringLiteral("dynamic_list"), dynamicList);
+    if (!dock) {
+        return;
     }
+
+    // Remove all connections to Smb4KMainWindow::slotEnableBookmarkAction() and
+    // disable the bookmark action.
+    disconnect(this, SLOT(slotEnableBookmarkAction()));
+    actionCollection()->action(QStringLiteral("bookmark_action"))->setEnabled(false);
+
+    // Disable the bookmark action
+    m_bookmarkMenu->setBookmarkActionEnabled(false);
+
+    // Prepare the dynamic action list for the main window
+    QList<QAction *> dynamicList;
+    QList<QAction *> actionsList;
+
+    if (dock == m_networkBrowserDockWidget) {
+        actionsList = m_networkBrowserDockWidget->actionCollection()->actions();
+    } else if (dock == m_sharesViewDockWidget) {
+        actionsList = m_sharesViewDockWidget->actionCollection()->actions();
+    }
+
+    for (QAction *action : std::as_const(actionsList)) {
+        if (action->objectName() == QStringLiteral("bookmark_action")) {
+            m_bookmarkMenu->setBookmarkActionEnabled(action->isEnabled());
+            connect(action, &QAction::changed, this, &Smb4KMainWindow::slotEnableBookmarkAction);
+            continue;
+        } else if (action->objectName() == QStringLiteral("filemanager_action")) {
+            continue;
+        } else if (action->objectName() == QStringLiteral("konsole_action")) {
+            continue;
+        } else if (action->objectName() == QStringLiteral("icon_view_action")) {
+            continue;
+        } else if (action->objectName() == QStringLiteral("list_view_action")) {
+            continue;
+        }
+
+        dynamicList << action;
+    }
+
+    // Remove old and insert new dynamic action list
+    unplugActionList(QStringLiteral("dynamic_list"));
+    plugActionList(QStringLiteral("dynamic_list"), dynamicList);
 }
 
 void Smb4KMainWindow::timerEvent(QTimerEvent *event)
@@ -451,25 +445,25 @@ void Smb4KMainWindow::slotConfigDialog()
 
 void Smb4KMainWindow::slotAddBookmarks()
 {
-    //
+    if (!m_focusWidget) {
+        return;
+    }
+
     // If we have a widget that has the focus, trigger its 'Add Bookmark'
     // action to add bookmarks.
-    //
-    if (m_focusWidget) {
-        if (m_focusWidget == m_networkBrowserDockWidget) {
-            QAction *action = m_networkBrowserDockWidget->actionCollection()->action(QStringLiteral("bookmark_action"));
+    if (m_focusWidget == m_networkBrowserDockWidget) {
+        QAction *action = m_networkBrowserDockWidget->actionCollection()->action(QStringLiteral("bookmark_action"));
 
-            // Only trigger the action if it is enabled
-            if (action && action->isEnabled()) {
-                action->trigger();
-            }
-        } else if (m_focusWidget == m_sharesViewDockWidget) {
-            QAction *action = m_sharesViewDockWidget->actionCollection()->action(QStringLiteral("bookmark_action"));
+        // Only trigger the action if it is enabled
+        if (action && action->isEnabled()) {
+            action->trigger();
+        }
+    } else if (m_focusWidget == m_sharesViewDockWidget) {
+        QAction *action = m_sharesViewDockWidget->actionCollection()->action(QStringLiteral("bookmark_action"));
 
-            // Only trigger the action if it is enabled
-            if (action && action->isEnabled()) {
-                action->trigger();
-            }
+        // Only trigger the action if it is enabled
+        if (action && action->isEnabled()) {
+            action->trigger();
         }
     }
 }
@@ -478,9 +472,7 @@ void Smb4KMainWindow::slotClientAboutToStart(const NetworkItemPtr &item, int pro
 {
     Q_ASSERT(item);
 
-    if (Smb4KClient::self()->isRunning()) {
-        QApplication::setOverrideCursor(Qt::BusyCursor);
-    }
+    QApplication::setOverrideCursor(Qt::BusyCursor);
 
     switch (process) {
     case LookupDomains: {
@@ -561,16 +553,12 @@ void Smb4KMainWindow::slotClientFinished(const NetworkItemPtr &item, int process
         statusBar()->showMessage(i18n("Done."), 2000);
     }
 
-    if (!Smb4KClient::self()->isRunning()) {
-        QApplication::restoreOverrideCursor();
-    }
+    QApplication::restoreOverrideCursor();
 }
 
 void Smb4KMainWindow::slotMounterAboutToStart(int process)
 {
-    if (Smb4KMounter::self()->isRunning()) {
-        QApplication::setOverrideCursor(Qt::BusyCursor);
-    }
+    QApplication::setOverrideCursor(Qt::BusyCursor);
 
     // Tell the user which action is performed by the mounter:
     // mounting, unmounting or waking up.
@@ -601,63 +589,76 @@ void Smb4KMainWindow::slotMounterFinished(int process)
 {
     Q_UNUSED(process);
 
-    QTimer::singleShot(250, this, [&]() {
-        if (!Smb4KClient::self()->isRunning() && !Smb4KMounter::self()->isRunning() && !Smb4KSynchronizer::self()->isRunning()) {
-            m_progressBar->setVisible(false);
-            m_progressBar->reset();
-            statusBar()->showMessage(i18n("Done."), 2000);
-        }
+    switch (process) {
+    case WakeUp: {
+        // Reset cursor, so that we do not get a stuck override cursor
+        // when mounting finished.
+        QApplication::restoreOverrideCursor();
+        break;
+    }
+    default: {
+        QTimer::singleShot(250, this, [&]() {
+            if (!Smb4KClient::self()->isRunning() && !Smb4KMounter::self()->isRunning() && !Smb4KSynchronizer::self()->isRunning()) {
+                m_progressBar->setVisible(false);
+                m_progressBar->reset();
+                statusBar()->showMessage(i18n("Done."), 2000);
+            }
+        });
 
-        if (!Smb4KMounter::self()->isRunning()) {
-            QApplication::restoreOverrideCursor();
-        }
-    });
+        QApplication::restoreOverrideCursor();
+        break;
+    }
+    }
 }
 
 void Smb4KMainWindow::slotVisualMountFeedback(const SharePtr &share)
 {
-    if (share) {
-        m_feedbackIcon->setPixmap(KIconLoader::global()->loadIcon(QStringLiteral("dialog-ok"), KIconLoader::Small, 0, KIconLoader::DefaultState));
-        m_feedbackIcon->setToolTip(i18n("%1 has been mounted successfully.", share->displayString()));
+    if (!share) {
+        return;
+    }
 
-        QList<QTabBar *> list = findChildren<QTabBar *>();
+    m_feedbackIcon->setPixmap(KIconLoader::global()->loadIcon(QStringLiteral("dialog-ok"), KIconLoader::Small, 0, KIconLoader::DefaultState));
+    m_feedbackIcon->setToolTip(i18n("%1 has been mounted successfully.", share->displayString()));
 
-        for (int i = 0; i < list.size(); ++i) {
-            if (list.at(i)->count() != 0) {
-                for (int j = 0; j < list.at(i)->count(); ++j) {
-                    if (QString::compare(m_sharesViewDockWidget->windowTitle(), list.at(i)->tabText(j)) == 0 && list.at(i)->currentIndex() != j) {
-                        list.at(i)->setTabTextColor(j, palette().highlightedText().color());
-                        break;
-                    }
+    QList<QTabBar *> list = findChildren<QTabBar *>();
+
+    for (int i = 0; i < list.size(); ++i) {
+        if (list.at(i)->count() != 0) {
+            for (int j = 0; j < list.at(i)->count(); ++j) {
+                if (QString::compare(m_sharesViewDockWidget->windowTitle(), list.at(i)->tabText(j)) == 0 && list.at(i)->currentIndex() != j) {
+                    list.at(i)->setTabTextColor(j, palette().highlightedText().color());
+                    break;
                 }
             }
         }
-
-        QTimer::singleShot(2000, this, &Smb4KMainWindow::slotEndVisualFeedback);
     }
+
+    QTimer::singleShot(2000, this, &Smb4KMainWindow::slotEndVisualFeedback);
 }
 
 void Smb4KMainWindow::slotVisualUnmountFeedback(const SharePtr &share)
 {
-    if (share) {
-        m_feedbackIcon->setPixmap(KIconLoader::global()->loadIcon(QStringLiteral("dialog-ok"), KIconLoader::Small, 0, KIconLoader::DefaultState));
-        m_feedbackIcon->setToolTip(i18n("%1 has been unmounted successfully.", share->displayString()));
+    if (!share) {
+        return;
+    }
 
-        QList<QTabBar *> list = findChildren<QTabBar *>();
+    m_feedbackIcon->setPixmap(KIconLoader::global()->loadIcon(QStringLiteral("dialog-ok"), KIconLoader::Small, 0, KIconLoader::DefaultState));
+    m_feedbackIcon->setToolTip(i18n("%1 has been unmounted successfully.", share->displayString()));
 
-        for (int i = 0; i < list.size(); ++i) {
-            if (list.at(i)->count() != 0) {
-                for (int j = 0; j < list.at(i)->count(); ++j) {
-                    if (QString::compare(m_sharesViewDockWidget->windowTitle(), list.at(i)->tabText(j)) == 0 && list.at(i)->currentIndex() != j) {
-                        list.at(i)->setTabTextColor(j, palette().highlightedText().color());
-                        break;
-                    }
+    QList<QTabBar *> list = findChildren<QTabBar *>();
+
+    for (int i = 0; i < list.size(); ++i) {
+        if (list.at(i)->count() != 0) {
+            for (int j = 0; j < list.at(i)->count(); ++j) {
+                if (QString::compare(m_sharesViewDockWidget->windowTitle(), list.at(i)->tabText(j)) == 0 && list.at(i)->currentIndex() != j) {
+                    list.at(i)->setTabTextColor(j, palette().highlightedText().color());
+                    break;
                 }
             }
         }
-
-        QTimer::singleShot(2000, this, &Smb4KMainWindow::slotEndVisualFeedback);
     }
+
+    QTimer::singleShot(2000, this, &Smb4KMainWindow::slotEndVisualFeedback);
 }
 
 void Smb4KMainWindow::slotEndVisualFeedback()
@@ -748,7 +749,7 @@ void Smb4KMainWindow::slotSharesViewVisibilityChanged(bool visible)
     }
 }
 
-void Smb4KMainWindow::slotCredentialsRequested(const NetworkItemPtr &networkItem)
+void Smb4KMainWindow::slotLoginCredentialsRequested(const NetworkItemPtr &networkItem)
 {
     m_requestQueue.append(networkItem);
 
