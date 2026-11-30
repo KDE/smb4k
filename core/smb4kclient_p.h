@@ -111,7 +111,7 @@ protected:
     QList<HostPtr> *pHosts;
     QList<SharePtr> *pShares;
     QList<FilePtr> *pFiles;
-    QHostAddress lookupIpAddress(const QString &name);
+    QHostAddress lookupIpAddress(const QUrl &url);
 
 private:
     Smb4KGlobal::Process m_process;
@@ -177,6 +177,7 @@ public:
 protected Q_SLOTS:
     void slotStartJob();
     void slotFinishJob();
+    void slotLoginCredentialsRead(const QUrl &url);
 
 private:
     void initClientLibrary();
@@ -252,16 +253,25 @@ private:
 class Smb4KClientPrivate
 {
 public:
+    enum SearchProgress {
+        SearchLookupDomains,
+        SearchLookupDomainMembers,
+        SearchLookupShares,
+        SearchNoProgress
+    };
     struct QueueContainer {
-        Smb4KGlobal::Process process;
+        Smb4KGlobal::Process process = Smb4KGlobal::NoProcess;
         NetworkItemPtr networkItem;
         KFileItem printFileItem;
         int printCopies;
+        QString searchItem;
+        Smb4KClientPrivate::SearchProgress searchProgress = SearchNoProgress;
     };
     QList<WorkgroupPtr> tempWorkgroupList;
     QList<HostPtr> tempHostList;
     QList<QueueContainer> queue;
     QUdpSocket udpSocket;
+    bool searchInProgress;
 };
 
 class Smb4KClientStatic

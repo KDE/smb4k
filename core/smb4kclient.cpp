@@ -33,8 +33,11 @@ Smb4KClient::Smb4KClient(QObject *parent)
     : KCompositeJob(parent)
     , d(new Smb4KClientPrivate)
 {
+    d->searchInProgress = false;
+
     connect(QCoreApplication::instance(), &QCoreApplication::aboutToQuit, this, &Smb4KClient::slotAboutToQuit);
-    connect(Smb4KCredentialsManager::self(), &Smb4KCredentialsManager::credentialsUpdated, this, &Smb4KClient::slotCredentialsUpdated);
+    connect(Smb4KCredentialsManager::self(), &Smb4KCredentialsManager::loginCredentialsUpdated, this, &Smb4KClient::slotLoginCredentialsUpdated);
+    connect(this, &Smb4KClient::searchProgressAvailable, this, &Smb4KClient::slotProcessSearchResults);
 }
 
 Smb4KClient::~Smb4KClient()
@@ -71,63 +74,16 @@ void Smb4KClient::abort()
 
 void Smb4KClient::lookupDomains()
 {
-    //
-    // Send Wakeup-On-LAN packets
-    //
     if (Smb4KSettings::enableWakeOnLAN()) {
-        QList<CustomSettingsPtr> wakeOnLanEntries = Smb4KCustomSettingsManager::self()->wakeOnLanEntries();
-
-        if (!wakeOnLanEntries.isEmpty()) {
-            NetworkItemPtr item = NetworkItemPtr::create();
-            Q_EMIT aboutToStart(item, WakeUp);
-
-            for (auto entry : std::as_const(wakeOnLanEntries)) {
-                if (entry->wakeOnLanSendBeforeNetworkScan()) {
-                    QHostAddress addr;
-
-                    if (entry->hasIpAddress()) {
-                        addr.setAddress(entry->ipAddress());
-                    } else {
-                        addr.setAddress(QStringLiteral("255.255.255.255"));
-                    }
-
-                    // Magic Wake-On-LAN sequence
-                    QByteArray sequence = wakeOnLanMagicSequence(entry->macAddress());
-
-                    d->udpSocket.writeDatagram(sequence, addr, 9);
-                }
-            }
-
-            // Wait the defined time
-            int stop = 1000 * Smb4KSettings::wakeOnLANWaitingTime() / 250;
-            int i = 0;
-
-            while (i++ < stop) {
-                wait(250);
-            }
-
-            Q_EMIT finished(item, WakeUp);
-            item.clear();
-        }
+        NetworkItemPtr item = NetworkItemPtr::create();
+        Q_EMIT finished(item, WakeUp);
+        item.clear();
     }
 
-    //
-    // Setup network item
-    //
     NetworkItemPtr networkItem = NetworkItemPtr::create(Network);
     networkItem->setUrl(QUrl(QStringLiteral("smb://")));
 
-    //
-    // Create the client job
-    //
-    Smb4KClientJob *clientJob = new Smb4KClientJob(this);
-    clientJob->setNetworkItem(networkItem);
-    clientJob->setProcess(LookupDomains);
-
 #ifdef USE_WS_DISCOVERY
-    //
-    // Create the WS Discovery job, if desired
-    //
     Smb4KWsDiscoveryJob *wsDiscoveryJob = nullptr;
 
     if (Smb4KSettings::useWsDiscovery()) {
@@ -137,9 +93,6 @@ void Smb4KClient::lookupDomains()
     }
 #endif
 
-    //
-    // Create the DNS-SD job, if desired
-    //
     Smb4KDnsDiscoveryJob *dnsDiscoveryJob = nullptr;
 
     if (Smb4KSettings::useDnsServiceDiscovery()) {
@@ -147,11 +100,6 @@ void Smb4KClient::lookupDomains()
         dnsDiscoveryJob->setNetworkItem(networkItem);
         dnsDiscoveryJob->setProcess(LookupDomains);
     }
-
-    //
-    // Add the jobs to the subjobs
-    //
-    addSubjob(clientJob);
 
 #ifdef USE_WS_DISCOVERY
     if (wsDiscoveryJob) {
@@ -163,15 +111,7 @@ void Smb4KClient::lookupDomains()
         addSubjob(dnsDiscoveryJob);
     }
 
-    //
-    // Emit the aboutToStart() signal
-    //
     Q_EMIT aboutToStart(networkItem, LookupDomains);
-
-    //
-    // Start the jobs
-    //
-    clientJob->start();
 
 #ifdef USE_WS_DISCOVERY
     if (wsDiscoveryJob) {
@@ -183,9 +123,6 @@ void Smb4KClient::lookupDomains()
         dnsDiscoveryJob->start();
     }
 
-    //
-    // Clear the network item
-    //
     networkItem.clear();
 }
 
@@ -334,62 +271,47 @@ void Smb4KClient::printFile(const SharePtr &share, const KFileItem &fileItem, in
 
 void Smb4KClient::search(const QString &item)
 {
-    //
-    // Create empty basic network item
-    //
-    NetworkItemPtr networkItem = NetworkItemPtr::create();
+    Smb4KClientPrivate::QueueContainer *containerPtr = nullptr;
 
-    //
-    // Emit the aboutToStart() signal
-    //
-    Q_EMIT aboutToStart(networkItem, NetworkSearch);
-
-    //
-    // Before doing the search, lookup all domains, servers and shares in the
-    // network neighborhood.
-    //
-    lookupDomains();
-
-    while (isRunning()) {
-        wait(50);
-    }
-
-    for (const WorkgroupPtr &workgroup : workgroupsList()) {
-        lookupDomainMembers(workgroup);
-
-        while (isRunning()) {
-            wait(50);
+    for (int i = 0; i < d->queue.size(); i++) {
+        if (d->queue.at(i).searchItem == item) {
+            containerPtr = &d->queue[i];
+            break;
         }
     }
 
-    for (const HostPtr &host : hostsList()) {
-        lookupShares(host);
-
-        while (isRunning()) {
-            wait(50);
-        }
+    if (!containerPtr) {
+        Smb4KClientPrivate::QueueContainer container;
+        container.networkItem = NetworkItemPtr::create();
+        container.process = NetworkSearch;
+        container.searchItem = item;
+        container.searchProgress = Smb4KClientPrivate::SearchLookupDomains;
+        d->queue << container;
+        containerPtr = &d->queue.last();
+        d->searchInProgress = true;
+        Q_EMIT aboutToStart(containerPtr->networkItem, NetworkSearch);
     }
 
-    //
-    // Do the actual search
-    //
-    QList<SharePtr> results;
-
-    for (const SharePtr &share : sharesList()) {
-        if (share->shareName().contains(item, Qt::CaseInsensitive)) {
-            results << share;
+    switch (containerPtr->searchProgress) {
+    case Smb4KClientPrivate::SearchLookupDomains: {
+        lookupDomains();
+        break;
+    }
+    case Smb4KClientPrivate::SearchLookupDomainMembers: {
+        for (const WorkgroupPtr &workgroup : workgroupsList()) {
+            lookupDomainMembers(workgroup);
+        }
+        break;
+    }
+    case Smb4KClientPrivate::SearchLookupShares: {
+        for (const HostPtr &host : hostsList()) {
+            lookupShares(host);
         }
     }
-
-    //
-    // Emit the search results
-    //
-    Q_EMIT searchResults(results);
-
-    //
-    // Emit the finished() signal
-    //
-    Q_EMIT finished(networkItem, NetworkSearch);
+    default: {
+        break;
+    }
+    }
 }
 
 void Smb4KClient::processErrors(Smb4KClientBaseJob *job)
@@ -402,7 +324,7 @@ void Smb4KClient::processErrors(Smb4KClientBaseJob *job)
             container.process = job->process();
             container.networkItem = job->networkItem();
             d->queue.append(container);
-            Q_EMIT requestCredentials(job->networkItem());
+            Q_EMIT requestLoginCredentials(job->networkItem());
 
             break;
         }
@@ -418,7 +340,7 @@ void Smb4KClient::processErrors(Smb4KClientBaseJob *job)
             }
 
             d->queue.append(container);
-            Q_EMIT requestCredentials(job->networkItem());
+            Q_EMIT requestLoginCredentials(job->networkItem());
 
             break;
         }
@@ -435,7 +357,7 @@ void Smb4KClient::processErrors(Smb4KClientBaseJob *job)
             share->setShareName(file->shareName());
             share->setUserName(file->userName());
             share->setPassword(file->password());
-            Q_EMIT requestCredentials(share);
+            Q_EMIT requestLoginCredentials(share);
 
             break;
         }
@@ -736,7 +658,47 @@ void Smb4KClient::processFiles(Smb4KClientBaseJob *job)
 
 void Smb4KClient::slotStartJobs()
 {
-    lookupDomains();
+    if (Smb4KSettings::enableWakeOnLAN()) {
+        QList<CustomSettingsPtr> wakeOnLanEntries = Smb4KCustomSettingsManager::self()->wakeOnLanEntries();
+        QList<CustomSettingsPtr> wakeOnLanServerList;
+
+        for (auto entry : std::as_const(wakeOnLanEntries)) {
+            if (!entry->wakeOnLanSendBeforeNetworkScan()) {
+                continue;
+            }
+
+            wakeOnLanServerList << entry;
+        }
+
+        if (wakeOnLanServerList.isEmpty()) {
+            lookupDomains();
+            return;
+        }
+
+        NetworkItemPtr item = NetworkItemPtr::create();
+        Q_EMIT aboutToStart(item, WakeUp);
+
+        for (auto server : std::as_const(wakeOnLanServerList)) {
+            QHostAddress addr;
+
+            if (server->hasIpAddress()) {
+                addr.setAddress(server->ipAddress());
+            } else {
+                addr.setAddress(QStringLiteral("255.255.255.255"));
+            }
+
+            // Magic Wake-On-LAN sequence
+            QByteArray sequence = wakeOnLanMagicSequence(server->macAddress());
+
+            d->udpSocket.writeDatagram(sequence, addr, 9);
+        }
+
+        QTimer::singleShot(1000 * Smb4KSettings::wakeOnLANWaitingTime(), [&]() {
+            lookupDomains();
+        });
+    } else {
+        lookupDomains();
+    }
 }
 
 void Smb4KClient::slotOnlineStateChanged(bool online)
@@ -750,41 +712,40 @@ void Smb4KClient::slotOnlineStateChanged(bool online)
 
 void Smb4KClient::slotResult(KJob *job)
 {
-    //
-    // Remove the job
-    //
     removeSubjob(job);
 
-    //
-    // Get the client base job
-    //
     Smb4KClientBaseJob *clientBaseJob = qobject_cast<Smb4KClientBaseJob *>(job);
 
-    //
-    // Define a network item pointer and the process value for the
-    // finished() signal.
-    //
     NetworkItemPtr networkItem = clientBaseJob->networkItem();
     Smb4KGlobal::Process process = clientBaseJob->process();
 
-    //
-    // Get the result from the query and process it
-    //
     if (clientBaseJob->error() == 0) {
         switch (networkItem->type()) {
         case Network: {
-            // Process the discovered workgroups
             processWorkgroups(clientBaseJob);
+
+            if (d->searchInProgress) {
+                Q_EMIT searchProgressAvailable();
+            }
+
             break;
         }
         case Workgroup: {
-            // Process the discovered workgroup members
             processHosts(clientBaseJob);
+
+            if (d->searchInProgress) {
+                Q_EMIT searchProgressAvailable();
+            }
+
             break;
         }
         case Host: {
-            // Process the discovered shares
             processShares(clientBaseJob);
+
+            if (d->searchInProgress) {
+                Q_EMIT searchProgressAvailable();
+            }
+
             break;
         }
         case Share: {
@@ -805,16 +766,10 @@ void Smb4KClient::slotResult(KJob *job)
         processErrors(clientBaseJob);
     }
 
-    //
-    // Emit the finished signal when all subjobs finished
-    //
     if (!hasSubjobs()) {
         Q_EMIT finished(networkItem, process);
     }
 
-    //
-    // Clear the network item pointer
-    //
     networkItem.clear();
 }
 
@@ -828,7 +783,7 @@ void Smb4KClient::slotAbort()
     abort();
 }
 
-void Smb4KClient::slotCredentialsUpdated(const QUrl &url)
+void Smb4KClient::slotLoginCredentialsUpdated(const QUrl &url)
 {
     if (!url.isEmpty() && !d->queue.isEmpty()) {
         QMutableListIterator<Smb4KClientPrivate::QueueContainer> it(d->queue);
@@ -839,14 +794,8 @@ void Smb4KClient::slotCredentialsUpdated(const QUrl &url)
             QUrl networkItemUrl = container.networkItem->url();
             QUrl parentNetworkItemUrl = container.networkItem->url().resolved(QUrl(QStringLiteral(".."))).adjusted(QUrl::StripTrailingSlash);
 
-            if (QString::compare(networkItemUrl.toString(QUrl::RemoveUserInfo | QUrl::RemovePort),
-                                 url.toString(QUrl::RemoveUserInfo | QUrl::RemovePort),
-                                 Qt::CaseInsensitive)
-                    == 0
-                || QString::compare(parentNetworkItemUrl.toString(QUrl::RemoveUserInfo | QUrl::RemovePort),
-                                    url.toString(QUrl::RemoveUserInfo | QUrl::RemovePort),
-                                    Qt::CaseInsensitive)
-                    == 0) {
+            if (networkItemUrl.matches(url, QUrl::RemoveUserInfo | QUrl::RemovePort)
+                || parentNetworkItemUrl.matches(url, QUrl::RemoveUserInfo | QUrl::RemovePort)) {
                 switch (container.networkItem->type()) {
                 case Host: {
                     HostPtr host = container.networkItem.staticCast<Smb4KHost>();
@@ -881,5 +830,53 @@ void Smb4KClient::slotCredentialsUpdated(const QUrl &url)
                 it.remove();
             }
         }
+    }
+}
+
+void Smb4KClient::slotProcessSearchResults()
+{
+    Smb4KClientPrivate::QueueContainer *containerPtr = nullptr;
+    int index = 0;
+
+    for (index = 0; index < d->queue.size(); index++) {
+        if (d->queue.at(index).process == NetworkSearch) {
+            containerPtr = &d->queue[index];
+            break;
+        }
+    }
+
+    if (!containerPtr) {
+        return;
+    }
+
+    switch (containerPtr->searchProgress) {
+    case Smb4KClientPrivate::SearchLookupDomains: {
+        containerPtr->searchProgress = Smb4KClientPrivate::SearchLookupDomainMembers;
+        search(containerPtr->searchItem);
+        break;
+    }
+    case Smb4KClientPrivate::SearchLookupDomainMembers: {
+        containerPtr->searchProgress = Smb4KClientPrivate::SearchLookupShares;
+        search(containerPtr->searchItem);
+        break;
+    }
+    case Smb4KClientPrivate::SearchLookupShares: {
+        QList<SharePtr> results;
+
+        for (const SharePtr &share : sharesList()) {
+            if (share->shareName().contains(containerPtr->searchItem, Qt::CaseInsensitive)) {
+                results << share;
+            }
+        }
+
+        d->searchInProgress = false;
+        Q_EMIT searchResults(results);
+        Q_EMIT finished(containerPtr->networkItem, NetworkSearch);
+
+        d->queue.removeAt(index);
+    }
+    default: {
+        break;
+    }
     }
 }

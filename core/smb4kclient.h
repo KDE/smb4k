@@ -168,7 +168,13 @@ Q_SIGNALS:
      * @param networkItem   The network item for which the credentials
      *                      are requested
      */
-    void requestCredentials(const NetworkItemPtr &networkItem);
+    void requestLoginCredentials(const NetworkItemPtr &networkItem);
+
+    /**
+     * Emitted when serveral times while a search is running to process
+     * the individual steps of the search.
+     */
+    void searchProgressAvailable();
 
 protected Q_SLOTS:
     /**
@@ -199,7 +205,12 @@ protected Q_SLOTS:
     /**
      * Called when the credentials were updated
      */
-    void slotCredentialsUpdated(const QUrl &url);
+    void slotLoginCredentialsUpdated(const QUrl &url);
+
+    /**
+     * Called when search results are available
+     */
+    void slotProcessSearchResults();
 
 private:
     /**

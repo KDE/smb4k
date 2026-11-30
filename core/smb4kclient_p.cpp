@@ -119,20 +119,17 @@ QList<FilePtr> Smb4KClientBaseJob::files()
     return m_files;
 }
 
-QHostAddress Smb4KClientBaseJob::lookupIpAddress(const QString &name)
+QHostAddress Smb4KClientBaseJob::lookupIpAddress(const QUrl &url)
 {
-    //
-    // The IP address object
-    //
-    QHostAddress ipAddress;
+    if (url.isEmpty() || !url.isValid()) {
+        return QHostAddress();
+    }
 
-    //
-    // Get the IP address
-    //
-    // If the IP address is not to be determined for the local machine, we can use QHostInfo to
-    // determine it. Otherwise we need to use QNetworkInterface for it.
-    //
-    if (name.toUpper() == QHostInfo::localHostName().toUpper() || name.toUpper() == machineNetbiosName().toUpper()) {
+    QHostAddress ipAddress;
+    QString hostName = url.host();
+
+    // Get the IP address.
+    if (hostName == QHostInfo::localHostName().toLower() || hostName == machineNetbiosName().toLower()) {
         // FIXME: Do we need to honor 'interfaces' here?
         QList<QHostAddress> addresses = QNetworkInterface::allAddresses();
 
@@ -140,7 +137,33 @@ QHostAddress Smb4KClientBaseJob::lookupIpAddress(const QString &name)
         // IPv4 address over the IPv6 address.
         for (const QHostAddress &addr : std::as_const(addresses)) {
             // We only use global addresses.
-            if (addr.isGlobal()) {
+            if (!addr.isGlobal()) {
+                continue;
+            }
+
+            if (addr.protocol() == QAbstractSocket::IPv4Protocol) {
+                ipAddress = addr;
+                break;
+            } else if (addr.protocol() == QAbstractSocket::IPv6Protocol) {
+                // FIXME: Use the right address here.
+                ipAddress = addr;
+            }
+        }
+    } else {
+        // Get the IP address
+        QHostInfo hostInfo = QHostInfo::fromName(hostName);
+
+        if (hostInfo.error() == QHostInfo::NoError) {
+            QList<QHostAddress> addresses = hostInfo.addresses();
+
+            // Get the IP address for the host. For the time being, prefer the
+            // IPv4 address over the IPv6 address.
+            for (const QHostAddress &addr : std::as_const(addresses)) {
+                // We only use global addresses.
+                if (!addr.isGlobal()) {
+                    continue;
+                }
+
                 if (addr.protocol() == QAbstractSocket::IPv4Protocol) {
                     ipAddress = addr;
                     break;
@@ -150,32 +173,22 @@ QHostAddress Smb4KClientBaseJob::lookupIpAddress(const QString &name)
                 }
             }
         }
-    } else {
-        // Get the IP address
-        QHostInfo hostInfo = QHostInfo::fromName(name);
+    }
 
-        if (hostInfo.error() == QHostInfo::NoError) {
-            QList<QHostAddress> addresses = hostInfo.addresses();
+    if (ipAddress.isNull()) {
+        // If we cannot find a host's IP address, use the one from custom settings.
+        CustomSettingsPtr customSettings = Smb4KCustomSettingsManager::self()->findCustomSettings(url);
 
-            // Get the IP address for the host. For the time being, prefer the
-            // IPv4 address over the IPv6 address.
-            for (const QHostAddress &addr : std::as_const(addresses)) {
-                // We only use global addresses.
-                if (addr.isGlobal()) {
-                    if (addr.protocol() == QAbstractSocket::IPv4Protocol) {
-                        ipAddress = addr;
-                        break;
-                    } else if (addr.protocol() == QAbstractSocket::IPv6Protocol) {
-                        // FIXME: Use the right address here.
-                        ipAddress = addr;
-                    }
-                }
-            }
+        if (customSettings && customSettings->hasIpAddress()) {
+            ipAddress.setAddress(customSettings->ipAddress());
         }
+    } else {
+        // FIXME: What if they deviate? Overwrite the one from the custom settings?
     }
 
     return ipAddress;
 }
+
 
 //
 // Authentication function for libsmbclient
@@ -205,6 +218,8 @@ static void get_auth_data_with_context_fn(SMBCCTX *context,
 Smb4KClientJob::Smb4KClientJob(QObject *parent)
     : Smb4KClientBaseJob(parent)
 {
+    connect(this, &KJob::finished, this, &Smb4KClientJob::slotFinishJob);
+    connect(Smb4KCredentialsManager::self(), &Smb4KCredentialsManager::loginCredentialsRead, this, &Smb4KClientJob::slotLoginCredentialsRead);
 }
 
 Smb4KClientJob::~Smb4KClientJob()
@@ -213,8 +228,37 @@ Smb4KClientJob::~Smb4KClientJob()
 
 void Smb4KClientJob::start()
 {
-    QTimer::singleShot(50, this, SLOT(slotStartJob()));
-    connect(this, &KJob::finished, this, &Smb4KClientJob::slotFinishJob);
+    // Get credentials depending on the network item.
+    switch ((*pNetworkItem)->type()) {
+    case Host: {
+        HostPtr host = (*pNetworkItem).staticCast<Smb4KHost>();
+        Smb4KCredentialsManager::self()->readLoginCredentials(host);
+        break;
+    }
+    case Share: {
+        SharePtr share = (*pNetworkItem).staticCast<Smb4KShare>();
+        Smb4KCredentialsManager::self()->readLoginCredentials(share);
+        break;
+    }
+    case FileOrDirectory: {
+        FilePtr file = (*pNetworkItem).staticCast<Smb4KFile>();
+
+        if (file->isDirectory()) {
+            SharePtr share = SharePtr::create();
+            share->setWorkgroupName(file->workgroupName());
+            share->setHostName(file->hostName());
+            share->setShareName(file->shareName());
+            Smb4KCredentialsManager::self()->readLoginCredentials(share);
+        } else {
+            QTimer::singleShot(50, this, SLOT(slotStartJob()));
+        }
+        break;
+    }
+    default: {
+        QTimer::singleShot(50, this, SLOT(slotStartJob()));
+        break;
+    }
+    }
 }
 
 void Smb4KClientJob::setPrintFileItem(const KFileItem &item)
@@ -256,23 +300,12 @@ void Smb4KClientJob::get_auth_data_fn(const char *server,
         break;
     }
     case Workgroup: {
-        // Samba's client library isn't used for domain lookup anymore
+        // Samba's client library is not used for domain lookup anymore.
         break;
     }
     case Host: {
-        //
-        // The host object
-        //
         HostPtr host = (*pNetworkItem).staticCast<Smb4KHost>();
 
-        //
-        // Get the authentication data
-        //
-        Smb4KCredentialsManager::self()->readLoginCredentials(host);
-
-        //
-        // Copy the authentication data
-        //
         if (host->hasUserInfo()) {
             qstrncpy(username, host->userName().toUtf8().data(), maxLenUsername);
             qstrncpy(password, host->password().toUtf8().data(), maxLenPassword);
@@ -281,19 +314,8 @@ void Smb4KClientJob::get_auth_data_fn(const char *server,
         break;
     }
     case Share: {
-        //
-        // The share object
-        //
         SharePtr share = (*pNetworkItem).staticCast<Smb4KShare>();
 
-        //
-        // Get the authentication data
-        //
-        Smb4KCredentialsManager::self()->readLoginCredentials(share);
-
-        //
-        // Copy the authentication data
-        //
         if (share->hasUserInfo()) {
             qstrncpy(username, share->userName().toUtf8().data(), maxLenUsername);
             qstrncpy(password, share->password().toUtf8().data(), maxLenPassword);
@@ -302,30 +324,12 @@ void Smb4KClientJob::get_auth_data_fn(const char *server,
         break;
     }
     case FileOrDirectory: {
-        //
-        // The file object
-        //
         FilePtr file = (*pNetworkItem).staticCast<Smb4KFile>();
 
         if (file->isDirectory()) {
-            SharePtr share = SharePtr::create();
-            share->setWorkgroupName(file->workgroupName());
-            share->setHostName(file->hostName());
-            share->setShareName(file->shareName());
-            share->setUserName(file->userName());
-            share->setPassword(file->password());
-
-            //
-            // Get the authentication data
-            //
-            Smb4KCredentialsManager::self()->readLoginCredentials(share);
-
-            //
-            // Copy the authentication data
-            //
-            if (share->hasUserInfo()) {
-                qstrncpy(username, share->userName().toUtf8().data(), maxLenUsername);
-                qstrncpy(password, share->password().toUtf8().data(), maxLenPassword);
+            if (file->hasUserInfo()) {
+                qstrncpy(username, file->userName().toUtf8().data(), maxLenUsername);
+                qstrncpy(password, file->password().toUtf8().data(), maxLenPassword);
             }
         }
 
@@ -339,9 +343,7 @@ void Smb4KClientJob::get_auth_data_fn(const char *server,
 
 void Smb4KClientJob::initClientLibrary()
 {
-    //
     // Get new context
-    //
     m_context = smbc_new_context();
 
     if (!m_context) {
@@ -354,9 +356,7 @@ void Smb4KClientJob::initClientLibrary()
         return;
     }
 
-    //
     // Init the context
-    //
     m_context = smbc_init_context(m_context);
 
     if (!m_context) {
@@ -364,58 +364,29 @@ void Smb4KClientJob::initClientLibrary()
 
         setError(ClientError);
         setErrorText(QString::fromUtf8(strerror(errorCode), -1));
+
         emitResult();
         return;
     }
 
-    //
-    // Get the custom options
-    //
-    CustomSettingsPtr options = Smb4KCustomSettingsManager::self()->findCustomSettings(*pNetworkItem);
-
-    //
     // Set debug level
-    //
     smbc_setDebug(m_context, SMBC_DEBUG);
 
-    //
     // Set the NetBIOS name and the workgroup to make connections
-    //
     switch ((*pNetworkItem)->type()) {
     case Network: {
-        //
         // We do not know about the servers and the domains/workgroups
         // present. So, do not set anything and use the default.
-        //
         break;
     }
     case Workgroup: {
-        WorkgroupPtr workgroup = (*pNetworkItem).staticCast<Smb4KWorkgroup>();
-
-        //
-        // Only set the NetBIOS name, if the workgroup entry has a master browser
-        //
-        if (workgroup->hasMasterBrowser()) {
-            smbc_setNetbiosName(m_context, workgroup->masterBrowserName().toUtf8().data());
-        }
-
-        //
-        // In case this domain/workgroup was discovered by the DNS-SD service, the workgroup/domain
-        // might not be identical with the one defined in the network neighborhood. Thus, only set
-        // the workgroup if no DNS-SD discovery was used.
-        //
-        if (!workgroup->dnsDiscovered()) {
-            smbc_setWorkgroup(m_context, workgroup->workgroupName().toUtf8().data());
-        }
-
+        // Samba's client library is not used for domain lookups
         break;
     }
     case Host: {
-        //
         // In case the domain/workgroup was discovered by the DNS-SD service, the
         // workgroup/domain might not be identical with the one defined in the network
         // neighborhood. Thus, only set the workgroup if no DNS-SD discovery was used.
-        //
         HostPtr host = (*pNetworkItem).staticCast<Smb4KHost>();
         WorkgroupPtr workgroup = findWorkgroup(host->workgroupName());
 
@@ -423,19 +394,14 @@ void Smb4KClientJob::initClientLibrary()
             smbc_setWorkgroup(m_context, host->workgroupName().toUtf8().data());
         }
 
-        //
         // Set the NetBIOS name
-        //
         smbc_setNetbiosName(m_context, host->hostName().toUtf8().data());
-
         break;
     }
     case Share: {
-        //
         // In case the domain/workgroup was discovered by the DNS-SD service, the
         // workgroup/domain might not be identical with the one defined in the network
         // neighborhood. Thus, only set the workgroup if no DNS-SD discovery was used.
-        //
         SharePtr share = (*pNetworkItem).staticCast<Smb4KShare>();
         WorkgroupPtr workgroup = findWorkgroup(share->workgroupName());
 
@@ -443,19 +409,14 @@ void Smb4KClientJob::initClientLibrary()
             smbc_setWorkgroup(m_context, share->workgroupName().toUtf8().data());
         }
 
-        //
         // Set the NetBIOS name
-        //
         smbc_setNetbiosName(m_context, share->hostName().toUtf8().data());
-
         break;
     }
     case FileOrDirectory: {
-        //
         // In case the domain/workgroup was discovered by the DNS-SD service, the
         // workgroup/domain might not be identical with the one defined in the network
         // neighborhood. Thus, only set the workgroup if no DNS-SD discovery was used.
-        //
         FilePtr file = (*pNetworkItem).staticCast<Smb4KFile>();
 
         if (file->isDirectory()) {
@@ -465,9 +426,7 @@ void Smb4KClientJob::initClientLibrary()
                 smbc_setWorkgroup(m_context, file->workgroupName().toUtf8().data());
             }
 
-            //
             // Set the NetBIOS name
-            //
             smbc_setNetbiosName(m_context, file->hostName().toUtf8().data());
         }
 
@@ -478,44 +437,39 @@ void Smb4KClientJob::initClientLibrary()
     }
     }
 
-    //
     // Set the user for making the connection
     //
-    // To be able to connect to a Windows 10 server and get the list
+    // To be able to connect to a Windows >= 10 server and get the list
     // of shared resources, use the 'guest' user here, if the URL
     // does not provide a user name.
-    //
     if (!(*pNetworkItem)->url().userName().isEmpty()) {
         smbc_setUser(m_context, (*pNetworkItem)->url().userName().toUtf8().data());
     } else {
         smbc_setUser(m_context, "guest");
     }
 
-    //
     // Set the user data (this class)
-    //
     smbc_setOptionUserData(m_context, this);
 
-    //
     // Set number of master browsers to be used
-    //
     if (Smb4KSettings::largeNetworkNeighborhood()) {
         smbc_setOptionBrowseMaxLmbCount(m_context, 3);
     } else {
         smbc_setOptionBrowseMaxLmbCount(m_context, 0 /* all master browsers */);
     }
 
-    //
+    // Get the custom settings object for the network item
+    CustomSettingsPtr customSettings = Smb4KCustomSettingsManager::self()->findCustomSettings(*pNetworkItem);
+
     // Set the protocol version if desired
-    //
     int minimal = -1;
     int maximal = -1;
     QString minimalClientProtocolVersionString, maximalClientProtocolVersionString;
 
-    if (options) {
-        if (options->useClientProtocolVersions()) {
-            minimal = options->minimalClientProtocolVersion();
-            maximal = options->maximalClientProtocolVersion();
+    if (customSettings) {
+        if (customSettings->useClientProtocolVersions()) {
+            minimal = customSettings->minimalClientProtocolVersion();
+            maximal = customSettings->maximalClientProtocolVersion();
         }
     } else {
         if (Smb4KSettings::useClientProtocolVersions()) {
@@ -568,9 +522,7 @@ void Smb4KClientJob::initClientLibrary()
         smbc_setOptionProtocols(m_context, nullptr, nullptr);
     }
 
-    //
     // Set the encryption level
-    //
     if (Smb4KSettings::useEncryptionLevel()) {
         switch (Smb4KSettings::encryptionLevel()) {
         case Smb4KSettings::EnumEncryptionLevel::None: {
@@ -591,21 +543,15 @@ void Smb4KClientJob::initClientLibrary()
         }
     }
 
-    //
     // Set the usage of anonymous login
-    //
     smbc_setOptionNoAutoAnonymousLogin(m_context, false);
 
-    //
     // Set the usage of the winbind ccache
-    //
     smbc_setOptionUseCCache(m_context, Smb4KSettings::useWinbindCCache());
 
-    //
     // Set usage of Kerberos
-    //
-    if (options) {
-        smbc_setOptionUseKerberos(m_context, options->useKerberos());
+    if (customSettings) {
+        smbc_setOptionUseKerberos(m_context, customSettings->useKerberos());
     } else {
         smbc_setOptionUseKerberos(m_context, Smb4KSettings::useKerberos());
     }
@@ -697,40 +643,7 @@ void Smb4KClientJob::doLookups()
     while ((directoryEntry = readDirectory(m_context, directory)) != nullptr) {
         switch (directoryEntry->smbc_type) {
         case SMBC_WORKGROUP: {
-            //
-            // Create a workgroup pointer
-            //
-            WorkgroupPtr workgroup = WorkgroupPtr::create();
-
-            //
-            // Set the workgroup name
-            //
-            QString workgroupName = QString::fromUtf8(directoryEntry->name, -1);
-            workgroup->setWorkgroupName(workgroupName);
-
-            //
-            // Set the master browser
-            //
-            QString masterBrowserName = QString::fromUtf8(directoryEntry->comment, -1);
-            workgroup->setMasterBrowserName(masterBrowserName);
-
-            //
-            // Lookup IP address
-            //
-            QHostAddress address = lookupIpAddress(masterBrowserName);
-
-            //
-            // Process the IP address.
-            // If the address is null, the server most likely went offline. So, skip the
-            // workgroup and delete the pointer.
-            //
-            if (!address.isNull()) {
-                workgroup->setMasterBrowserIpAddress(address);
-                *pWorkgroups << workgroup;
-            } else {
-                workgroup.clear();
-            }
-
+            // Samba's client library is not used for domain lookups
             break;
         }
         case SMBC_SERVER: {
@@ -759,7 +672,7 @@ void Smb4KClientJob::doLookups()
             //
             // Lookup IP address
             //
-            QHostAddress address = lookupIpAddress(hostName);
+            QHostAddress address = lookupIpAddress(host->url());
 
             //
             // Process the IP address.
@@ -815,7 +728,7 @@ void Smb4KClientJob::doLookups()
             //
             // Lookup IP address
             //
-            QHostAddress address = lookupIpAddress((*pNetworkItem)->url().host());
+            QHostAddress address = lookupIpAddress(share->url());
 
             //
             // Process the IP address.
@@ -871,7 +784,7 @@ void Smb4KClientJob::doLookups()
             //
             // Lookup IP address
             //
-            QHostAddress address = lookupIpAddress((*pNetworkItem)->url().host());
+            QHostAddress address = lookupIpAddress(share->url());
 
             //
             // Process the IP address.
@@ -927,7 +840,7 @@ void Smb4KClientJob::doLookups()
             //
             // Lookup IP address
             //
-            QHostAddress address = lookupIpAddress((*pNetworkItem)->url().host());
+            QHostAddress address = lookupIpAddress(share->url());
 
             //
             // Process the IP address.
@@ -976,7 +889,7 @@ void Smb4KClientJob::doLookups()
                 //
                 // Lookup IP address
                 //
-                QHostAddress address = lookupIpAddress((*pNetworkItem)->url().host());
+                QHostAddress address = lookupIpAddress(dir->url());
 
                 //
                 // Process the IP address.
@@ -1024,7 +937,7 @@ void Smb4KClientJob::doLookups()
             //
             // Lookup IP address
             //
-            QHostAddress address = lookupIpAddress((*pNetworkItem)->url().host());
+            QHostAddress address = lookupIpAddress(file->url());
 
             //
             // Process the IP address.
@@ -1222,6 +1135,35 @@ void Smb4KClientJob::doPrinting()
     closePrinter(m_context, printer);
 }
 
+void Smb4KClientJob::slotLoginCredentialsRead(const QUrl &url)
+{
+    switch ((*pNetworkItem)->type()) {
+    case FileOrDirectory: {
+        FilePtr file = (*pNetworkItem).staticCast<Smb4KFile>();
+        QString fileUrlString = file->url().toString(QUrl::RemoveUserInfo | QUrl::RemovePort);
+        QString urlString = url.toString(QUrl::RemoveUserInfo | QUrl::RemovePort);
+
+        if (fileUrlString.startsWith(urlString)) {
+            QUrl tempUrl = file->url();
+            tempUrl.setUserInfo(url.userInfo());
+            file->setUrl(tempUrl);
+        }
+
+        break;
+    }
+    default: {
+        if (url.matches((*pNetworkItem)->url(), QUrl::RemoveUserInfo | QUrl::RemovePort)) {
+            QUrl tempUrl = (*pNetworkItem)->url();
+            tempUrl.setUserInfo(url.userInfo());
+            (*pNetworkItem)->setUrl(tempUrl);
+        }
+        break;
+    }
+    }
+
+    QTimer::singleShot(50, this, SLOT(slotStartJob()));
+}
+
 void Smb4KClientJob::slotStartJob()
 {
     //
@@ -1403,7 +1345,7 @@ void Smb4KDnsDiscoveryJob::slotServiceAdded(KDNSSD::RemoteService::Ptr service)
             //
             // Lookup IP address
             //
-            QHostAddress address = lookupIpAddress(service->serviceName() + QLatin1Char('.') + service->domain());
+            QHostAddress address = lookupIpAddress(host->url());
 
             //
             // Process the IP address.
@@ -1643,7 +1585,7 @@ void Smb4KWsDiscoveryJob::slotProbeMatchReceived(const WSDiscoveryTargetService 
                                     //
                                     // Lookup IP address
                                     //
-                                    QHostAddress address = lookupIpAddress(hostName);
+                                    QHostAddress address = lookupIpAddress(host->url());
 
                                     //
                                     // Process the IP address.
@@ -1837,7 +1779,7 @@ void Smb4KWsDiscoveryJob::slotResolveMatchReceived(const WSDiscoveryTargetServic
                                 //
                                 // Lookup IP address
                                 //
-                                QHostAddress address = lookupIpAddress(hostName);
+                                QHostAddress address = lookupIpAddress(host->url());
 
                                 //
                                 // Process the IP address.
