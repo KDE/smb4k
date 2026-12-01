@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: smb4k\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-22 01:04+0000\n"
+"POT-Creation-Date: 2026-12-01 01:00+0000\n"
 "PO-Revision-Date: 2011-06-20 06:00+0000\n"
 "Last-Translator: Sveinn í Felli <sveinki@nett.is>\n"
 "Language-Team: Icelandic <kde-isl@molar.is>\n"
@@ -1623,28 +1623,28 @@ msgstr ""
 msgid "The format of %1 is not supported."
 msgstr "Netskipunin '%1' er ekki studd af Smb4K."
 
-#: smb4kclient_p.cpp:1191
+#: smb4kclient_p.cpp:1104
 #, fuzzy, kde-format
 msgid "The file %1 could not be read"
 msgstr "Ekki tókst að útbúa möppuna %1."
 
-#: smb4kclient_p.cpp:1208
+#: smb4kclient_p.cpp:1121
 #, fuzzy, kde-format
 msgid "The file %1 could not be printed to %2"
 msgstr "Ekki tókst að finna skipunina %1."
 
-#: smb4kclient_p.cpp:1298
+#: smb4kclient_p.cpp:1240
 #, kde-format
 msgid ""
 "The Zeroconf daemon is not running. No servers are discovered using DNS-SD."
 msgstr ""
 
-#: smb4kclient_p.cpp:1302
+#: smb4kclient_p.cpp:1244
 #, kde-format
 msgid "Zeroconf support is not available in this version of KDE."
 msgstr ""
 
-#: smb4kclient_p.cpp:1306
+#: smb4kclient_p.cpp:1248
 #, kde-format
 msgid "An unknown error with Zeroconf occurred."
 msgstr ""
@@ -2837,26 +2837,26 @@ msgstr "Prentari"
 msgid "IPC"
 msgstr ""
 
-#: smb4ksynchronizer_p.cpp:395
+#: smb4ksynchronizer_p.cpp:396
 #, fuzzy, kde-format
 #| msgid "Synchronizing data..."
 msgctxt "Synchronization is running"
 msgid "Synchronizing"
 msgstr "Samræmi gögn..."
 
-#: smb4ksynchronizer_p.cpp:395 smb4ksynchronizer_p.cpp:476
+#: smb4ksynchronizer_p.cpp:397 smb4ksynchronizer_p.cpp:479
 #, fuzzy, kde-format
 #| msgid "Source:"
 msgid "Source"
 msgstr "Upphaf:"
 
-#: smb4ksynchronizer_p.cpp:395 smb4ksynchronizer_p.cpp:476
+#: smb4ksynchronizer_p.cpp:398 smb4ksynchronizer_p.cpp:479
 #, fuzzy, kde-format
 #| msgid "Destination:"
 msgid "Destination"
 msgstr "Áfangastaður:"
 
-#: smb4ksynchronizer_p.cpp:476
+#: smb4ksynchronizer_p.cpp:479
 #, fuzzy, kde-format
 #| msgid "Synchronizing data..."
 msgid "Synchronizing"

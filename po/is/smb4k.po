@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: smb4k\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-27 01:04+0000\n"
+"POT-Creation-Date: 2026-12-01 01:00+0000\n"
 "PO-Revision-Date: 2026-03-17 10:54+0000\n"
 "Last-Translator: Sveinn í Felli <sv1@fellsnet.is>\n"
 "Language-Team: Icelandic\n"
@@ -319,19 +319,19 @@ msgstr ""
 "svo hægt sé að nota þessar stillingar í næstu skrefum í \n"
 "grunnstillingaglugganum."
 
-#: smb4k/smb4kconfigpageauthentication.cpp:31
+#: smb4k/smb4kconfigpageauthentication.cpp:34
 #, kde-format
 msgid "Default Login"
 msgstr "Sjálfgefin innskráning"
 
-#: smb4k/smb4kconfigpageauthentication.cpp:34
+#: smb4k/smb4kconfigpageauthentication.cpp:37
 #: smb4k/smb4kconfigpagebookmarks.cpp:75 smb4k/smb4khomesuserdialog.cpp:63
 #: smb4k/smb4ktooltip.cpp:230
 #, kde-format
 msgid "Username:"
 msgstr "Notandanafn:"
 
-#: smb4k/smb4kconfigpageauthentication.cpp:42
+#: smb4k/smb4kconfigpageauthentication.cpp:45
 #, kde-format
 msgid "Password:"
 msgstr "Lykilorð:"
@@ -776,58 +776,58 @@ msgid_plural "There are currently %1 shares mounted."
 msgstr[0] "Núna er %1 sameign tengd við kerfið."
 msgstr[1] "Núna eru %1 sameignir tengdar við kerfið."
 
-#: smb4k/smb4kmainwindow.cpp:487
+#: smb4k/smb4kmainwindow.cpp:479
 #, kde-format
 msgid "Looking for workgroups and domains..."
 msgstr "Leita að vinnuhópum og lénum..."
 
-#: smb4k/smb4kmainwindow.cpp:492
+#: smb4k/smb4kmainwindow.cpp:484
 #, kde-format
 msgid "Looking for hosts in domain %1..."
 msgstr "Leita að miðlurum á léninu %1..."
 
-#: smb4k/smb4kmainwindow.cpp:497
+#: smb4k/smb4kmainwindow.cpp:489
 #, kde-format
 msgid "Looking for shares provided by host %1..."
 msgstr "Leita að sameignum sem boðið er upp á af miðlaranum %1..."
 
-#: smb4k/smb4kmainwindow.cpp:505 smb4k/smb4kmainwindow.cpp:514
+#: smb4k/smb4kmainwindow.cpp:497 smb4k/smb4kmainwindow.cpp:506
 #, kde-format
 msgid "Looking for files and directories in %1..."
 msgstr "Leita að skrám og möppum á %1..."
 
-#: smb4k/smb4kmainwindow.cpp:531
+#: smb4k/smb4kmainwindow.cpp:523
 #, kde-format
 msgid "Waking up remote hosts..."
 msgstr "Vek upp fjartengdar vélar..."
 
-#: smb4k/smb4kmainwindow.cpp:536
+#: smb4k/smb4kmainwindow.cpp:528
 #, kde-format
 msgid "Sending file to printer %1..."
 msgstr "Sendi skrá á prentarann %1..."
 
-#: smb4k/smb4kmainwindow.cpp:540
+#: smb4k/smb4kmainwindow.cpp:532
 #, kde-format
 msgid "Searching..."
 msgstr "Leita..."
 
-#: smb4k/smb4kmainwindow.cpp:561 smb4k/smb4kmainwindow.cpp:608
-#: smb4k/smb4kmainwindow.cpp:697
+#: smb4k/smb4kmainwindow.cpp:553 smb4k/smb4kmainwindow.cpp:604
+#: smb4k/smb4kmainwindow.cpp:698
 #, kde-format
 msgid "Done."
 msgstr "Lokið."
 
-#: smb4k/smb4kmainwindow.cpp:579
+#: smb4k/smb4kmainwindow.cpp:567
 #, kde-format
 msgid "Mounting..."
 msgstr "Tengi í skráakerfi"
 
-#: smb4k/smb4kmainwindow.cpp:583
+#: smb4k/smb4kmainwindow.cpp:571
 #, kde-format
 msgid "Unmounting..."
 msgstr "Aftengi..."
 
-#: smb4k/smb4kmainwindow.cpp:587
+#: smb4k/smb4kmainwindow.cpp:575
 #, kde-format
 msgid "Waking up host..."
 msgstr "Vek upp hýsivél..."
@@ -837,12 +837,12 @@ msgstr "Vek upp hýsivél..."
 msgid "%1 has been mounted successfully."
 msgstr "%1 hefur verið tengt eðlilega."
 
-#: smb4k/smb4kmainwindow.cpp:644
+#: smb4k/smb4kmainwindow.cpp:646
 #, kde-format
 msgid "%1 has been unmounted successfully."
 msgstr "%1 hefur verið aftengt eðlilega."
 
-#: smb4k/smb4kmainwindow.cpp:683
+#: smb4k/smb4kmainwindow.cpp:684
 #, kde-format
 msgid "Synchronizing %1"
 msgstr "Samstilli %1"

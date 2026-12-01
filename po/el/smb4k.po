@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-27 01:04+0000\n"
+"POT-Creation-Date: 2026-12-01 01:00+0000\n"
 "PO-Revision-Date: 2024-09-19 16:33+0300\n"
 "Last-Translator: Antonis Geralis <capoiosct@gmail.com>\n"
 "Language-Team: Greek <kde-i18n-el@kde.org>\n"
@@ -323,12 +323,12 @@ msgid ""
 "configuration dialog."
 msgstr ""
 
-#: smb4k/smb4kconfigpageauthentication.cpp:31
+#: smb4k/smb4kconfigpageauthentication.cpp:34
 #, kde-format
 msgid "Default Login"
 msgstr "Προκαθορισμένη σύνδεση"
 
-#: smb4k/smb4kconfigpageauthentication.cpp:34
+#: smb4k/smb4kconfigpageauthentication.cpp:37
 #: smb4k/smb4kconfigpagebookmarks.cpp:75 smb4k/smb4khomesuserdialog.cpp:63
 #: smb4k/smb4ktooltip.cpp:230
 #, fuzzy, kde-format
@@ -336,7 +336,7 @@ msgstr "Προκαθορισμένη σύνδεση"
 msgid "Username:"
 msgstr "Διεπαφή χρήστη"
 
-#: smb4k/smb4kconfigpageauthentication.cpp:42
+#: smb4k/smb4kconfigpageauthentication.cpp:45
 #, kde-format
 msgid "Password:"
 msgstr "Κωδικός πρόσβασης:"
@@ -791,58 +791,58 @@ msgid_plural "There are currently %1 shares mounted."
 msgstr[0] "Υπάρχει προσαρτημένος %1 κοινός πόρος."
 msgstr[1] "Υπάρχουν προσαρτημένοι %1 κοινοί πόροι."
 
-#: smb4k/smb4kmainwindow.cpp:487
+#: smb4k/smb4kmainwindow.cpp:479
 #, kde-format
 msgid "Looking for workgroups and domains..."
 msgstr "Αναζήτηση ομάδων εργασίας και τομέων..."
 
-#: smb4k/smb4kmainwindow.cpp:492
+#: smb4k/smb4kmainwindow.cpp:484
 #, kde-format
 msgid "Looking for hosts in domain %1..."
 msgstr "Αναζήτηση υπολογιστών στον τομέα %1..."
 
-#: smb4k/smb4kmainwindow.cpp:497
+#: smb4k/smb4kmainwindow.cpp:489
 #, kde-format
 msgid "Looking for shares provided by host %1..."
 msgstr "Αναζήτηση κοινών πόρων που παρέχει ο υπολογιστής %1..."
 
-#: smb4k/smb4kmainwindow.cpp:505 smb4k/smb4kmainwindow.cpp:514
+#: smb4k/smb4kmainwindow.cpp:497 smb4k/smb4kmainwindow.cpp:506
 #, kde-format
 msgid "Looking for files and directories in %1..."
 msgstr "Αναζήτηση για αρχεία και καταλόγους στο %1..."
 
-#: smb4k/smb4kmainwindow.cpp:531
+#: smb4k/smb4kmainwindow.cpp:523
 #, kde-format
 msgid "Waking up remote hosts..."
 msgstr "Αφύπνιση απομακρυσμένων υπολογιστών..."
 
-#: smb4k/smb4kmainwindow.cpp:536
+#: smb4k/smb4kmainwindow.cpp:528
 #, kde-format
 msgid "Sending file to printer %1..."
 msgstr "Αποστολή αρχείου στον εκτυπωτή %1.."
 
-#: smb4k/smb4kmainwindow.cpp:540
+#: smb4k/smb4kmainwindow.cpp:532
 #, kde-format
 msgid "Searching..."
 msgstr "Γίνεται αναζήτηση..."
 
-#: smb4k/smb4kmainwindow.cpp:561 smb4k/smb4kmainwindow.cpp:608
-#: smb4k/smb4kmainwindow.cpp:697
+#: smb4k/smb4kmainwindow.cpp:553 smb4k/smb4kmainwindow.cpp:604
+#: smb4k/smb4kmainwindow.cpp:698
 #, kde-format
 msgid "Done."
 msgstr "Έγινε."
 
-#: smb4k/smb4kmainwindow.cpp:579
+#: smb4k/smb4kmainwindow.cpp:567
 #, kde-format
 msgid "Mounting..."
 msgstr "Γίνεται προσάρτηση..."
 
-#: smb4k/smb4kmainwindow.cpp:583
+#: smb4k/smb4kmainwindow.cpp:571
 #, kde-format
 msgid "Unmounting..."
 msgstr "Γίνεται αποπροσάρτηση..."
 
-#: smb4k/smb4kmainwindow.cpp:587
+#: smb4k/smb4kmainwindow.cpp:575
 #, kde-format
 msgid "Waking up host..."
 msgstr "Αφύπνιση υπολογιστή..."
@@ -852,12 +852,12 @@ msgstr "Αφύπνιση υπολογιστή..."
 msgid "%1 has been mounted successfully."
 msgstr "Το %1 έχει προσαρτηθεί με επιτυχία."
 
-#: smb4k/smb4kmainwindow.cpp:644
+#: smb4k/smb4kmainwindow.cpp:646
 #, kde-format
 msgid "%1 has been unmounted successfully."
 msgstr "Το %1 έχει αποπροσαρτηθεί με επιτυχία."
 
-#: smb4k/smb4kmainwindow.cpp:683
+#: smb4k/smb4kmainwindow.cpp:684
 #, kde-format
 msgid "Synchronizing %1"
 msgstr "Συγχρονισμός %1"

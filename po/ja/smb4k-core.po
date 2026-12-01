@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: smb4k\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-22 01:04+0000\n"
+"POT-Creation-Date: 2026-12-01 01:00+0000\n"
 "PO-Revision-Date: 2011-04-24 13:22-0700\n"
 "Last-Translator: Fumiaki Okushi <okushi@kde.gr.jp>\n"
 "Language-Team: Japanese <kde-jp@kde.org>\n"
@@ -1852,30 +1852,30 @@ msgstr ""
 msgid "The format of %1 is not supported."
 msgstr ""
 
-#: smb4kclient_p.cpp:1191
+#: smb4kclient_p.cpp:1104
 #, fuzzy, kde-format
 #| msgid "<qt>The command \"%1\" could not be found.</qt>"
 msgid "The file %1 could not be read"
 msgstr "<qt>コマンド \"%1\" は、見つかりません</qt>"
 
-#: smb4kclient_p.cpp:1208
+#: smb4kclient_p.cpp:1121
 #, fuzzy, kde-format
 #| msgid "<qt>The command \"%1\" could not be found.</qt>"
 msgid "The file %1 could not be printed to %2"
 msgstr "<qt>コマンド \"%1\" は、見つかりません</qt>"
 
-#: smb4kclient_p.cpp:1298
+#: smb4kclient_p.cpp:1240
 #, kde-format
 msgid ""
 "The Zeroconf daemon is not running. No servers are discovered using DNS-SD."
 msgstr ""
 
-#: smb4kclient_p.cpp:1302
+#: smb4kclient_p.cpp:1244
 #, kde-format
 msgid "Zeroconf support is not available in this version of KDE."
 msgstr ""
 
-#: smb4kclient_p.cpp:1306
+#: smb4kclient_p.cpp:1248
 #, kde-format
 msgid "An unknown error with Zeroconf occurred."
 msgstr ""
@@ -3198,26 +3198,26 @@ msgstr "プリンタ"
 msgid "IPC"
 msgstr ""
 
-#: smb4ksynchronizer_p.cpp:395
+#: smb4ksynchronizer_p.cpp:396
 #, fuzzy, kde-format
 #| msgid "Synchronizing %1"
 msgctxt "Synchronization is running"
 msgid "Synchronizing"
 msgstr "%1 を同期中"
 
-#: smb4ksynchronizer_p.cpp:395 smb4ksynchronizer_p.cpp:476
+#: smb4ksynchronizer_p.cpp:397 smb4ksynchronizer_p.cpp:479
 #, fuzzy, kde-format
 #| msgid "Source:"
 msgid "Source"
 msgstr "元:"
 
-#: smb4ksynchronizer_p.cpp:395 smb4ksynchronizer_p.cpp:476
+#: smb4ksynchronizer_p.cpp:398 smb4ksynchronizer_p.cpp:479
 #, fuzzy, kde-format
 #| msgid "Destination:"
 msgid "Destination"
 msgstr "行き先:"
 
-#: smb4ksynchronizer_p.cpp:476
+#: smb4ksynchronizer_p.cpp:479
 #, fuzzy, kde-format
 #| msgid "Synchronizing %1"
 msgid "Synchronizing"

@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: smb4k\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-27 01:04+0000\n"
+"POT-Creation-Date: 2026-12-01 01:00+0000\n"
 "PO-Revision-Date: 2026-02-28 22:55+0100\n"
 "Last-Translator: Iñigo Salvador Azurmendi <xalba@ni.eus>\n"
 "Language-Team: Basque <kde-i18n-eu@kde.org>\n"
@@ -320,19 +320,19 @@ msgstr ""
 "konfiguratzeko elkarrizketa-koadroaren gainerakoan haiek\n"
 "erabili ahal izateko."
 
-#: smb4k/smb4kconfigpageauthentication.cpp:31
+#: smb4k/smb4kconfigpageauthentication.cpp:34
 #, kde-format
 msgid "Default Login"
 msgstr "Saio-hasiera lehenetsia"
 
-#: smb4k/smb4kconfigpageauthentication.cpp:34
+#: smb4k/smb4kconfigpageauthentication.cpp:37
 #: smb4k/smb4kconfigpagebookmarks.cpp:75 smb4k/smb4khomesuserdialog.cpp:63
 #: smb4k/smb4ktooltip.cpp:230
 #, kde-format
 msgid "Username:"
 msgstr "Erabiltzaile-izena:"
 
-#: smb4k/smb4kconfigpageauthentication.cpp:42
+#: smb4k/smb4kconfigpageauthentication.cpp:45
 #, kde-format
 msgid "Password:"
 msgstr "Pasahitza:"
@@ -776,58 +776,58 @@ msgid_plural "There are currently %1 shares mounted."
 msgstr[0] "Une honetan partekatze %1 muntatuta dago."
 msgstr[1] "Une honetan %1 partekatze muntatuta daude."
 
-#: smb4k/smb4kmainwindow.cpp:487
+#: smb4k/smb4kmainwindow.cpp:479
 #, kde-format
 msgid "Looking for workgroups and domains..."
 msgstr "Lantaldeen eta domeinuen bila..."
 
-#: smb4k/smb4kmainwindow.cpp:492
+#: smb4k/smb4kmainwindow.cpp:484
 #, kde-format
 msgid "Looking for hosts in domain %1..."
 msgstr "%1 domeinuko ostalarien bila..."
 
-#: smb4k/smb4kmainwindow.cpp:497
+#: smb4k/smb4kmainwindow.cpp:489
 #, kde-format
 msgid "Looking for shares provided by host %1..."
 msgstr "%1 ostalariak hornitzen dituen partekatzeen bila..."
 
-#: smb4k/smb4kmainwindow.cpp:505 smb4k/smb4kmainwindow.cpp:514
+#: smb4k/smb4kmainwindow.cpp:497 smb4k/smb4kmainwindow.cpp:506
 #, kde-format
 msgid "Looking for files and directories in %1..."
 msgstr "%1(e)ko fitxategien eta direktorioen bila..."
 
-#: smb4k/smb4kmainwindow.cpp:531
+#: smb4k/smb4kmainwindow.cpp:523
 #, kde-format
 msgid "Waking up remote hosts..."
 msgstr "Urruneko ostalaria esnatzen..."
 
-#: smb4k/smb4kmainwindow.cpp:536
+#: smb4k/smb4kmainwindow.cpp:528
 #, kde-format
 msgid "Sending file to printer %1..."
 msgstr "Fitxategia %1 inprimagailura bidaltzen..."
 
-#: smb4k/smb4kmainwindow.cpp:540
+#: smb4k/smb4kmainwindow.cpp:532
 #, kde-format
 msgid "Searching..."
 msgstr "Bilatzen..."
 
-#: smb4k/smb4kmainwindow.cpp:561 smb4k/smb4kmainwindow.cpp:608
-#: smb4k/smb4kmainwindow.cpp:697
+#: smb4k/smb4kmainwindow.cpp:553 smb4k/smb4kmainwindow.cpp:604
+#: smb4k/smb4kmainwindow.cpp:698
 #, kde-format
 msgid "Done."
 msgstr "Eginda."
 
-#: smb4k/smb4kmainwindow.cpp:579
+#: smb4k/smb4kmainwindow.cpp:567
 #, kde-format
 msgid "Mounting..."
 msgstr "Muntatzen..."
 
-#: smb4k/smb4kmainwindow.cpp:583
+#: smb4k/smb4kmainwindow.cpp:571
 #, kde-format
 msgid "Unmounting..."
 msgstr "Desmuntatzen..."
 
-#: smb4k/smb4kmainwindow.cpp:587
+#: smb4k/smb4kmainwindow.cpp:575
 #, kde-format
 msgid "Waking up host..."
 msgstr "Ostalaria esnatzen..."
@@ -837,12 +837,12 @@ msgstr "Ostalaria esnatzen..."
 msgid "%1 has been mounted successfully."
 msgstr "%1 ondo muntatu da."
 
-#: smb4k/smb4kmainwindow.cpp:644
+#: smb4k/smb4kmainwindow.cpp:646
 #, kde-format
 msgid "%1 has been unmounted successfully."
 msgstr "%1 ondo desmuntatu da."
 
-#: smb4k/smb4kmainwindow.cpp:683
+#: smb4k/smb4kmainwindow.cpp:684
 #, kde-format
 msgid "Synchronizing %1"
 msgstr "%1 sinkronizatzea"

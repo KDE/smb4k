@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: sv\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-27 01:04+0000\n"
+"POT-Creation-Date: 2026-12-01 01:00+0000\n"
 "PO-Revision-Date: 2026-07-16 06:57+0200\n"
 "Last-Translator: Stefan Asserhäll <stefan.asserhall@gmail.com>\n"
 "Language-Team: Swedish <kde-i18n-doc@kde.org>\n"
@@ -318,19 +318,19 @@ msgstr ""
 "verkställa dem för att kunna använda dem i\n"
 "resten av inställningsdialogrutan."
 
-#: smb4k/smb4kconfigpageauthentication.cpp:31
+#: smb4k/smb4kconfigpageauthentication.cpp:34
 #, kde-format
 msgid "Default Login"
 msgstr "Standardinloggning"
 
-#: smb4k/smb4kconfigpageauthentication.cpp:34
+#: smb4k/smb4kconfigpageauthentication.cpp:37
 #: smb4k/smb4kconfigpagebookmarks.cpp:75 smb4k/smb4khomesuserdialog.cpp:63
 #: smb4k/smb4ktooltip.cpp:230
 #, kde-format
 msgid "Username:"
 msgstr "Användarnamn:"
 
-#: smb4k/smb4kconfigpageauthentication.cpp:42
+#: smb4k/smb4kconfigpageauthentication.cpp:45
 #, kde-format
 msgid "Password:"
 msgstr "Lösenord:"
@@ -774,58 +774,58 @@ msgid_plural "There are currently %1 shares mounted."
 msgstr[0] "För närvarande är %1 delad resurs monterad."
 msgstr[1] "För närvarande är %1 delade resurser monterade."
 
-#: smb4k/smb4kmainwindow.cpp:487
+#: smb4k/smb4kmainwindow.cpp:479
 #, kde-format
 msgid "Looking for workgroups and domains..."
 msgstr "Söker arbetsgrupper och domäner..."
 
-#: smb4k/smb4kmainwindow.cpp:492
+#: smb4k/smb4kmainwindow.cpp:484
 #, kde-format
 msgid "Looking for hosts in domain %1..."
 msgstr "Söker värddatorer i domänen %1..."
 
-#: smb4k/smb4kmainwindow.cpp:497
+#: smb4k/smb4kmainwindow.cpp:489
 #, kde-format
 msgid "Looking for shares provided by host %1..."
 msgstr "Söker efter delade resurser som tillhandahålls av värddatorn %1..."
 
-#: smb4k/smb4kmainwindow.cpp:505 smb4k/smb4kmainwindow.cpp:514
+#: smb4k/smb4kmainwindow.cpp:497 smb4k/smb4kmainwindow.cpp:506
 #, kde-format
 msgid "Looking for files and directories in %1..."
 msgstr "Söker efter filer och kataloger i %1..."
 
-#: smb4k/smb4kmainwindow.cpp:531
+#: smb4k/smb4kmainwindow.cpp:523
 #, kde-format
 msgid "Waking up remote hosts..."
 msgstr "Väcker fjärrdatorer..."
 
-#: smb4k/smb4kmainwindow.cpp:536
+#: smb4k/smb4kmainwindow.cpp:528
 #, kde-format
 msgid "Sending file to printer %1..."
 msgstr "Skickar fil till skrivaren %1..."
 
-#: smb4k/smb4kmainwindow.cpp:540
+#: smb4k/smb4kmainwindow.cpp:532
 #, kde-format
 msgid "Searching..."
 msgstr "Söker..."
 
-#: smb4k/smb4kmainwindow.cpp:561 smb4k/smb4kmainwindow.cpp:608
-#: smb4k/smb4kmainwindow.cpp:697
+#: smb4k/smb4kmainwindow.cpp:553 smb4k/smb4kmainwindow.cpp:604
+#: smb4k/smb4kmainwindow.cpp:698
 #, kde-format
 msgid "Done."
 msgstr "Klar."
 
-#: smb4k/smb4kmainwindow.cpp:579
+#: smb4k/smb4kmainwindow.cpp:567
 #, kde-format
 msgid "Mounting..."
 msgstr "Monterar ..."
 
-#: smb4k/smb4kmainwindow.cpp:583
+#: smb4k/smb4kmainwindow.cpp:571
 #, kde-format
 msgid "Unmounting..."
 msgstr "Avmonterar ..."
 
-#: smb4k/smb4kmainwindow.cpp:587
+#: smb4k/smb4kmainwindow.cpp:575
 #, kde-format
 msgid "Waking up host..."
 msgstr "Väcker värddator ..."
@@ -835,12 +835,12 @@ msgstr "Väcker värddator ..."
 msgid "%1 has been mounted successfully."
 msgstr "%1 har monterats med lyckat resultat."
 
-#: smb4k/smb4kmainwindow.cpp:644
+#: smb4k/smb4kmainwindow.cpp:646
 #, kde-format
 msgid "%1 has been unmounted successfully."
 msgstr "%1 har avmonterats med lyckat resultat."
 
-#: smb4k/smb4kmainwindow.cpp:683
+#: smb4k/smb4kmainwindow.cpp:684
 #, kde-format
 msgid "Synchronizing %1"
 msgstr "Synkroniserar %1"

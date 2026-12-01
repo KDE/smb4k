@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: smb4k\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-27 01:04+0000\n"
+"POT-Creation-Date: 2026-12-01 01:00+0000\n"
 "PO-Revision-Date: 2026-11-07 09:16+0100\n"
 "Last-Translator: Josep M. Ferrer <txemaq@gmail.com>\n"
 "Language-Team: Catalan <kde-i18n-ca@kde.org>\n"
@@ -317,19 +317,19 @@ msgstr ""
 "Heu fet canvis als perfils. Cal aplicar-los en ordre per tal\n"
 "de poder-los utilitzar a la resta del diàleg de configuració."
 
-#: smb4k/smb4kconfigpageauthentication.cpp:31
+#: smb4k/smb4kconfigpageauthentication.cpp:34
 #, kde-format
 msgid "Default Login"
 msgstr "Connexió predeterminada"
 
-#: smb4k/smb4kconfigpageauthentication.cpp:34
+#: smb4k/smb4kconfigpageauthentication.cpp:37
 #: smb4k/smb4kconfigpagebookmarks.cpp:75 smb4k/smb4khomesuserdialog.cpp:63
 #: smb4k/smb4ktooltip.cpp:230
 #, kde-format
 msgid "Username:"
 msgstr "Nom d'usuari:"
 
-#: smb4k/smb4kconfigpageauthentication.cpp:42
+#: smb4k/smb4kconfigpageauthentication.cpp:45
 #, kde-format
 msgid "Password:"
 msgstr "Contrasenya:"
@@ -774,58 +774,58 @@ msgid_plural "There are currently %1 shares mounted."
 msgstr[0] "Actualment hi ha %1 compartició muntada."
 msgstr[1] "Actualment hi ha %1 comparticions muntades."
 
-#: smb4k/smb4kmainwindow.cpp:487
+#: smb4k/smb4kmainwindow.cpp:479
 #, kde-format
 msgid "Looking for workgroups and domains..."
 msgstr "Buscant grups de treball i dominis…"
 
-#: smb4k/smb4kmainwindow.cpp:492
+#: smb4k/smb4kmainwindow.cpp:484
 #, kde-format
 msgid "Looking for hosts in domain %1..."
 msgstr "Buscant amfitrions en el domini %1…"
 
-#: smb4k/smb4kmainwindow.cpp:497
+#: smb4k/smb4kmainwindow.cpp:489
 #, kde-format
 msgid "Looking for shares provided by host %1..."
 msgstr "Buscant comparticions proporcionades per l'amfitrió %1…"
 
-#: smb4k/smb4kmainwindow.cpp:505 smb4k/smb4kmainwindow.cpp:514
+#: smb4k/smb4kmainwindow.cpp:497 smb4k/smb4kmainwindow.cpp:506
 #, kde-format
 msgid "Looking for files and directories in %1..."
 msgstr "Buscant fitxers i directoris a %1…"
 
-#: smb4k/smb4kmainwindow.cpp:531
+#: smb4k/smb4kmainwindow.cpp:523
 #, kde-format
 msgid "Waking up remote hosts..."
 msgstr "Activant els amfitrions remots…"
 
-#: smb4k/smb4kmainwindow.cpp:536
+#: smb4k/smb4kmainwindow.cpp:528
 #, kde-format
 msgid "Sending file to printer %1..."
 msgstr "S'està enviant un fitxer a la impressora %1…"
 
-#: smb4k/smb4kmainwindow.cpp:540
+#: smb4k/smb4kmainwindow.cpp:532
 #, kde-format
 msgid "Searching..."
 msgstr "S'està buscant…"
 
-#: smb4k/smb4kmainwindow.cpp:561 smb4k/smb4kmainwindow.cpp:608
-#: smb4k/smb4kmainwindow.cpp:697
+#: smb4k/smb4kmainwindow.cpp:553 smb4k/smb4kmainwindow.cpp:604
+#: smb4k/smb4kmainwindow.cpp:698
 #, kde-format
 msgid "Done."
 msgstr "Fet."
 
-#: smb4k/smb4kmainwindow.cpp:579
+#: smb4k/smb4kmainwindow.cpp:567
 #, kde-format
 msgid "Mounting..."
 msgstr "S'està muntant…"
 
-#: smb4k/smb4kmainwindow.cpp:583
+#: smb4k/smb4kmainwindow.cpp:571
 #, kde-format
 msgid "Unmounting..."
 msgstr "S'està desmuntant…"
 
-#: smb4k/smb4kmainwindow.cpp:587
+#: smb4k/smb4kmainwindow.cpp:575
 #, kde-format
 msgid "Waking up host..."
 msgstr "Activant l'amfitrió…"
@@ -835,12 +835,12 @@ msgstr "Activant l'amfitrió…"
 msgid "%1 has been mounted successfully."
 msgstr "%1 s'ha muntat correctament."
 
-#: smb4k/smb4kmainwindow.cpp:644
+#: smb4k/smb4kmainwindow.cpp:646
 #, kde-format
 msgid "%1 has been unmounted successfully."
 msgstr "%1 s'ha desmuntat correctament."
 
-#: smb4k/smb4kmainwindow.cpp:683
+#: smb4k/smb4kmainwindow.cpp:684
 #, kde-format
 msgid "Synchronizing %1"
 msgstr "S'està sincronitzant «%1»"
