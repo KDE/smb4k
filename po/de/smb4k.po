@@ -4,13 +4,14 @@
 # SPDX-FileCopyrightText: 2010-2021 Burkhard Lück <lueck@hube-lueck.de>
 # SPDX-FileCopyrightText: 2022 Frank Steinmetzger <dev-kde@felsenfleischer.de>
 # SPDX-FileCopyrightText: 2025 Alois Spitzbart <spitz234@hotmail.com>
+# SPDX-FileCopyrightText: 2026 Philipp Kiemle <l10n.daphipz@fastmail.de>
 msgid ""
 msgstr ""
 "Project-Id-Version: smb4k\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-11-27 03:07+0000\n"
-"PO-Revision-Date: 2026-11-22 11:22+0100\n"
-"Last-Translator: Alexander Reinholdt <alexander.reinholdt@kdemail.net>\n"
+"PO-Revision-Date: 2026-12-02 23:50+0100\n"
+"Last-Translator: Philipp Kiemle <l10n.daphipz@fastmail.de>\n"
 "Language-Team: German <kde-i18n-de@kde.org>\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
@@ -725,37 +726,37 @@ msgstr[1] "Zurzeit sind %1 Freigaben eingehängt."
 #: smb4k/smb4kmainwindow.cpp:485
 #, kde-format
 msgid "Looking for workgroups and domains..."
-msgstr "Es wird nach Arbeitsgruppen und Domänen gesucht …"
+msgstr "Es wird nach Arbeitsgruppen und Domänen gesucht …"
 
 #: smb4k/smb4kmainwindow.cpp:490
 #, kde-format
 msgid "Looking for hosts in domain %1..."
-msgstr "Es wird nach Rechnern in der Domäne %1 gesucht …"
+msgstr "Es wird nach Rechnern in der Domäne %1 gesucht …"
 
 #: smb4k/smb4kmainwindow.cpp:495
 #, kde-format
 msgid "Looking for shares provided by host %1..."
-msgstr "Es wird nach Freigaben auf dem Rechner %1 gesucht …"
+msgstr "Es wird nach Freigaben auf dem Rechner %1 gesucht …"
 
 #: smb4k/smb4kmainwindow.cpp:503 smb4k/smb4kmainwindow.cpp:512
 #, kde-format
 msgid "Looking for files and directories in %1..."
-msgstr "Es wird nach Dateien und Ordnern in %1 gesucht …"
+msgstr "Es wird nach Dateien und Ordnern in %1 gesucht …"
 
 #: smb4k/smb4kmainwindow.cpp:529
 #, kde-format
 msgid "Waking up remote hosts..."
-msgstr "Entfernte Rechner werden aufgeweckt …"
+msgstr "Entfernte Rechner werden aufgeweckt …"
 
 #: smb4k/smb4kmainwindow.cpp:534
 #, kde-format
 msgid "Sending file to printer %1..."
-msgstr "Datei wird zum Drucker %1 gesendet …"
+msgstr "Datei wird zum Drucker %1 gesendet …"
 
 #: smb4k/smb4kmainwindow.cpp:538
 #, kde-format
 msgid "Searching..."
-msgstr "Suchen …"
+msgstr "Suchen …"
 
 #: smb4k/smb4kmainwindow.cpp:559 smb4k/smb4kmainwindow.cpp:598
 #: smb4k/smb4kmainwindow.cpp:683
@@ -766,32 +767,32 @@ msgstr "Fertig."
 #: smb4k/smb4kmainwindow.cpp:569
 #, kde-format
 msgid "Mounting..."
-msgstr "Einhängen …"
+msgstr "Einhängen …"
 
 #: smb4k/smb4kmainwindow.cpp:573
 #, kde-format
 msgid "Unmounting..."
-msgstr "Aushängen …"
+msgstr "Aushängen …"
 
 #: smb4k/smb4kmainwindow.cpp:577
 #, kde-format
 msgid "Waking up host..."
-msgstr "Rechner wird aufgeweckt …"
+msgstr "Rechner wird aufgeweckt …"
 
 #: smb4k/smb4kmainwindow.cpp:607
 #, kde-format
 msgid "%1 has been mounted successfully."
-msgstr "%1 ist erfolgreich eingehängt worden."
+msgstr "%1 wurde erfolgreich eingehängt."
 
 #: smb4k/smb4kmainwindow.cpp:630
 #, kde-format
 msgid "%1 has been unmounted successfully."
-msgstr "%1 ist erfolgreich ausgehängt worden."
+msgstr "%1 wurde erfolgreich ausgehängt."
 
 #: smb4k/smb4kmainwindow.cpp:669
 #, kde-format
 msgid "Synchronizing %1"
-msgstr "%1 wird abgeglichen …"
+msgstr "%1 wird synchronisiert …"
 
 #: smb4k/smb4kmountdialog.cpp:34
 #, kde-format

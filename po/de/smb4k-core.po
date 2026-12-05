@@ -5,13 +5,14 @@
 # SPDX-FileCopyrightText: 2022 Frank Steinmetzger <dev-kde@felsenfleischer.de>
 # SPDX-FileCopyrightText: 2025 Alois Spitzbart <spitz234@hotmail.com>
 # SPDX-FileCopyrightText: 2025 Johannes Obermayr <johannesobermayr@gmx.de>
+# SPDX-FileCopyrightText: 2026 Philipp Kiemle <l10n.daphipz@fastmail.de>
 msgid ""
 msgstr ""
 "Project-Id-Version: smb4k-core\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-11-07 03:00+0000\n"
-"PO-Revision-Date: 2026-11-22 11:12+0100\n"
-"Last-Translator: Alexander Reinholdt <alexander.reinholdt@kdemail.net>\n"
+"PO-Revision-Date: 2026-12-02 23:49+0100\n"
+"Last-Translator: Philipp Kiemle <l10n.daphipz@fastmail.de>\n"
 "Language-Team: German <kde-i18n-de@kde.org>\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
@@ -425,7 +426,7 @@ msgstr ""
 #: smb4k.kcfg:173
 #, kde-format
 msgid "This computer is on a large network neighborhood"
-msgstr "Der Rechner befindet sich in einer großen Netzwerkumgebung"
+msgstr "Dieser Rechner befindet sich in einer großen Netzwerkumgebung"
 
 #. i18n: ectx: whatsthis, entry (LargeNetworkNeighborhood), group (Network)
 #: smb4k.kcfg:174
@@ -437,12 +438,12 @@ msgid ""
 "limits the number of used local master browsers to three. This can reduced "
 "the time consumption on large network neighborhoods considerably."
 msgstr ""
-"Im Fall, dass sich der Rechner in einer großen Netzwerkumgebung befindet, "
-"kann die Suche nach allen Arbeitsgruppen, Rechnern und Freigaben lange "
-"dauern, weil in der Standardkonfiguration alle Masterbrowser abgefragt "
-"werden. Durch das Einschalten dieser Einstellung wird die Zahl der genutzten "
-"Masterbrowser auf drei beschränkt. Dies kann die Wartezeit bei großen "
-"Netzwerkumgebungen deutlich reduzieren."
+"Wenn sich der Rechner in einer großen Netzwerkumgebung befindet, kann die "
+"Suche nach allen Arbeitsgruppen, Rechnern und Freigaben lange dauern, weil "
+"in der Standardkonfiguration alle Masterbrowser abgefragt werden. Durch das "
+"Aktivieren dieser Einstellung wird die Zahl der genutzten Masterbrowser auf "
+"drei beschränkt. Dies kann die benötigte Zeit bei großen Netzwerkumgebungen "
+"deutlich reduzieren."
 
 #. i18n: ectx: label, entry (MasterBrowsersRequireAuth), group (Network)
 #: smb4k.kcfg:178
@@ -586,11 +587,11 @@ msgid ""
 "magic packet send via a UDP socket to wake up remote servers. If you want to "
 "take advantage of the Wake-On-LAN feature, you need to enable this option."
 msgstr ""
-"Wake-On-LAN (WOL) ist ein Standard, der das Anschalten oder Aufwecken eines "
-"Rechners durch ein über das Netzwerk gesendetes Datenpaket erlaubt. Smb4K "
+"Wake-On-LAN (WOL) ist ein Standard, der das Einschalten oder Aufwecken eines "
+"Rechners durch ein über das Netzwerk gesendetes Datenpaket ermöglicht. Smb4K "
 "nutzt ein über einen UDP-Socket verschicktes „magisches“ Datenpaket, um "
 "entfernte Rechner aufzuwecken. Falls Sie von der Wake-On-LAN-Funktion "
-"Gebrauch machen möchten, müssen Sie diese Option einschalten."
+"Gebrauch machen möchten, müssen Sie diese Option aktivieren."
 
 #. i18n: ectx: label, entry (WakeOnLANWaitingTime), group (Network)
 #: smb4k.kcfg:233
@@ -690,9 +691,9 @@ msgid ""
 "this is if you combine this option with --backup."
 msgstr ""
 "Zieldateien am Platz (--inplace) aktualisieren. Standardmäßig erzeugt "
-"„rsync“ zunächst eine neue Kopie einer Datei und verschiebt sie erst nach "
+"„rsync“ zunächst eine neue Kopie einer Datei und verschiebt diese erst nach "
 "der vollständigen Übertragung an ihren Platz. Wenn Sie diese Funktion "
-"einschalten, dann wird keine Kopie erstellt, sondern die Zieldatei wird "
+"aktivieren,  wird keine Kopie erstellt, sondern die Zieldatei wird "
 "stattdessen sofort überschrieben. Eine Ausnahme hierzu bildet die "
 "Kombination mit „--backup“."
 
@@ -876,7 +877,7 @@ msgstr ""
 "Verknüpfungen umgewandelt werden, die aus dem zu kopierenden Ordnerbaum "
 "hinaus zeigen. Symbolische Verknüpfungen mit einer vollständigen Pfadangabe "
 "werden genauso behandelt. Diese Option hat keinen zusätzlichen Effekt, wenn "
-"„--copy-links“ ebenfalls angegeben worden ist."
+"„--copy-links“ ebenfalls angegeben wurde."
 
 #. i18n: ectx: label, entry (IgnoreUnsafeSymlinks), group (Synchronization)
 #: smb4k.kcfg:331
@@ -1136,7 +1137,7 @@ msgstr ""
 "Option bewirkt, dass „rsync“ Zeichen- und Blockgeräte sowie spezielle "
 "Dateien, wie zum Beispiel „fifos“ oder „named sockets“, ebenfalls überträgt. "
 "Das funktioniert nur teilweise, wenn „rsync“ nicht als Administrator "
-"ausgeführt wird und „--super“ nicht angegeben worden ist."
+"ausgeführt wird und „--super“ nicht angegeben wurde."
 
 #. i18n: ectx: label, entry (PreserveTimes), group (Synchronization)
 #: smb4k.kcfg:396
@@ -1698,11 +1699,10 @@ msgid ""
 "delete extraneous files)."
 msgstr ""
 "Das Erzeugen neuer Dateien auf der empfangenden Seite überspringen (--"
-"existing). Dies veranlasst „rsync“ dazu, keine Dateien (und Ordner) zu "
-"erzeugen, die auf der Zielseite noch nicht existieren. Wird diese Option mit "
-"der Option „--ignore-existing“ kombiniert, dann werden gar keine Dateien "
-"aktualisiert (was sinnvoll sein kann, falls sie nur irrelevante Dateien "
-"löschen möchten)."
+"existing). Dies veranlasst „rsync“, keine Dateien (und Ordner) zu erzeugen, "
+"die auf der Zielseite noch nicht existieren. Wird diese Option mit der "
+"Option „--ignore-existing“ kombiniert, werden gar keine Dateien aktualisiert "
+"(was sinnvoll sein kann, falls sie nur irrelevante Dateien löschen möchten)."
 
 #. i18n: ectx: label, entry (IgnoreExisting), group (Synchronization)
 #: smb4k.kcfg:579
@@ -2041,9 +2041,9 @@ msgid ""
 "will try to automatically determine the charset by looking up the \"unix "
 "charset\" option in the smb.conf."
 msgstr ""
-"Dies ist der Zeichensatz, der von der Klientenseite (also Ihrer Seite) "
+"Dies ist der Zeichensatz, der von der Clientseite (also Ihrer Seite) "
 "verwendet wird, um die Codepage des Servers in den lokalen Zeichensatz zu "
-"übersetzen. Behalten Sie die Voreinstellung bei, dann versucht Smb4K, den "
+"übersetzen. Wenn Sie die Voreinstellung beibehalten, versucht Smb4K, den "
 "Zeichensatz automatisch durch Auswertung der Einstellung „unix charset“ in "
 "der Datei smb.conf festzustellen."
 
@@ -2211,9 +2211,9 @@ msgid ""
 "looking up the \"dos charset\" option in the smb.conf file."
 msgstr ""
 "Dies ist der Zeichensatz, der vom Server verwendet wird. Wenn Sie die "
-"Standardeinstellung beibehalten, dann versucht Smb4K, die Codepage "
-"automatisch durch die Auswertung der Einstellung „dos charset“ in der Datei  "
-"smb.conf festzustellen."
+"Voreinstellung beibehalten, versucht Smb4K, die Codepage automatisch durch "
+"die Auswertung der Einstellung „dos charset“ in der Datei  smb.conf "
+"festzustellen."
 
 #. i18n: ectx: label, entry (ServerCodepage), group (Mounting)
 #: smb4kmountsettings_bsd.kcfg:124
@@ -2585,12 +2585,12 @@ msgid ""
 "setting, Smb4K will try to automatically determine the charset by looking up "
 "the \"unix charset\" option in the smb.conf."
 msgstr ""
-"Dies ist der Zeichensatz, der von der Klientenseite (also Ihrer Seite) "
+"Dies ist der Zeichensatz, der von der Clientseite (also Ihrer Seite) "
 "verwendet wird, um entweder die lokalen Pfadnamen in oder aus Unicode "
 "umzuwandeln (CIFS, Linux) oder die Codepage des Servers in den lokalen "
-"Zeichensatz zu übersetzen (SMBFS, FreeBSD). Behalten Sie die Voreinstellung "
-"bei, dann versucht Smb4K, den Zeichensatz automatisch durch Auswertung der "
-"Einstellung „unix charset“ in der Datei smb.conf festzustellen."
+"Zeichensatz zu übersetzen (SMBFS, FreeBSD). Wenn Sie die Voreinstellung "
+"beibehalten, versucht Smb4K, den Zeichensatz automatisch durch Auswertung "
+"der Einstellung „unix charset“ in der Datei smb.conf festzustellen."
 
 #. i18n: ectx: label, entry (UseWriteAccess), group (Mounting)
 #: smb4kmountsettings_linux.kcfg:121
@@ -2700,10 +2700,10 @@ msgid ""
 "this setting."
 msgstr ""
 "Im Fall, dass der Server die „CIFS Unix Extensions“ unterstützt, versucht "
-"die Klientenseite (d. h. Ihre Seite) die effektive Benutzer- und "
+"die Clientseite (d. h. Ihre Seite) die effektive Benutzer- und "
 "Gruppenkennung (UID und GID) des laufenden Prozesses auf die neu erstellten "
 "Dateien, Ordner und Gerätedateien anzuwenden. Wenn diese Funktion "
-"deaktiviert ist, dann werden vom Server die standardmäßig für die Freigabe "
+"deaktiviert ist, werden vom Server die standardmäßig für die Freigabe "
 "definierte UID und GID verwendet. Es wird empfohlen, dass Sie das Handbuch "
 "für „mount.cifs“ lesen, bevor Sie diese Einstellung ändern."
 
@@ -2898,7 +2898,7 @@ msgstr "NTLMSSP-Protokoll und Paketsignierung"
 #: smb4knotification.cpp:74
 #, kde-format
 msgid "The share <b>%1</b> has been mounted to <b>%2</b>."
-msgstr "Die Freigabe <b>%1</b> ist unter <b>%2</b> eingehängt worden."
+msgstr "Die Freigabe <b>%1</b> wurde unter <b>%2</b> eingehängt."
 
 #: smb4knotification.cpp:83
 #, kde-format
@@ -2909,21 +2909,21 @@ msgstr "Öffnen"
 #: smb4knotification.cpp:101
 #, kde-format
 msgid "The share <b>%1</b> has been unmounted from <b>%2</b>."
-msgstr "Die Freigabe <b>%1</b> ist von <b>%2</b> ausgehängt worden."
+msgstr "Die Freigabe <b>%1</b> wurde von <b>%2</b> ausgehängt."
 
 #: smb4knotification.cpp:119
 #, kde-format
 msgid "%1 share has been mounted."
 msgid_plural "%1 shares have been mounted."
-msgstr[0] "%1 Freigabe ist eingehängt worden."
-msgstr[1] "%1 Freigaben sind eingehängt worden."
+msgstr[0] "%1 Freigabe wurde eingehängt."
+msgstr[1] "%1 Freigaben wurden eingehängt."
 
 #: smb4knotification.cpp:136
 #, kde-format
 msgid "%1 share has been unmounted."
 msgid_plural "%1 shares have been unmounted."
-msgstr[0] "<p>%1 Freigabe ist ausgehängt worden.</p>"
-msgstr[1] "%1 Freigaben sind ausgehängt worden."
+msgstr[0] "%1 Freigabe wurde ausgehängt."
+msgstr[1] "%1 Freigaben wurden ausgehängt."
 
 #: smb4knotification.cpp:154
 #, kde-format
