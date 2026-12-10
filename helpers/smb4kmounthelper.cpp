@@ -67,8 +67,10 @@ KAuth::ActionReply Smb4KMountHelper::mount(const QVariantMap &args)
         return errorReply(i18n("The computer is not online."));
     }
 
-    QString mountPoint;
     QUrl shareUrl = args[QStringLiteral("mh_url")].toUrl();
+    reply.addData(QStringLiteral("mh_url"), shareUrl);
+
+    QString mountPoint;
 
     if (auto mp = createMountPoint(shareUrl)) {
         mountPoint = *mp;
@@ -188,6 +190,9 @@ KAuth::ActionReply Smb4KMountHelper::mount(const QVariantMap &args)
 KAuth::ActionReply Smb4KMountHelper::unmount(const QVariantMap &args)
 {
     ActionReply reply;
+
+    QUrl shareUrl = args[QStringLiteral("mh_url")].toUrl();
+    reply.addData(QStringLiteral("mh_url"), shareUrl);
 
     QString mountPoint = args[QStringLiteral("mh_mountpoint")].toString();
 
