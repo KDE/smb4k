@@ -1090,7 +1090,7 @@ void Smb4KMounterNG::slotMountJobFinished(KJob *job)
         if (Smb4KSystemInterface::self()->initialImportDone()) {
             if (d->sharesMounted == 1 && share) {
                 Smb4KNotification::shareMounted(share);
-            } else {
+            } else if (d->sharesMounted > 1) {
                 Smb4KNotification::sharesMounted(d->sharesMounted);
             }
         }
@@ -1143,7 +1143,7 @@ void Smb4KMounterNG::slotUnmountJobFinished(KJob *job)
 
         if (d->sharesUnmounted == 1 && share) {
             Smb4KNotification::shareUnmounted(share);
-        } else {
+        } else if (d->sharesUnmounted > 1) {
             Smb4KNotification::sharesUnmounted(d->sharesUnmounted);
         }
 
