@@ -595,7 +595,7 @@ bool Smb4KMounterNG::getMountActionArguments(const SharePtr &share, int *fd, QVa
         useIds = Smb4KMountSettings::useIds();
     }
 
-    map.insert(QStringLiteral("mh_use_ids"), useIds);
+    mountArgs.insert(QStringLiteral("mh_use_ids"), useIds);
 
     // Character sets
     if (Smb4KMountSettings::useCharacterSets()) {
@@ -664,14 +664,14 @@ bool Smb4KMounterNG::getMountActionArguments(const SharePtr &share, int *fd, QVa
     }
 
     // Insert the mount options into the map
-    map.insert(QStringLiteral("mh_options"), argumentsList);
+    mountArgs.insert(QStringLiteral("mh_options"), argumentsList);
 
     // Insert information about the share and its URL into the map
     if (!share->isHomesShare()) {
-        map.insert(QStringLiteral("mh_url"), share->url());
+        mountArgs.insert(QStringLiteral("mh_url"), share->url());
     } else {
-        map.insert(QStringLiteral("mh_url"), share->homeUrl());
-        map.insert(QStringLiteral("mh_homes_url"), share->url());
+        mountArgs.insert(QStringLiteral("mh_url"), share->homeUrl());
+        mountArgs.insert(QStringLiteral("mh_homes_url"), share->url());
     }
 
     return true;
@@ -1066,7 +1066,7 @@ void Smb4KMounterNG::slotMountJobFinished(KJob *job)
 #elif defined(Q_OS_FREEBSD) || defined(Q_OS_NETBSD)
                 if (errorMessage.contains(QStringLiteral("Authentication error")) || errorMessage.contains(QStringLiteral("Permission denied"))) {
                     d->retries << share;
-                    Q_EMIT requestLoginCredentials(share));
+                    Q_EMIT requestLoginCredentials(share);
                 } else {
                     Smb4KNotification::mountingFailed(share, errorMessage);
                 }
