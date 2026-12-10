@@ -1,7 +1,7 @@
 /*
     smb4ksystemtray  -  This is the system tray window class of Smb4K.
 
-    SPDX-FileCopyrightText: 2007-2024 Alexander Reinholdt <alexander.reinholdt@kdemail.net>
+    SPDX-FileCopyrightText: 2007-2026 Alexander Reinholdt <alexander.reinholdt@kdemail.net>
     SPDX-License-Identifier: GPL-2.0-or-later
 */
 
@@ -9,7 +9,7 @@
 #include "smb4ksystemtray.h"
 #include "core/smb4kclient.h"
 #include "core/smb4kglobal.h"
-#include "core/smb4kmounter.h"
+#include "core/smb4kmounterng.h"
 #include "core/smb4kshare.h"
 #include "core/smb4kworkgroup.h"
 #include "smb4kbookmarkmenu.h"
@@ -64,7 +64,7 @@ Smb4KSystemTray::Smb4KSystemTray(QWidget *parent)
     contextMenu()->addAction(mountAction);
     contextMenu()->addAction(KStandardAction::preferences(parent, SLOT(slotConfigDialog()), this));
 
-    connect(Smb4KMounter::self(), &Smb4KMounter::mountedSharesListChanged, this, &Smb4KSystemTray::slotSetStatus);
+    connect(Smb4KMounterNG::self(), &Smb4KMounterNG::mountedSharesListChanged, this, &Smb4KSystemTray::slotSetStatus);
     connect(Smb4KClient::self(), &Smb4KClient::workgroups, this, &Smb4KSystemTray::slotSetStatus);
 }
 

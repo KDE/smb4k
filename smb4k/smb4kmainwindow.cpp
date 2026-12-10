@@ -1,7 +1,7 @@
 /*
     The main window of Smb4K
 
-    SPDX-FileCopyrightText: 2008-2024 Alexander Reinholdt <alexander.reinholdt@kdemail.net>
+    SPDX-FileCopyrightText: 2008-2026 Alexander Reinholdt <alexander.reinholdt@kdemail.net>
     SPDX-License-Identifier: GPL-2.0-or-later
 */
 
@@ -11,7 +11,7 @@
 #include "core/smb4kfile.h"
 #include "core/smb4kglobal.h"
 #include "core/smb4khost.h"
-#include "core/smb4kmounter.h"
+#include "core/smb4kmounterng.h"
 #include "core/smb4ksettings.h"
 #include "core/smb4kshare.h"
 #include "core/smb4ksynchronizer.h"
@@ -89,7 +89,7 @@ Smb4KMainWindow::Smb4KMainWindow()
     setAutoSaveSettings(configGroup, true);
 
     connect(Smb4KClient::self(), &Smb4KClient::requestLoginCredentials, this, &Smb4KMainWindow::slotLoginCredentialsRequested);
-    connect(Smb4KMounter::self(), &Smb4KMounter::requestLoginCredentials, this, &Smb4KMainWindow::slotLoginCredentialsRequested);
+    connect(Smb4KMounterNG::self(), &Smb4KMounterNG::requestLoginCredentials, this, &Smb4KMainWindow::slotLoginCredentialsRequested);
 }
 
 Smb4KMainWindow::~Smb4KMainWindow()
@@ -146,10 +146,10 @@ void Smb4KMainWindow::setupStatusBar()
     connect(Smb4KClient::self(), &Smb4KClient::aboutToStart, this, &Smb4KMainWindow::slotClientAboutToStart);
     connect(Smb4KClient::self(), &Smb4KClient::finished, this, &Smb4KMainWindow::slotClientFinished);
 
-    connect(Smb4KMounter::self(), &Smb4KMounter::mounted, this, &Smb4KMainWindow::slotVisualMountFeedback);
-    connect(Smb4KMounter::self(), &Smb4KMounter::unmounted, this, &Smb4KMainWindow::slotVisualUnmountFeedback);
-    connect(Smb4KMounter::self(), &Smb4KMounter::aboutToStart, this, &Smb4KMainWindow::slotMounterAboutToStart);
-    connect(Smb4KMounter::self(), &Smb4KMounter::finished, this, &Smb4KMainWindow::slotMounterFinished);
+    connect(Smb4KMounterNG::self(), &Smb4KMounterNG::mounted, this, &Smb4KMainWindow::slotVisualMountFeedback);
+    connect(Smb4KMounterNG::self(), &Smb4KMounterNG::unmounted, this, &Smb4KMainWindow::slotVisualUnmountFeedback);
+    connect(Smb4KMounterNG::self(), &Smb4KMounterNG::aboutToStart, this, &Smb4KMainWindow::slotMounterAboutToStart);
+    connect(Smb4KMounterNG::self(), &Smb4KMounterNG::finished, this, &Smb4KMainWindow::slotMounterFinished);
 
     connect(Smb4KSynchronizer::self(), &Smb4KSynchronizer::aboutToStart, this, &Smb4KMainWindow::slotSynchronizerAboutToStart);
     connect(Smb4KSynchronizer::self(), &Smb4KSynchronizer::finished, this, &Smb4KMainWindow::slotSynchronizerFinished);
@@ -547,7 +547,7 @@ void Smb4KMainWindow::slotClientFinished(const NetworkItemPtr &item, int process
     Q_UNUSED(item);
     Q_UNUSED(process);
 
-    if (!Smb4KClient::self()->isRunning() && !Smb4KMounter::self()->isRunning() && !Smb4KSynchronizer::self()->isRunning()) {
+    if (!Smb4KClient::self()->isRunning() && !Smb4KMounterNG::self()->isRunning() && !Smb4KSynchronizer::self()->isRunning()) {
         m_progressBar->setVisible(false);
         m_progressBar->reset();
         statusBar()->showMessage(i18n("Done."), 2000);
@@ -598,7 +598,7 @@ void Smb4KMainWindow::slotMounterFinished(int process)
     }
     default: {
         QTimer::singleShot(250, this, [&]() {
-            if (!Smb4KClient::self()->isRunning() && !Smb4KMounter::self()->isRunning() && !Smb4KSynchronizer::self()->isRunning()) {
+            if (!Smb4KClient::self()->isRunning() && !Smb4KMounterNG::self()->isRunning() && !Smb4KSynchronizer::self()->isRunning()) {
                 m_progressBar->setVisible(false);
                 m_progressBar->reset();
                 statusBar()->showMessage(i18n("Done."), 2000);
@@ -692,7 +692,7 @@ void Smb4KMainWindow::slotSynchronizerFinished(const QString &destination)
 {
     Q_UNUSED(destination);
 
-    if (!Smb4KClient::self()->isRunning() && !Smb4KMounter::self()->isRunning() && !Smb4KSynchronizer::self()->isRunning()) {
+    if (!Smb4KClient::self()->isRunning() && !Smb4KMounterNG::self()->isRunning() && !Smb4KSynchronizer::self()->isRunning()) {
         m_progressBar->setVisible(false);
         m_progressBar->reset();
         statusBar()->showMessage(i18n("Done."), 2000);

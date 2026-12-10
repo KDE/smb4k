@@ -1,14 +1,14 @@
 /*
     smb4ksharesmenu  -  Shares menu
 
-    SPDX-FileCopyrightText: 2011-2024 Alexander Reinholdt <alexander.reinholdt@kdemail.net>
+    SPDX-FileCopyrightText: 2011-2026 Alexander Reinholdt <alexander.reinholdt@kdemail.net>
     SPDX-License-Identifier: GPL-2.0-or-later
 */
 
 // application specific includes
 #include "smb4ksharesmenu.h"
 #include "core/smb4kglobal.h"
-#include "core/smb4kmounter.h"
+#include "core/smb4kmounterng.h"
 #include "smb4kbookmarkdialog.h"
 #include "smb4kcustomsettingseditor.h"
 #include "smb4kpreviewdialog.h"
@@ -59,9 +59,9 @@ Smb4KSharesMenu::Smb4KSharesMenu(QObject *parent)
     //
     connect(m_actions, &QActionGroup::triggered, this, &Smb4KSharesMenu::slotShareAction);
 
-    connect(Smb4KMounter::self(), &Smb4KMounter::mounted, this, &Smb4KSharesMenu::slotShareMounted, Qt::DirectConnection);
-    connect(Smb4KMounter::self(), &Smb4KMounter::unmounted, this, &Smb4KSharesMenu::slotShareUnmounted, Qt::DirectConnection);
-    connect(Smb4KMounter::self(), &Smb4KMounter::mountedSharesListChanged, this, &Smb4KSharesMenu::slotMountedSharesListChanged, Qt::DirectConnection);
+    connect(Smb4KMounterNG::self(), &Smb4KMounterNG::mounted, this, &Smb4KSharesMenu::slotShareMounted, Qt::DirectConnection);
+    connect(Smb4KMounterNG::self(), &Smb4KMounterNG::unmounted, this, &Smb4KSharesMenu::slotShareUnmounted, Qt::DirectConnection);
+    connect(Smb4KMounterNG::self(), &Smb4KMounterNG::mountedSharesListChanged, this, &Smb4KSharesMenu::slotMountedSharesListChanged, Qt::DirectConnection);
 }
 
 Smb4KSharesMenu::~Smb4KSharesMenu()
@@ -294,10 +294,7 @@ void Smb4KSharesMenu::slotShareUnmounted(const SharePtr &share)
 
 void Smb4KSharesMenu::slotUnmountAllShares()
 {
-    //
-    // Unmount all shares
-    //
-    Smb4KMounter::self()->unmountAllShares(false);
+    Smb4KMounterNG::self()->unmountAllShares(false);
 }
 
 void Smb4KSharesMenu::slotMountedSharesListChanged()
@@ -345,7 +342,7 @@ void Smb4KSharesMenu::slotShareAction(QAction *action)
         QString type = action->data().toMap().value(QStringLiteral("type")).toString();
 
         if (type == QStringLiteral("unmount")) {
-            Smb4KMounter::self()->unmountShare(share, false);
+            Smb4KMounterNG::self()->unmount(QList<SharePtr>{share}, false);
         } else if (type == QStringLiteral("bookmark")) {
             QPointer<Smb4KBookmarkDialog> bookmarkDialog = new Smb4KBookmarkDialog(menu());
             if (bookmarkDialog->setShares(QList<SharePtr>({share}))) {

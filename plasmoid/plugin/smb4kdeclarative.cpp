@@ -12,7 +12,7 @@
 #include "core/smb4kbookmarkhandler.h"
 #include "core/smb4kclient.h"
 #include "core/smb4khost.h"
-#include "core/smb4kmounter.h"
+#include "core/smb4kmounterng.h"
 #include "core/smb4knotification.h"
 #include "core/smb4kprofilemanager.h"
 #include "core/smb4kshare.h"
@@ -73,10 +73,10 @@ Smb4KDeclarative::Smb4KDeclarative(QObject *parent)
     connect(Smb4KClient::self(), &Smb4KClient::finished, this, &Smb4KDeclarative::idle);
     connect(Smb4KClient::self(), &Smb4KClient::requestLoginCredentials, this, &Smb4KDeclarative::slotLoginCredentialsRequested);
 
-    connect(Smb4KMounter::self(), &Smb4KMounter::mountedSharesListChanged, this, &Smb4KDeclarative::slotMountedSharesListChanged);
-    connect(Smb4KMounter::self(), &Smb4KMounter::aboutToStart, this, &Smb4KDeclarative::busy);
-    connect(Smb4KMounter::self(), &Smb4KMounter::finished, this, &Smb4KDeclarative::idle);
-    connect(Smb4KMounter::self(), &Smb4KMounter::requestLoginCredentials, this, &Smb4KDeclarative::slotLoginCredentialsRequested);
+    connect(Smb4KMounterNG::self(), &Smb4KMounterNG::mountedSharesListChanged, this, &Smb4KDeclarative::slotMountedSharesListChanged);
+    connect(Smb4KMounterNG::self(), &Smb4KMounterNG::aboutToStart, this, &Smb4KDeclarative::busy);
+    connect(Smb4KMounterNG::self(), &Smb4KMounterNG::finished, this, &Smb4KDeclarative::idle);
+    connect(Smb4KMounterNG::self(), &Smb4KMounterNG::requestLoginCredentials, this, &Smb4KDeclarative::slotLoginCredentialsRequested);
 
     connect(Smb4KBookmarkHandler::self(), &Smb4KBookmarkHandler::updated, this, &Smb4KDeclarative::slotBookmarksListChanged);
 
@@ -272,7 +272,7 @@ void Smb4KDeclarative::mountShare(Smb4KNetworkObject *object)
                 }
             }
 
-            Smb4KMounter::self()->mountShare(share);
+            Smb4KMounterNG::self()->mount(QList<SharePtr>{share});
         }
     }
 }
@@ -287,7 +287,7 @@ void Smb4KDeclarative::mountBookmark(Smb4KBookmarkObject *object)
         share->setWorkgroupName(object->workgroupName());
         share->setHostIpAddress(object->hostIpAddress());
 
-        Smb4KMounter::self()->mountShare(share);
+        Smb4KMounterNG::self()->mount(QList<SharePtr>{share});
 
         share.clear();
     }
@@ -300,7 +300,7 @@ void Smb4KDeclarative::unmount(Smb4KNetworkObject *object)
             SharePtr share = Smb4KGlobal::findShareByMountPoint(object->mountPoint().path());
 
             if (share) {
-                Smb4KMounter::self()->unmountShare(share);
+                Smb4KMounterNG::self()->unmount(QList<SharePtr>{share}, false);
             }
         }
     }
@@ -308,7 +308,7 @@ void Smb4KDeclarative::unmount(Smb4KNetworkObject *object)
 
 void Smb4KDeclarative::unmountAll()
 {
-    Smb4KMounter::self()->unmountAllShares(false);
+    Smb4KMounterNG::self()->unmountAllShares(false);
 }
 
 bool Smb4KDeclarative::isShareMounted(const QUrl &url)
@@ -458,12 +458,12 @@ void Smb4KDeclarative::abortClient()
 
 void Smb4KDeclarative::startMounter()
 {
-    Smb4KMounter::self()->start();
+    Smb4KMounterNG::self()->start();
 }
 
 void Smb4KDeclarative::abortMounter()
 {
-    Smb4KMounter::self()->abort();
+    Smb4KMounterNG::self()->abort();
 }
 
 QString Smb4KDeclarative::activeProfile() const

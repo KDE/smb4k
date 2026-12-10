@@ -10,7 +10,7 @@
 #include "core/smb4kbookmarkhandler.h"
 #include "core/smb4kcustomsettingsmanager.h"
 #include "core/smb4kglobal.h"
-#include "core/smb4kmounter.h"
+#include "core/smb4kmounterng.h"
 #include "core/smb4knotification.h"
 #include "core/smb4kprofilemanager.h"
 #include "core/smb4ksettings.h"
@@ -423,7 +423,7 @@ void Smb4KMountDialog::slotAccepted()
         Smb4KBookmarkHandler::self()->addBookmark(bookmark);
     }
 
-    Smb4KMounter::self()->mountShare(share);
+    Smb4KMounterNG::self()->mount(QList<SharePtr>{share});
 
     share.clear();
     bookmark.clear();

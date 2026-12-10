@@ -7,7 +7,7 @@
 
 // application specific includes
 #include "smb4ksharesviewdockwidget.h"
-#include "core/smb4kmounter.h"
+#include "core/smb4kmounterng.h"
 #include "core/smb4ksettings.h"
 #include "core/smb4kshare.h"
 #include "core/smb4ksynchronizer.h"
@@ -58,9 +58,9 @@ Smb4KSharesViewDockWidget::Smb4KSharesViewDockWidget(const QString &title, QWidg
     connect(m_sharesView, &Smb4KSharesView::itemSelectionChanged, this, &Smb4KSharesViewDockWidget::slotItemSelectionChanged);
     connect(m_sharesView, &Smb4KSharesView::acceptedDropEvent, this, &Smb4KSharesViewDockWidget::slotDropEvent);
 
-    connect(Smb4KMounter::self(), &Smb4KMounter::mounted, this, &Smb4KSharesViewDockWidget::slotShareMounted);
-    connect(Smb4KMounter::self(), &Smb4KMounter::unmounted, this, &Smb4KSharesViewDockWidget::slotShareUnmounted);
-    connect(Smb4KMounter::self(), &Smb4KMounter::updated, this, &Smb4KSharesViewDockWidget::slotShareUpdated);
+    connect(Smb4KMounterNG::self(), &Smb4KMounterNG::mounted, this, &Smb4KSharesViewDockWidget::slotShareMounted);
+    connect(Smb4KMounterNG::self(), &Smb4KMounterNG::unmounted, this, &Smb4KSharesViewDockWidget::slotShareUnmounted);
+    connect(Smb4KMounterNG::self(), &Smb4KMounterNG::updated, this, &Smb4KSharesViewDockWidget::slotShareUpdated);
 }
 
 Smb4KSharesViewDockWidget::~Smb4KSharesViewDockWidget()
@@ -482,14 +482,14 @@ void Smb4KSharesViewDockWidget::slotUnmountActionTriggered(bool checked)
         }
     }
 
-    Smb4KMounter::self()->unmountShares(shares, false);
+    Smb4KMounterNG::self()->unmount(shares, false);
 }
 
 void Smb4KSharesViewDockWidget::slotUnmountAllActionTriggered(bool checked)
 {
     Q_UNUSED(checked);
 
-    Smb4KMounter::self()->unmountAllShares(false);
+    Smb4KMounterNG::self()->unmountAllShares(false);
 }
 
 void Smb4KSharesViewDockWidget::slotBookmarkActionTriggered(bool checked)

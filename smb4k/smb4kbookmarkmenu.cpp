@@ -10,7 +10,7 @@
 #include "core/smb4kbookmark.h"
 #include "core/smb4kbookmarkhandler.h"
 #include "core/smb4kglobal.h"
-#include "core/smb4kmounter.h"
+#include "core/smb4kmounterng.h"
 #include "core/smb4ksettings.h"
 #include "core/smb4kshare.h"
 
@@ -58,8 +58,8 @@ Smb4KBookmarkMenu::Smb4KBookmarkMenu(int type, QObject *parent)
     adjustMountActions();
 
     connect(Smb4KBookmarkHandler::self(), &Smb4KBookmarkHandler::updated, this, &Smb4KBookmarkMenu::loadBookmarks);
-    connect(Smb4KMounter::self(), &Smb4KMounter::mounted, this, &Smb4KBookmarkMenu::slotEnableBookmark);
-    connect(Smb4KMounter::self(), &Smb4KMounter::unmounted, this, &Smb4KBookmarkMenu::slotEnableBookmark);
+    connect(Smb4KMounterNG::self(), &Smb4KMounterNG::mounted, this, &Smb4KBookmarkMenu::slotEnableBookmark);
+    connect(Smb4KMounterNG::self(), &Smb4KMounterNG::unmounted, this, &Smb4KBookmarkMenu::slotEnableBookmark);
     connect(m_bookmarks, &QActionGroup::triggered, this, &Smb4KBookmarkMenu::slotBookmarkActionTriggered);
     connect(m_mountActions, &QActionGroup::triggered, this, &Smb4KBookmarkMenu::slotMountActionTriggered);
 }
@@ -277,7 +277,7 @@ void Smb4KBookmarkMenu::slotMountActionTriggered(QAction *action)
         mounts << share;
     }
 
-    Smb4KMounter::self()->mountShares(mounts);
+    Smb4KMounterNG::self()->mount(mounts);
 
     while (!mounts.isEmpty()) {
         mounts.takeFirst().clear();
@@ -293,7 +293,7 @@ void Smb4KBookmarkMenu::slotBookmarkActionTriggered(QAction *action)
     share->setWorkgroupName(bookmark.workgroupName());
     share->setHostIpAddress(bookmark.hostIpAddress());
 
-    Smb4KMounter::self()->mountShare(share);
+    Smb4KMounterNG::self()->mount(QList<SharePtr>{share});
 
     share.clear();
 }

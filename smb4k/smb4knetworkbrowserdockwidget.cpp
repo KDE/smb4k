@@ -1,7 +1,7 @@
 /*
     The network neighborhood browser dock widget
 
-    SPDX-FileCopyrightText: 2018-2024 Alexander Reinholdt <alexander.reinholdt@kdemail.net>
+    SPDX-FileCopyrightText: 2018-2026 Alexander Reinholdt <alexander.reinholdt@kdemail.net>
     SPDX-License-Identifier: GPL-2.0-or-later
 */
 
@@ -9,7 +9,7 @@
 #include "smb4knetworkbrowserdockwidget.h"
 #include "core/smb4kclient.h"
 #include "core/smb4khost.h"
-#include "core/smb4kmounter.h"
+#include "core/smb4kmounterng.h"
 #include "core/smb4ksettings.h"
 #include "core/smb4kshare.h"
 #include "core/smb4kworkgroup.h"
@@ -81,10 +81,10 @@ Smb4KNetworkBrowserDockWidget::Smb4KNetworkBrowserDockWidget(const QString &titl
     connect(Smb4KClient::self(), &Smb4KClient::shares, this, &Smb4KNetworkBrowserDockWidget::slotShares);
     connect(Smb4KClient::self(), &Smb4KClient::searchResults, this, &Smb4KNetworkBrowserDockWidget::slotSearchResults);
 
-    connect(Smb4KMounter::self(), &Smb4KMounter::mounted, this, &Smb4KNetworkBrowserDockWidget::slotShareMounted);
-    connect(Smb4KMounter::self(), &Smb4KMounter::unmounted, this, &Smb4KNetworkBrowserDockWidget::slotShareUnmounted);
-    connect(Smb4KMounter::self(), &Smb4KMounter::aboutToStart, this, &Smb4KNetworkBrowserDockWidget::slotMounterAboutToStart);
-    connect(Smb4KMounter::self(), &Smb4KMounter::finished, this, &Smb4KNetworkBrowserDockWidget::slotMounterFinished);
+    connect(Smb4KMounterNG::self(), &Smb4KMounterNG::mounted, this, &Smb4KNetworkBrowserDockWidget::slotShareMounted);
+    connect(Smb4KMounterNG::self(), &Smb4KMounterNG::unmounted, this, &Smb4KNetworkBrowserDockWidget::slotShareUnmounted);
+    connect(Smb4KMounterNG::self(), &Smb4KMounterNG::aboutToStart, this, &Smb4KNetworkBrowserDockWidget::slotMounterAboutToStart);
+    connect(Smb4KMounterNG::self(), &Smb4KMounterNG::finished, this, &Smb4KNetworkBrowserDockWidget::slotMounterFinished);
 }
 
 Smb4KNetworkBrowserDockWidget::~Smb4KNetworkBrowserDockWidget()
@@ -926,11 +926,11 @@ void Smb4KNetworkBrowserDockWidget::slotMountActionTriggered(bool checked)
     }
 
     if (!mountedShares.isEmpty()) {
-        Smb4KMounter::self()->unmountShares(mountedShares);
+        Smb4KMounterNG::self()->unmount(mountedShares, false);
     }
 
     if (!unmountedShares.isEmpty()) {
-        Smb4KMounter::self()->mountShares(unmountedShares);
+        Smb4KMounterNG::self()->mount(unmountedShares);
     }
 }
 

@@ -9,7 +9,7 @@
 #include "core/smb4kautostartmanager.h"
 #include "core/smb4kclient.h"
 #include "core/smb4kcustomsettingsmanager.h"
-#include "core/smb4kmounter.h"
+#include "core/smb4kmounterng.h"
 #include "core/smb4kprofilemanager.h"
 #include "core/smb4ksettings.h"
 #include "smb4kmainwindow.h"
@@ -92,7 +92,7 @@ static void handleRemountShares()
         SharePtr share = SharePtr::create(settings->url());
         share->setHostIpAddress(settings->ipAddress());
         share->setWorkgroupName(settings->workgroupName());
-        Smb4KMounter::self()->mountShare(share);
+        Smb4KMounterNG::self()->mount(QList<SharePtr>{share});
     }
 }
 
@@ -124,7 +124,7 @@ static void handleMountShare(const QStringList &urls)
         // will do this for us. So, we can just pass the created share object without
         // further processing.
         SharePtr share = SharePtr::create(url);
-        Smb4KMounter::self()->mountShare(share);
+        Smb4KMounterNG::self()->mount(QList<SharePtr>{share});
     }
 }
 
@@ -228,7 +228,7 @@ int main(int argc, char **argv)
     Smb4KClient::self()->start();
 
     QObject::connect(Smb4KClient::self(), &Smb4KClient::finished, [&]() {
-        Smb4KMounter::self()->start();
+        Smb4KMounterNG::self()->start();
     });
 
     return app->exec();
