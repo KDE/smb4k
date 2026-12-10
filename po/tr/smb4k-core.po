@@ -12,7 +12,7 @@ msgstr ""
 "Project-Id-Version: extragear-network-kde4\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-01 01:00+0000\n"
-"PO-Revision-Date: 2026-11-26 19:10+0300\n"
+"PO-Revision-Date: 2026-12-07 17:31+0300\n"
 "Last-Translator: Emir SARI <emir_sari@icloud.com>\n"
 "Language-Team: Turkish <kde-l10n-tr@kde.org>\n"
 "Language: tr\n"
@@ -2544,7 +2544,7 @@ msgid ""
 "Here you can choose if the shares should be mounted in read-write or read-"
 "only mode."
 msgstr ""
-"Paylaşımların yazma–okuma ya da saltokunur kipte bağlanması gerektiğini "
+"Paylaşımların yazma–okuma ya da salt okunur kipte bağlanması gerektiğini "
 "burada seçebilirsiniz."
 
 #. i18n: ectx: label, entry (WriteAccess), group (Mounting)
@@ -2557,7 +2557,7 @@ msgstr "okunur ve yazılır"
 #: smb4kmountsettings_linux.kcfg:132
 #, kde-format
 msgid "read-only"
-msgstr "saltokunur"
+msgstr "salt okunur"
 
 #. i18n: ectx: label, entry (ForceUID), group (Mounting)
 #: smb4kmountsettings_linux.kcfg:138
