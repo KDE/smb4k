@@ -189,7 +189,6 @@ QHostAddress Smb4KClientBaseJob::lookupIpAddress(const QUrl &url)
     return ipAddress;
 }
 
-
 //
 // Authentication function for libsmbclient
 //
