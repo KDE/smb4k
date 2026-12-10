@@ -25,7 +25,7 @@ target_sources(smb4kcore PRIVATE
   smb4kglobal_p.cpp
   smb4khomesshareshandler.cpp
   smb4khost.cpp
-  smb4kmounter.cpp 
+  smb4kmounterng.cpp
   smb4knotification.cpp
   smb4kprofilemanager.cpp
   smb4kshare.cpp
