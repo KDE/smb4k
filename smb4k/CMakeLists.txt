@@ -44,7 +44,7 @@ target_link_libraries(smb4kconfigdialog
   smb4kcore)
   
 if (SMB4K_WITH_WS_DISCOVERY)
-  target_compile_definitions(smb4kconfigdialog PRIVATE USE_WS_DISCOVERY=${SMB4K_WITH_WS_DISCOVERY})
+  target_compile_definitions(smb4kconfigdialog PRIVATE WITH_WS_DISCOVERY=${SMB4K_WITH_WS_DISCOVERY})
 endif(SMB4K_WITH_WS_DISCOVERY)
 
 ########### Dialogs ################################

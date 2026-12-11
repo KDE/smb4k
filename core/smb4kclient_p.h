@@ -30,7 +30,7 @@
 #include <KDNSSD/ServiceBrowser>
 #include <KJob>
 
-#ifdef USE_WS_DISCOVERY
+#ifdef WITH_WS_DISCOVERY
 #include <WSDiscoveryClient>
 #endif
 
@@ -217,7 +217,7 @@ private:
     KDNSSD::ServiceBrowser *m_serviceBrowser;
 };
 
-#ifdef USE_WS_DISCOVERY
+#ifdef WITH_WS_DISCOVERY
 class Smb4KWsDiscoveryJob : public Smb4KClientBaseJob
 {
     Q_OBJECT

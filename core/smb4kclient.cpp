@@ -83,7 +83,7 @@ void Smb4KClient::lookupDomains()
     NetworkItemPtr networkItem = NetworkItemPtr::create(Network);
     networkItem->setUrl(QUrl(QStringLiteral("smb://")));
 
-#ifdef USE_WS_DISCOVERY
+#ifdef WITH_WS_DISCOVERY
     Smb4KWsDiscoveryJob *wsDiscoveryJob = nullptr;
 
     if (Smb4KSettings::useWsDiscovery()) {
@@ -101,7 +101,7 @@ void Smb4KClient::lookupDomains()
         dnsDiscoveryJob->setProcess(LookupDomains);
     }
 
-#ifdef USE_WS_DISCOVERY
+#ifdef WITH_WS_DISCOVERY
     if (wsDiscoveryJob) {
         addSubjob(wsDiscoveryJob);
     }
@@ -113,7 +113,7 @@ void Smb4KClient::lookupDomains()
 
     Q_EMIT aboutToStart(networkItem, LookupDomains);
 
-#ifdef USE_WS_DISCOVERY
+#ifdef WITH_WS_DISCOVERY
     if (wsDiscoveryJob) {
         wsDiscoveryJob->start();
     }
@@ -135,7 +135,7 @@ void Smb4KClient::lookupDomainMembers(const WorkgroupPtr &workgroup)
     clientJob->setNetworkItem(workgroup);
     clientJob->setProcess(LookupDomainMembers);
 
-#ifdef USE_WS_DISCOVERY
+#ifdef WITH_WS_DISCOVERY
     //
     // Create the WS Discovery job, if desired
     //
@@ -164,7 +164,7 @@ void Smb4KClient::lookupDomainMembers(const WorkgroupPtr &workgroup)
     //
     addSubjob(clientJob);
 
-#ifdef USE_WS_DISCOVERY
+#ifdef WITH_WS_DISCOVERY
     if (wsDiscoveryJob) {
         addSubjob(wsDiscoveryJob);
     }
@@ -184,7 +184,7 @@ void Smb4KClient::lookupDomainMembers(const WorkgroupPtr &workgroup)
     //
     clientJob->start();
 
-#ifdef USE_WS_DISCOVERY
+#ifdef WITH_WS_DISCOVERY
     if (wsDiscoveryJob) {
         wsDiscoveryJob->start();
     }

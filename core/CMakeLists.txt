@@ -71,7 +71,7 @@ target_link_libraries(smb4kcore
   ${LIBSMBCLIENT_LIBRARIES})
     
 if (SMB4K_WITH_WS_DISCOVERY)
-  target_compile_definitions(smb4kcore PRIVATE USE_WS_DISCOVERY=${SMB4K_WITH_WS_DISCOVERY})
+  target_compile_definitions(smb4kcore PRIVATE WITH_WS_DISCOVERY=${SMB4K_WITH_WS_DISCOVERY})
   target_link_libraries(smb4kcore KDSoap::WSDiscoveryClient)
 endif(SMB4K_WITH_WS_DISCOVERY)
 

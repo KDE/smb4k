@@ -32,7 +32,7 @@
 #include <KFileItem>
 #include <KLocalizedString>
 
-#ifdef USE_WS_DISCOVERY
+#ifdef WITH_WS_DISCOVERY
 #include <KDSoapClient/KDQName>
 #include <KDSoapClient/KDSoapClientInterface>
 #include <KDSoapClient/KDSoapMessage>
@@ -1372,7 +1372,7 @@ void Smb4KDnsDiscoveryJob::slotFinished()
     emitResult();
 }
 
-#ifdef USE_WS_DISCOVERY
+#ifdef WITH_WS_DISCOVERY
 Smb4KWsDiscoveryJob::Smb4KWsDiscoveryJob(QObject *parent)
     : Smb4KClientBaseJob(parent)
 {

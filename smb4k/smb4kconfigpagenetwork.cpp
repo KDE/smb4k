@@ -1,7 +1,7 @@
 /*
     The configuration page for the network settings of Smb4K
 
-    SPDX-FileCopyrightText: 2003-2023 Alexander Reinholdt <alexander.reinholdt@kdemail.net>
+    SPDX-FileCopyrightText: 2003-2026 Alexander Reinholdt <alexander.reinholdt@kdemail.net>
     SPDX-License-Identifier: GPL-2.0-or-later
 */
 
@@ -40,7 +40,7 @@ Smb4KConfigPageNetwork::Smb4KConfigPageNetwork(QWidget *parent)
     QGroupBox *browseSettingsBox = new QGroupBox(i18n("Browse Settings"), basicTab);
     QVBoxLayout *browseSettingsBoxLayout = new QVBoxLayout(browseSettingsBox);
 
-#ifdef USE_WS_DISCOVERY
+#ifdef WITH_WS_DISCOVERY
     // Use WS-Discovery
     QCheckBox *useWsDiscovery = new QCheckBox(Smb4KSettings::self()->useWsDiscoveryItem()->label(), browseSettingsBox);
     useWsDiscovery->setObjectName(QStringLiteral("kcfg_UseWsDiscovery"));
