@@ -88,6 +88,7 @@ Smb4KMounterNG::Smb4KMounterNG(QObject *parent)
     d->sharesUnmounted = 0;
 
     connect(Smb4KCredentialsManager::self(), &Smb4KCredentialsManager::loginCredentialsRead, this, &Smb4KMounterNG::slotLoginCredentialsRead);
+    connect(Smb4KCredentialsManager::self(), &Smb4KCredentialsManager::loginCredentialsUpdated, this, &Smb4KMounterNG::slotLoginCredentialsUpdated);
 
     connect(Smb4KSystemInterface::self(), &Smb4KSystemInterface::networkShareAdded, this, &Smb4KMounterNG::slotShareMounted);
     connect(Smb4KSystemInterface::self(), &Smb4KSystemInterface::networkShareRemoved, this, &Smb4KMounterNG::slotShareUnmounted);
