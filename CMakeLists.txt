@@ -103,7 +103,6 @@ find_package(KF6 ${KF_MIN_VERSION} REQUIRED COMPONENTS
   Notifications
   Solid
   StatusNotifierItem
-  Wallet
   WidgetsAddons
   WindowSystem
   XmlGui

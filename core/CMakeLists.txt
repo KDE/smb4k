@@ -65,7 +65,6 @@ target_link_libraries(smb4kcore
   KF6::KIOWidgets
   KF6::Notifications
   KF6::JobWidgets
-  KF6::Wallet
   KF6::DNSSD
   qt6keychain
   ${LIBSMBCLIENT_LIBRARIES})
