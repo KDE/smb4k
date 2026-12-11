@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: smb4k\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-01 01:00+0000\n"
+"POT-Creation-Date: 2026-12-11 01:05+0000\n"
 "PO-Revision-Date: 2024-12-20 21:54+0530\n"
 "Last-Translator: kali <skkalwar999@gmail.com>\n"
 "Language-Team: Sanskrit <kde-i18n-doc@kde.org>\n"
@@ -1836,28 +1836,28 @@ msgstr "%2 इत्यत्र %1"
 msgid "The format of %1 is not supported."
 msgstr "%1 इत्यस्य प्रारूपं समर्थितं नास्ति ।"
 
-#: smb4kclient_p.cpp:1104
+#: smb4kclient_p.cpp:1103
 #, kde-format
 msgid "The file %1 could not be read"
 msgstr "%1 इति सञ्चिका पठितुं न शक्यते स्म"
 
-#: smb4kclient_p.cpp:1121
+#: smb4kclient_p.cpp:1120
 #, kde-format
 msgid "The file %1 could not be printed to %2"
 msgstr "%1 सञ्चिका %2 मध्ये मुद्रितुं न शक्यते स्म"
 
-#: smb4kclient_p.cpp:1240
+#: smb4kclient_p.cpp:1239
 #, kde-format
 msgid ""
 "The Zeroconf daemon is not running. No servers are discovered using DNS-SD."
 msgstr "Zeroconf डेमन् न चाल्यते । DNS-SD इत्यस्य उपयोगेन कोऽपि सर्वरः आविष्कृतः नास्ति ।"
 
-#: smb4kclient_p.cpp:1244
+#: smb4kclient_p.cpp:1243
 #, kde-format
 msgid "Zeroconf support is not available in this version of KDE."
 msgstr "KDE इत्यस्य अस्मिन् संस्करणे Zeroconf समर्थनं उपलब्धं नास्ति ।"
 
-#: smb4kclient_p.cpp:1248
+#: smb4kclient_p.cpp:1247
 #, kde-format
 msgid "An unknown error with Zeroconf occurred."
 msgstr "Zeroconf इत्यनेन सह अज्ञातदोषः अभवत् ।"
@@ -2814,16 +2814,7 @@ msgid_plural "%1 shares have been unmounted."
 msgstr[0] "<p>%1 भागः अनमाउण्ट् कृतः अस्ति ।</p>"
 msgstr[1] "<p>%1 भागाः अनमाउण्ट् कृताः सन्ति ।</p>"
 
-#: smb4knotification.cpp:166 smb4knotification.cpp:171
-#, kde-format
-msgid ""
-"The way Smb4K stores the login credentials has changed. They will now be "
-"migrated. This change is incompatible with earlier versions of Smb4K."
-msgstr ""
-"Smb4K इत्यनेन प्रवेशप्रमाणपत्राणि यथा संग्रहीतुं शक्यते तत् परिवर्तितम् अस्ति । ते इदानीं "
-"प्रवासिताः भविष्यन्ति। एषः परिवर्तनः Smb4K इत्यस्य पूर्वसंस्करणैः सह असङ्गतः अस्ति ।"
-
-#: smb4knotification.cpp:190
+#: smb4knotification.cpp:170
 #, fuzzy, kde-format
 #| msgid ""
 #| "<p>The mimetype <b>%1</b> is not supported for printing. Please convert "
@@ -2835,7 +2826,7 @@ msgstr ""
 "<p><b>%1</b> इति अनुकरणप्रकारः मुद्रणार्थं समर्थितः नास्ति । कृपया सञ्चिकां PDF अथवा "
 "Postscript इत्यत्र परिवर्त्य पुनः प्रयासं कुर्वन्तु ।</p>"
 
-#: smb4knotification.cpp:194
+#: smb4knotification.cpp:174
 #, fuzzy, kde-format
 #| msgid ""
 #| "<p>The mimetype <b>%1</b> is not supported for printing. Please convert "
@@ -2847,7 +2838,7 @@ msgstr ""
 "<p><b>%1</b> इति अनुकरणप्रकारः मुद्रणार्थं समर्थितः नास्ति । कृपया सञ्चिकां PDF अथवा "
 "Postscript इत्यत्र परिवर्त्य पुनः प्रयासं कुर्वन्तु ।</p>"
 
-#: smb4knotification.cpp:214
+#: smb4knotification.cpp:194
 #, fuzzy, kde-format
 #| msgid ""
 #| "<p>The bookmark for share <b>%1</b> already exists and will be skipped.</"
@@ -2855,7 +2846,7 @@ msgstr ""
 msgid "The bookmark for share <b>%1</b> already exists and will be skipped."
 msgstr "<p><b>%1 इति</b> भागस्य पुस्तकचिह्नं पूर्वमेव अस्ति, तत् च त्यक्तं भविष्यति ।</p>"
 
-#: smb4knotification.cpp:218
+#: smb4knotification.cpp:198
 #, fuzzy, kde-format
 #| msgid ""
 #| "<p>The bookmark for share <b>%1</b> already exists and will be skipped.</"
@@ -2863,7 +2854,7 @@ msgstr "<p><b>%1 इति</b> भागस्य पुस्तकचिह्
 msgid "The bookmark for share %1 already exists and will be skipped."
 msgstr "<p><b>%1 इति</b> भागस्य पुस्तकचिह्नं पूर्वमेव अस्ति, तत् च त्यक्तं भविष्यति ।</p>"
 
-#: smb4knotification.cpp:237
+#: smb4knotification.cpp:217
 #, fuzzy, kde-format
 #| msgid ""
 #| "<p>The label <b>%1</b> of the bookmark for the share <b>%2</b> is already "
@@ -2875,7 +2866,7 @@ msgstr ""
 "<p><b>%2</b> भागस्य बुकमार्कस्य <b>%1 इति</b> लेबलं पूर्वमेव उपयुज्यते, स्वयमेव नाम "
 "परिवर्तयिष्यते ।</p>"
 
-#: smb4knotification.cpp:243
+#: smb4knotification.cpp:223
 #, fuzzy, kde-format
 #| msgid ""
 #| "<p>The label <b>%1</b> of the bookmark for the share <b>%2</b> is already "
@@ -2887,55 +2878,55 @@ msgstr ""
 "<p><b>%2</b> भागस्य बुकमार्कस्य <b>%1 इति</b> लेबलं पूर्वमेव उपयुज्यते, स्वयमेव नाम "
 "परिवर्तयिष्यते ।</p>"
 
-#: smb4knotification.cpp:266
+#: smb4knotification.cpp:246
 #, fuzzy, kde-format
 #| msgid "<p>Mounting the share <b>%1</b> failed:</p><p><tt>%2</tt></p>"
 msgid "Mounting the share <b>%1</b> failed: <tt>%2</tt>"
 msgstr "<p><b>%1</b> भागस्य माउण्ट् करणं विफलम्:</p><p> <tt>%2</tt></p>"
 
-#: smb4knotification.cpp:268
+#: smb4knotification.cpp:248
 #, fuzzy, kde-format
 #| msgid "<p>Mounting the share <b>%1</b> failed.</p>"
 msgid "Mounting the share <b>%1</b> failed."
 msgstr "<p><b>%1</b> भागस्य माउण्ट् करणं विफलम् ।</p>"
 
-#: smb4knotification.cpp:284
+#: smb4knotification.cpp:264
 #, fuzzy, kde-format
 #| msgid "<p>Mounting the share <b>%1</b> failed.</p>"
 msgid "Mounting the share %1 failed: %2"
 msgstr "<p><b>%1</b> भागस्य माउण्ट् करणं विफलम् ।</p>"
 
-#: smb4knotification.cpp:286
+#: smb4knotification.cpp:266
 #, fuzzy, kde-format
 #| msgid "<p>Mounting the share <b>%1</b> failed.</p>"
 msgid "Mounting the share %1 failed."
 msgstr "<p><b>%1</b> भागस्य माउण्ट् करणं विफलम् ।</p>"
 
-#: smb4knotification.cpp:305
+#: smb4knotification.cpp:285
 #, fuzzy, kde-format
 #| msgid "<p>Mounting the share <b>%1</b> failed:</p><p><tt>%2</tt></p>"
 msgid "Unmounting the share <b>%1</b> failed: <tt>%2</tt>"
 msgstr "<p><b>%1</b> भागस्य माउण्ट् करणं विफलम्:</p><p> <tt>%2</tt></p>"
 
-#: smb4knotification.cpp:307
+#: smb4knotification.cpp:287
 #, fuzzy, kde-format
 #| msgid "<p>Mounting the share <b>%1</b> failed.</p>"
 msgid "Unmounting the share <b>%1</b> failed."
 msgstr "<p><b>%1</b> भागस्य माउण्ट् करणं विफलम् ।</p>"
 
-#: smb4knotification.cpp:323
+#: smb4knotification.cpp:303
 #, fuzzy, kde-format
 #| msgid "<p>Mounting the share <b>%1</b> failed.</p>"
 msgid "Unmounting the share %1 failed: %2"
 msgstr "<p><b>%1</b> भागस्य माउण्ट् करणं विफलम् ।</p>"
 
-#: smb4knotification.cpp:325
+#: smb4knotification.cpp:305
 #, fuzzy, kde-format
 #| msgid "<p>Mounting the share <b>%1</b> failed.</p>"
 msgid "Unmounting the share %1 failed."
 msgstr "<p><b>%1</b> भागस्य माउण्ट् करणं विफलम् ।</p>"
 
-#: smb4knotification.cpp:338
+#: smb4knotification.cpp:318
 #, fuzzy, kde-format
 #| msgid ""
 #| "<p>Synchronizing <b>%1</b> with <b>%2</b> failed:</p><p><tt>%3</tt></p>"
@@ -2943,25 +2934,25 @@ msgid "Synchronizing <b>%1</b> with <b>%2</b> failed: <tt>%3</tt>"
 msgstr ""
 "<p><b>%1 इत्यस्य</b> <b>%2</b> इत्यनेन सह समन्वयनं विफलम्:</p><p> <tt>%3</tt></p>"
 
-#: smb4knotification.cpp:340
+#: smb4knotification.cpp:320
 #, fuzzy, kde-format
 #| msgid "<p>Synchronizing <b>%1</b> with <b>%2</b> failed.</p>"
 msgid "Synchronizing <b>%1</b> with <b>%2</b> failed."
 msgstr "<p><b>%1 इत्यस्य</b> <b>%2</b> इत्यनेन सह समन्वयनं विफलम् ।</p>"
 
-#: smb4knotification.cpp:356
+#: smb4knotification.cpp:336
 #, fuzzy, kde-format
 #| msgid "<p>Synchronizing <b>%1</b> with <b>%2</b> failed.</p>"
 msgid "Synchronizing %1 with %2 failed: %3"
 msgstr "<p><b>%1 इत्यस्य</b> <b>%2</b> इत्यनेन सह समन्वयनं विफलम् ।</p>"
 
-#: smb4knotification.cpp:358
+#: smb4knotification.cpp:338
 #, fuzzy, kde-format
 #| msgid "<p>Synchronizing <b>%1</b> with <b>%2</b> failed.</p>"
 msgid "Synchronizing %1 with %2 failed."
 msgstr "<p><b>%1 इत्यस्य</b> <b>%2</b> इत्यनेन सह समन्वयनं विफलम् ।</p>"
 
-#: smb4knotification.cpp:374
+#: smb4knotification.cpp:354
 #, fuzzy, kde-format
 #| msgid ""
 #| "<p>The command <b>%1</b> could not be found. Please check your "
@@ -2970,7 +2961,7 @@ msgid ""
 "The command <b>%1</b> could not be found. Please check your installation."
 msgstr "<p><b>%1 इति</b> आदेशः न लब्धः । कृपया स्वस्य संस्थापनं पश्यन्तु।</p>"
 
-#: smb4knotification.cpp:378
+#: smb4knotification.cpp:358
 #, fuzzy, kde-format
 #| msgid ""
 #| "<p>The command <b>%1</b> could not be found. Please check your "
@@ -2978,165 +2969,165 @@ msgstr "<p><b>%1 इति</b> आदेशः न लब्धः । कृप
 msgid "The command %1 could not be found. Please check your installation."
 msgstr "<p><b>%1 इति</b> आदेशः न लब्धः । कृपया स्वस्य संस्थापनं पश्यन्तु।</p>"
 
-#: smb4knotification.cpp:397 smb4knotification.cpp:401
+#: smb4knotification.cpp:377 smb4knotification.cpp:381
 #, fuzzy, kde-format
 #| msgid "<p>The share <b>%1</b> is a printer and cannot be bookmarked.</p>"
 msgid "The share <b>%1</b> is a printer and cannot be bookmarked."
 msgstr "<p><b>%1 इति</b> भागः मुद्रकः अस्ति, तस्य बुकमार्कं कर्तुं न शक्यते ।</p>"
 
-#: smb4knotification.cpp:414
+#: smb4knotification.cpp:394
 #, fuzzy, kde-format
 #| msgid "<p>The file <b>%1</b> could not be found.</p>"
 msgid "The file <b>%1</b> could not be found."
 msgstr "<p><b>%1 इति</b> सञ्चिका न लब्धा ।</p>"
 
-#: smb4knotification.cpp:418
+#: smb4knotification.cpp:398
 #, fuzzy, kde-format
 #| msgid "<p>The file <b>%1</b> could not be found.</p>"
 msgid "The file %1 could not be found."
 msgstr "<p><b>%1 इति</b> सञ्चिका न लब्धा ।</p>"
 
-#: smb4knotification.cpp:428
+#: smb4knotification.cpp:408
 #, fuzzy, kde-format
 #| msgid "<p>Opening the file <b>%1</b> failed:</p><p><tt>%2</tt></p>"
 msgid "Opening the file <b>%1</b> failed: <tt>%2</tt>"
 msgstr "<p><b>%1</b> सञ्चिकां उद्घाटयितुं विफलम्:</p><p> <tt>%2</tt></p>"
 
-#: smb4knotification.cpp:430
+#: smb4knotification.cpp:410
 #, fuzzy, kde-format
 #| msgid "<p>Opening the file <b>%1</b> failed.</p>"
 msgid "Opening the file <b>%1</b> failed."
 msgstr "<p><b>%1</b> सञ्चिकां उद्घाटयितुं विफलम् ।</p>"
 
-#: smb4knotification.cpp:446
+#: smb4knotification.cpp:426
 #, fuzzy, kde-format
 #| msgid "<p>Opening the file <b>%1</b> failed.</p>"
 msgid "Opening the file %1 failed: %2"
 msgstr "<p><b>%1</b> सञ्चिकां उद्घाटयितुं विफलम् ।</p>"
 
-#: smb4knotification.cpp:448
+#: smb4knotification.cpp:428
 #, fuzzy, kde-format
 #| msgid "<p>Opening the file <b>%1</b> failed.</p>"
 msgid "Opening the file %1 failed."
 msgstr "<p><b>%1</b> सञ्चिकां उद्घाटयितुं विफलम् ।</p>"
 
-#: smb4knotification.cpp:461 smb4knotification.cpp:464
+#: smb4knotification.cpp:441 smb4knotification.cpp:444
 #, fuzzy, kde-format
 #| msgid "<p>Reading from file <b>%1</b> failed:</p><p><tt>%2</tt></p>"
 msgid "Reading from file <b>%1</b> failed: <tt>%2</tt>"
 msgstr "<p><b>%1</b> सञ्चिकातः पठनं विफलम्:</p><p> <tt>%2</tt></p>"
 
-#: smb4knotification.cpp:466
+#: smb4knotification.cpp:446
 #, fuzzy, kde-format
 #| msgid "<p>Reading from file <b>%1</b> failed.</p>"
 msgid "Reading from file <b>%1</b> failed."
 msgstr "<p><b>%1</b> सञ्चिकातः पठनं विफलम् ।</p>"
 
-#: smb4knotification.cpp:483 smb4knotification.cpp:486
+#: smb4knotification.cpp:463 smb4knotification.cpp:466
 #, fuzzy, kde-format
 #| msgid "<p>Reading from file <b>%1</b> failed.</p>"
 msgid "Reading from file %1 failed: %2"
 msgstr "<p><b>%1</b> सञ्चिकातः पठनं विफलम् ।</p>"
 
-#: smb4knotification.cpp:488
+#: smb4knotification.cpp:468
 #, fuzzy, kde-format
 #| msgid "<p>Reading from file <b>%1</b> failed.</p>"
 msgid "Reading from file %1 failed."
 msgstr "<p><b>%1</b> सञ्चिकातः पठनं विफलम् ।</p>"
 
-#: smb4knotification.cpp:505
+#: smb4knotification.cpp:485
 #, fuzzy, kde-format
 #| msgid ""
 #| "<p>The following directory could not be created:</p><p><tt>%1</tt></p>"
 msgid "The following directory could not be created: <tt>%1</tt>"
 msgstr "<p>निम्नलिखितनिर्देशिका निर्मातुं न शक्यते स्म ।</p><p> <tt>%1</tt></p>"
 
-#: smb4knotification.cpp:509
+#: smb4knotification.cpp:489
 #, fuzzy, kde-format
 #| msgid ""
 #| "<p>The following directory could not be created:</p><p><tt>%1</tt></p>"
 msgid "The following directory could not be created: %1"
 msgstr "<p>निम्नलिखितनिर्देशिका निर्मातुं न शक्यते स्म ।</p><p> <tt>%1</tt></p>"
 
-#: smb4knotification.cpp:520
+#: smb4knotification.cpp:500
 #, fuzzy, kde-format
 #| msgid "<p>The process failed to start (error code: <tt>%1</tt>).</p>"
 msgid "The process failed to start (error code: <tt>%1</tt>)."
 msgstr "<p>प्रक्रिया आरम्भं कर्तुं असफलतां प्राप्तवती (त्रुटिसङ्केतः: <tt>%1</tt> ).</p>"
 
-#: smb4knotification.cpp:524
+#: smb4knotification.cpp:504
 #, fuzzy, kde-format
 #| msgid "<p>The process crashed (error code: <tt>%1</tt>).</p>"
 msgid "The process crashed (error code: <tt>%1</tt>)."
 msgstr "<p>प्रक्रिया दुर्घटना अभवत् (त्रुटिसङ्केतः: <tt>%1</tt> ).</p>"
 
-#: smb4knotification.cpp:528
+#: smb4knotification.cpp:508
 #, fuzzy, kde-format
 #| msgid "<p>The process timed out (error code: <tt>%1</tt>).</p>"
 msgid "The process timed out (error code: <tt>%1</tt>)."
 msgstr "<p>प्रक्रियायाः समयः समाप्तः (त्रुटिसङ्केतः: <tt>%1</tt> ).</p>"
 
-#: smb4knotification.cpp:532
+#: smb4knotification.cpp:512
 #, fuzzy, kde-format
 #| msgid "<p>Could not write to the process (error code: <tt>%1</tt>).</p>"
 msgid "Could not write to the process (error code: <tt>%1</tt>)."
 msgstr "<p>प्रक्रियायां लिखितुं न शक्तम् (त्रुटिसङ्केतः: <tt>%1</tt> ).</p>"
 
-#: smb4knotification.cpp:536
+#: smb4knotification.cpp:516
 #, fuzzy, kde-format
 #| msgid "<p>Could not read from the process (error code: <tt>%1</tt>).</p>"
 msgid "Could not read from the process (error code: <tt>%1</tt>)."
 msgstr "<p>प्रक्रियातः पठितुं न शक्तवान् (त्रुटिसङ्केतः: <tt>%1</tt> ).</p>"
 
-#: smb4knotification.cpp:541 smb4knotification.cpp:581
+#: smb4knotification.cpp:521 smb4knotification.cpp:561
 #, fuzzy, kde-format
 #| msgid "<p>The process reported an unknown error.</p>"
 msgid "The process reported an unknown error."
 msgstr "<p>प्रक्रिया अज्ञातदोषं निवेदितवती ।</p>"
 
-#: smb4knotification.cpp:560
+#: smb4knotification.cpp:540
 #, fuzzy, kde-format
 #| msgid "<p>The process failed to start (error code: <tt>%1</tt>).</p>"
 msgid "The process failed to start (error code: %1)."
 msgstr "<p>प्रक्रिया आरम्भं कर्तुं असफलतां प्राप्तवती (त्रुटिसङ्केतः: <tt>%1</tt> ).</p>"
 
-#: smb4knotification.cpp:564
+#: smb4knotification.cpp:544
 #, fuzzy, kde-format
 #| msgid "<p>The process crashed (error code: <tt>%1</tt>).</p>"
 msgid "The process crashed (error code: %1)."
 msgstr "<p>प्रक्रिया दुर्घटना अभवत् (त्रुटिसङ्केतः: <tt>%1</tt> ).</p>"
 
-#: smb4knotification.cpp:568
+#: smb4knotification.cpp:548
 #, fuzzy, kde-format
 #| msgid "<p>The process timed out (error code: <tt>%1</tt>).</p>"
 msgid "The process timed out (error code: %1)."
 msgstr "<p>प्रक्रियायाः समयः समाप्तः (त्रुटिसङ्केतः: <tt>%1</tt> ).</p>"
 
-#: smb4knotification.cpp:572
+#: smb4knotification.cpp:552
 #, fuzzy, kde-format
 #| msgid "<p>Could not write to the process (error code: <tt>%1</tt>).</p>"
 msgid "Could not write to the process (error code: %1)."
 msgstr "<p>प्रक्रियायां लिखितुं न शक्तम् (त्रुटिसङ्केतः: <tt>%1</tt> ).</p>"
 
-#: smb4knotification.cpp:576
+#: smb4knotification.cpp:556
 #, fuzzy, kde-format
 #| msgid "<p>Could not read from the process (error code: <tt>%1</tt>).</p>"
 msgid "Could not read from the process (error code: %1)."
 msgstr "<p>प्रक्रियातः पठितुं न शक्तवान् (त्रुटिसङ्केतः: <tt>%1</tt> ).</p>"
 
-#: smb4knotification.cpp:637 smb4knotification.cpp:695
+#: smb4knotification.cpp:617 smb4knotification.cpp:675
 #, fuzzy, kde-format
 #| msgid "<p>Executing an action with root privileges failed.</p>"
 msgid "Executing an action with root privileges failed%1%2"
 msgstr "<p>मूलविशेषाधिकारयुक्तं क्रियां निष्पादयितुं विफलम् ।</p>"
 
-#: smb4knotification.cpp:712 smb4knotification.cpp:716
+#: smb4knotification.cpp:692 smb4knotification.cpp:696
 #, fuzzy, kde-format
 #| msgid "<p>The URL that was passed is invalid.</p>"
 msgid "The URL that was passed is invalid."
 msgstr "<p>यत् URL पारितम् आसीत् तत् अमान्यम् अस्ति ।</p>"
 
-#: smb4knotification.cpp:729
+#: smb4knotification.cpp:709
 #, fuzzy, kde-format
 #| msgid ""
 #| "<p>The network communication failed with the following error message: <s>"
@@ -3146,7 +3137,7 @@ msgid ""
 "tt>"
 msgstr "<p>संजालसञ्चारः निम्नलिखितदोषसन्देशेन विफलः अभवत्: <s>%1</s></p>"
 
-#: smb4knotification.cpp:733
+#: smb4knotification.cpp:713
 #, fuzzy, kde-format
 #| msgid ""
 #| "<p>The network communication failed with the following error message: <s>"
@@ -3154,19 +3145,19 @@ msgstr "<p>संजालसञ्चारः निम्नलिखित�
 msgid "The network communication failed with the following error message: %1"
 msgstr "<p>संजालसञ्चारः निम्नलिखितदोषसन्देशेन विफलः अभवत्: <s>%1</s></p>"
 
-#: smb4knotification.cpp:746
+#: smb4knotification.cpp:726
 #, fuzzy, kde-format
 #| msgid "<p>An error with the Zeroconf service occurred: <s>%1</s></p>"
 msgid "An error with the Zeroconf service occurred: <tt>%1</tt>"
 msgstr "<p>Zeroconf सेवायाः सह त्रुटिः अभवत्: <s>%1</s></p>"
 
-#: smb4knotification.cpp:750
+#: smb4knotification.cpp:730
 #, fuzzy, kde-format
 #| msgid "<p>An error with the Zeroconf service occurred: <s>%1</s></p>"
 msgid "An error with the Zeroconf service occurred: %1"
 msgstr "<p>Zeroconf सेवायाः सह त्रुटिः अभवत्: <s>%1</s></p>"
 
-#: smb4knotification.cpp:763
+#: smb4knotification.cpp:743
 #, fuzzy, kde-format
 #| msgid ""
 #| "<p>An error occurred while reading the login credentials from the secure "
@@ -3177,7 +3168,7 @@ msgid ""
 "storage: <tt>%1</tt>"
 msgstr "<p>सुरक्षितभण्डारतः प्रवेशप्रमाणपत्राणि पठन् त्रुटिः अभवत्: <tt>%1</tt></p>"
 
-#: smb4knotification.cpp:767
+#: smb4knotification.cpp:747
 #, fuzzy, kde-format
 #| msgid ""
 #| "<p>An error occurred while reading the login credentials from the secure "
@@ -3224,6 +3215,13 @@ msgstr "गन्तव्य"
 #, kde-format
 msgid "Synchronizing"
 msgstr "समन्वयनम्"
+
+#~ msgid ""
+#~ "The way Smb4K stores the login credentials has changed. They will now be "
+#~ "migrated. This change is incompatible with earlier versions of Smb4K."
+#~ msgstr ""
+#~ "Smb4K इत्यनेन प्रवेशप्रमाणपत्राणि यथा संग्रहीतुं शक्यते तत् परिवर्तितम् अस्ति । ते इदानीं "
+#~ "प्रवासिताः भविष्यन्ति। एषः परिवर्तनः Smb4K इत्यस्य पूर्वसंस्करणैः सह असङ्गतः अस्ति ।"
 
 #~ msgid "Master browsers require authentication"
 #~ msgstr "मास्टर ब्राउजर् कृते प्रमाणीकरणस्य आवश्यकता भवति"

@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: smb4k\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-01 01:00+0000\n"
+"POT-Creation-Date: 2026-12-11 01:05+0000\n"
 "PO-Revision-Date: 2026-11-24 08:49+0200\n"
 "Last-Translator: Yaron Shahrabani <sh.yaron@gmail.com>\n"
 "Language-Team: Hebrew <kde-l10n-he@kde.org>\n"
@@ -1807,28 +1807,28 @@ msgstr "%1 על גבי %2"
 msgid "The format of %1 is not supported."
 msgstr "התבנית של %1 אינה נתמכת."
 
-#: smb4kclient_p.cpp:1104
+#: smb4kclient_p.cpp:1103
 #, kde-format
 msgid "The file %1 could not be read"
 msgstr "אי אפשר לקרוא את הקובץ %1"
 
-#: smb4kclient_p.cpp:1121
+#: smb4kclient_p.cpp:1120
 #, kde-format
 msgid "The file %1 could not be printed to %2"
 msgstr "אי אפשר להדפיס את הקובץ %1 אל %2"
 
-#: smb4kclient_p.cpp:1240
+#: smb4kclient_p.cpp:1239
 #, kde-format
 msgid ""
 "The Zeroconf daemon is not running. No servers are discovered using DNS-SD."
 msgstr "סוכן Zeroconf לא פעיל. אין שרתים שהתגלו דרך DNS-SD."
 
-#: smb4kclient_p.cpp:1244
+#: smb4kclient_p.cpp:1243
 #, kde-format
 msgid "Zeroconf support is not available in this version of KDE."
 msgstr "התמיכה ב־Zeroconf לא זמינה בגרסה הזאת של KDE."
 
-#: smb4kclient_p.cpp:1248
+#: smb4kclient_p.cpp:1247
 #, kde-format
 msgid "An unknown error with Zeroconf occurred."
 msgstr "אירעה שגיאה בלתי ידועה עם Zeroconf."
@@ -2774,16 +2774,7 @@ msgstr[1] "שני שיתופים נותקו."
 msgstr[2] "%1 שיתופים נותקו."
 msgstr[3] "%1 שיתופים נותקו."
 
-#: smb4knotification.cpp:166 smb4knotification.cpp:171
-#, kde-format
-msgid ""
-"The way Smb4K stores the login credentials has changed. They will now be "
-"migrated. This change is incompatible with earlier versions of Smb4K."
-msgstr ""
-"הדרך שבה Smb4K מאחסן את פרטי הגישה השתנתה. הם יוסבו מעתה. השינוי הזה לא תואם "
-"לגרסאות קודמות של Smb4K."
-
-#: smb4knotification.cpp:190
+#: smb4knotification.cpp:170
 #, kde-format
 msgid ""
 "The mimetype <b>%1</b> is not supported for printing. Please convert the "
@@ -2792,7 +2783,7 @@ msgstr ""
 "אין תמיכה בהדפסה לסוג התוכן <b>%1</b>. נא להמיר את הקובץ ל־PDF או Postscript "
 "ולנסות שוב."
 
-#: smb4knotification.cpp:194
+#: smb4knotification.cpp:174
 #, kde-format
 msgid ""
 "The mimetype %1 is not supported for printing. Please convert the file to "
@@ -2801,17 +2792,17 @@ msgstr ""
 "אין תמיכה בהדפסת סוג התוכן %1. נא להמיר את הקובץ ל־PDF או Postscript ולנסות "
 "שוב."
 
-#: smb4knotification.cpp:214
+#: smb4knotification.cpp:194
 #, kde-format
 msgid "The bookmark for share <b>%1</b> already exists and will be skipped."
 msgstr "הסימנייה לשיתוף <b>%1</b> כבר קיימת ולכן נדלג עליה."
 
-#: smb4knotification.cpp:218
+#: smb4knotification.cpp:198
 #, kde-format
 msgid "The bookmark for share %1 already exists and will be skipped."
 msgstr "הסימנייה לשיתוף %1 כבר קיימת ולכן נדלג עליה."
 
-#: smb4knotification.cpp:237
+#: smb4knotification.cpp:217
 #, kde-format
 msgid ""
 "The label <b>%1</b> of the bookmark for the share <b>%2</b> is already being "
@@ -2820,7 +2811,7 @@ msgstr ""
 "התווית <b>%1</b> של הסימנייה לשיתוף <b>%2</b> כבר נמצאת בשימוש והשם שלה "
 "ישתנה אוטומטית."
 
-#: smb4knotification.cpp:243
+#: smb4knotification.cpp:223
 #, kde-format
 msgid ""
 "The label %1 of the bookmark for the share %2 is already being used and will "
@@ -2828,237 +2819,237 @@ msgid ""
 msgstr ""
 "התווית %1 של הסימנייה לשיתוף %2 כבר נמצאת בשימוש והשם שלה ישתנה אוטומטית."
 
-#: smb4knotification.cpp:266
+#: smb4knotification.cpp:246
 #, kde-format
 msgid "Mounting the share <b>%1</b> failed: <tt>%2</tt>"
 msgstr "עיגון השיתוף <b>%1</b> נכשל: <tt>%2</tt>"
 
-#: smb4knotification.cpp:268
+#: smb4knotification.cpp:248
 #, kde-format
 msgid "Mounting the share <b>%1</b> failed."
 msgstr "עיגון השיתוף <b>%1</b> נכשל."
 
-#: smb4knotification.cpp:284
+#: smb4knotification.cpp:264
 #, kde-format
 msgid "Mounting the share %1 failed: %2"
 msgstr "עיגון השיתוף %1 נכשל: %2"
 
-#: smb4knotification.cpp:286
+#: smb4knotification.cpp:266
 #, kde-format
 msgid "Mounting the share %1 failed."
 msgstr "עיגון השיתוף %1 נכשל."
 
-#: smb4knotification.cpp:305
+#: smb4knotification.cpp:285
 #, kde-format
 msgid "Unmounting the share <b>%1</b> failed: <tt>%2</tt>"
 msgstr "ניתוק השיתוף <b>%1</b> נכשל: <tt>%2</tt>"
 
-#: smb4knotification.cpp:307
+#: smb4knotification.cpp:287
 #, kde-format
 msgid "Unmounting the share <b>%1</b> failed."
 msgstr "ניתוק השיתוף <b>%1</b> נכשל."
 
-#: smb4knotification.cpp:323
+#: smb4knotification.cpp:303
 #, kde-format
 msgid "Unmounting the share %1 failed: %2"
 msgstr "ניתוק השיתוף %1 נכשל: %2"
 
-#: smb4knotification.cpp:325
+#: smb4knotification.cpp:305
 #, kde-format
 msgid "Unmounting the share %1 failed."
 msgstr "ניתוק השיתוף %1 נכשל."
 
-#: smb4knotification.cpp:338
+#: smb4knotification.cpp:318
 #, kde-format
 msgid "Synchronizing <b>%1</b> with <b>%2</b> failed: <tt>%3</tt>"
 msgstr "סנכרון <b>%1</b> מול <b>%2</b> נכשל:<tt>%3</tt>"
 
-#: smb4knotification.cpp:340
+#: smb4knotification.cpp:320
 #, kde-format
 msgid "Synchronizing <b>%1</b> with <b>%2</b> failed."
 msgstr "סנכרון <b>%1</b> מול <b>%2</b> נכשל."
 
-#: smb4knotification.cpp:356
+#: smb4knotification.cpp:336
 #, kde-format
 msgid "Synchronizing %1 with %2 failed: %3"
 msgstr "סנכרון %1 מול %2 נכשל: %3"
 
-#: smb4knotification.cpp:358
+#: smb4knotification.cpp:338
 #, kde-format
 msgid "Synchronizing %1 with %2 failed."
 msgstr "סנכרון %1 מול %2 נכשל."
 
-#: smb4knotification.cpp:374
+#: smb4knotification.cpp:354
 #, kde-format
 msgid ""
 "The command <b>%1</b> could not be found. Please check your installation."
 msgstr "לא ניתן למצוא את הפקודה <b>%1</b>. נא לבדוק שההתקנה שלך תקינה."
 
-#: smb4knotification.cpp:378
+#: smb4knotification.cpp:358
 #, kde-format
 msgid "The command %1 could not be found. Please check your installation."
 msgstr "לא ניתן למצוא את הפקודה %1. נא לבדוק שההתקנה שלך תקינה."
 
-#: smb4knotification.cpp:397 smb4knotification.cpp:401
+#: smb4knotification.cpp:377 smb4knotification.cpp:381
 #, kde-format
 msgid "The share <b>%1</b> is a printer and cannot be bookmarked."
 msgstr "השיתוף <b>%1</b> הוא מדפסת ואי אפשר להוסיף אותו לסימניות."
 
-#: smb4knotification.cpp:414
+#: smb4knotification.cpp:394
 #, kde-format
 msgid "The file <b>%1</b> could not be found."
 msgstr "לא ניתן למצוא את הקובץ <b>%1</b>."
 
-#: smb4knotification.cpp:418
+#: smb4knotification.cpp:398
 #, kde-format
 msgid "The file %1 could not be found."
 msgstr "לא ניתן למצוא את הקובץ %1."
 
-#: smb4knotification.cpp:428
+#: smb4knotification.cpp:408
 #, kde-format
 msgid "Opening the file <b>%1</b> failed: <tt>%2</tt>"
 msgstr "פתיחת הקובץ <b>%1</b> נכשלה:<tt>%2</tt>"
 
-#: smb4knotification.cpp:430
+#: smb4knotification.cpp:410
 #, kde-format
 msgid "Opening the file <b>%1</b> failed."
 msgstr "פתיחת הקובץ <b>%1</b> נכשלה."
 
-#: smb4knotification.cpp:446
+#: smb4knotification.cpp:426
 #, kde-format
 msgid "Opening the file %1 failed: %2"
 msgstr "פתיחת הקובץ %1 נכשלה: %2"
 
-#: smb4knotification.cpp:448
+#: smb4knotification.cpp:428
 #, kde-format
 msgid "Opening the file %1 failed."
 msgstr "פתיחת הקובץ %1 נכשלה."
 
-#: smb4knotification.cpp:461 smb4knotification.cpp:464
+#: smb4knotification.cpp:441 smb4knotification.cpp:444
 #, kde-format
 msgid "Reading from file <b>%1</b> failed: <tt>%2</tt>"
 msgstr "הקריאה מהקובץ <b>%1</b> נכשלה: <tt>%2</tt>"
 
-#: smb4knotification.cpp:466
+#: smb4knotification.cpp:446
 #, kde-format
 msgid "Reading from file <b>%1</b> failed."
 msgstr "הקריאה מהקובץ <b>%1</b> נכשלה."
 
-#: smb4knotification.cpp:483 smb4knotification.cpp:486
+#: smb4knotification.cpp:463 smb4knotification.cpp:466
 #, kde-format
 msgid "Reading from file %1 failed: %2"
 msgstr "הקריאה מהקובץ %1 נכשלה: %2"
 
-#: smb4knotification.cpp:488
+#: smb4knotification.cpp:468
 #, kde-format
 msgid "Reading from file %1 failed."
 msgstr "הקריאה מהקובץ %1 נכשלה."
 
-#: smb4knotification.cpp:505
+#: smb4knotification.cpp:485
 #, kde-format
 msgid "The following directory could not be created: <tt>%1</tt>"
 msgstr "לא ניתן ליצור את התיקייה הבאה:<tt>%1</tt>"
 
-#: smb4knotification.cpp:509
+#: smb4knotification.cpp:489
 #, kde-format
 msgid "The following directory could not be created: %1"
 msgstr "לא ניתן ליצור את התיקייה הבאה: %1"
 
-#: smb4knotification.cpp:520
+#: smb4knotification.cpp:500
 #, kde-format
 msgid "The process failed to start (error code: <tt>%1</tt>)."
 msgstr "התחלת התהליך נכשלה (קוד שגיאה: <tt>%1</tt>)."
 
-#: smb4knotification.cpp:524
+#: smb4knotification.cpp:504
 #, kde-format
 msgid "The process crashed (error code: <tt>%1</tt>)."
 msgstr "התהליך קרס (קוד שגיאה: <tt>%1</tt>)."
 
-#: smb4knotification.cpp:528
+#: smb4knotification.cpp:508
 #, kde-format
 msgid "The process timed out (error code: <tt>%1</tt>)."
 msgstr "הזמן שהוקצב לתהליך הסתיים (קוד שגיאה: <tt>%1</tt>)."
 
-#: smb4knotification.cpp:532
+#: smb4knotification.cpp:512
 #, kde-format
 msgid "Could not write to the process (error code: <tt>%1</tt>)."
 msgstr "לא ניתן לכתוב לתהליך (קוד שגיאה: <tt>%1</tt>)."
 
-#: smb4knotification.cpp:536
+#: smb4knotification.cpp:516
 #, kde-format
 msgid "Could not read from the process (error code: <tt>%1</tt>)."
 msgstr "לא ניתן לקרוא מהתהליך (קוד שגיאה: <tt>%1</tt>)."
 
-#: smb4knotification.cpp:541 smb4knotification.cpp:581
+#: smb4knotification.cpp:521 smb4knotification.cpp:561
 #, kde-format
 msgid "The process reported an unknown error."
 msgstr "התהליך דיווח על שגיאה לא ידועה."
 
-#: smb4knotification.cpp:560
+#: smb4knotification.cpp:540
 #, kde-format
 msgid "The process failed to start (error code: %1)."
 msgstr "התחלת התהליך נכשלה (קוד שגיאה: %1)."
 
-#: smb4knotification.cpp:564
+#: smb4knotification.cpp:544
 #, kde-format
 msgid "The process crashed (error code: %1)."
 msgstr "התהליך קרס (קוד שגיאה: %1)."
 
-#: smb4knotification.cpp:568
+#: smb4knotification.cpp:548
 #, kde-format
 msgid "The process timed out (error code: %1)."
 msgstr "הזמן שהוקצב לתהליך הסתיים (קוד שגיאה: %1)."
 
-#: smb4knotification.cpp:572
+#: smb4knotification.cpp:552
 #, kde-format
 msgid "Could not write to the process (error code: %1)."
 msgstr "לא ניתן לכתוב לתהליך (קוד שגיאה: %1)."
 
-#: smb4knotification.cpp:576
+#: smb4knotification.cpp:556
 #, kde-format
 msgid "Could not read from the process (error code: %1)."
 msgstr "לא ניתן לקרוא מהתהליך (קוד שגיאה: %1)."
 
-#: smb4knotification.cpp:637 smb4knotification.cpp:695
+#: smb4knotification.cpp:617 smb4knotification.cpp:675
 #, kde-format
 msgid "Executing an action with root privileges failed%1%2"
 msgstr "הרצת פעולה עם הרשאות על נכשלה%1%2"
 
-#: smb4knotification.cpp:712 smb4knotification.cpp:716
+#: smb4knotification.cpp:692 smb4knotification.cpp:696
 #, kde-format
 msgid "The URL that was passed is invalid."
 msgstr "הכתובת שהועברה שגויה."
 
-#: smb4knotification.cpp:729
+#: smb4knotification.cpp:709
 #, kde-format
 msgid ""
 "The network communication failed with the following error message: <tt>%1</"
 "tt>"
 msgstr "תקשורת הרשת נכשלה עם הודעת השגיאה הבאה: <s>%1</s>"
 
-#: smb4knotification.cpp:733
+#: smb4knotification.cpp:713
 #, kde-format
 msgid "The network communication failed with the following error message: %1"
 msgstr "תקשורת הרשת נכשלה עם הודעת השגיאה הבאה: %1"
 
-#: smb4knotification.cpp:746
+#: smb4knotification.cpp:726
 #, kde-format
 msgid "An error with the Zeroconf service occurred: <tt>%1</tt>"
 msgstr "אירעה שגיאה עם שירות Zeroconf:‏ <s>%1</s>"
 
-#: smb4knotification.cpp:750
+#: smb4knotification.cpp:730
 #, kde-format
 msgid "An error with the Zeroconf service occurred: %1"
 msgstr "אירעה שגיאה עם שירות Zeroconf:‏ %1"
 
-#: smb4knotification.cpp:763
+#: smb4knotification.cpp:743
 #, kde-format
 msgid ""
 "An error occurred while reading the login credentials from the secure "
 "storage: <tt>%1</tt>"
 msgstr "אירעה שגיאה בקריאת פרטי הגישה מהאחסון המאובטח: <tt>%1</tt>"
 
-#: smb4knotification.cpp:767
+#: smb4knotification.cpp:747
 #, kde-format
 msgid ""
 "An error occurred while reading the login credentials from the secure "
@@ -3100,6 +3091,13 @@ msgstr "יעד"
 #, kde-format
 msgid "Synchronizing"
 msgstr "מסתנכרן"
+
+#~ msgid ""
+#~ "The way Smb4K stores the login credentials has changed. They will now be "
+#~ "migrated. This change is incompatible with earlier versions of Smb4K."
+#~ msgstr ""
+#~ "הדרך שבה Smb4K מאחסן את פרטי הגישה השתנתה. הם יוסבו מעתה. השינוי הזה לא "
+#~ "תואם לגרסאות קודמות של Smb4K."
 
 #~ msgid "Master browsers require authentication"
 #~ msgstr "דפדפנים ראשיים דורשים אימות"

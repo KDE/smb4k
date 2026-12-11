@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: smb4k\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-01 01:00+0000\n"
+"POT-Creation-Date: 2026-12-11 01:05+0000\n"
 "PO-Revision-Date: 2026-08-25 10:17+0300\n"
 "Last-Translator: Tommi Nieminen <translator@legisign.org>\n"
 "Language-Team: Finnish <kde-i18n-doc@kde.org>\n"
@@ -1856,28 +1856,28 @@ msgstr "%1 koneella %2"
 msgid "The format of %1 is not supported."
 msgstr "Muotoa ei tueta: %1."
 
-#: smb4kclient_p.cpp:1104
+#: smb4kclient_p.cpp:1103
 #, kde-format
 msgid "The file %1 could not be read"
 msgstr "Tiedostoa %1 ei voitu lukea"
 
-#: smb4kclient_p.cpp:1121
+#: smb4kclient_p.cpp:1120
 #, kde-format
 msgid "The file %1 could not be printed to %2"
 msgstr "Tiedostoa %1 ei voitu tulostaa tulostimeen %2"
 
-#: smb4kclient_p.cpp:1240
+#: smb4kclient_p.cpp:1239
 #, kde-format
 msgid ""
 "The Zeroconf daemon is not running. No servers are discovered using DNS-SD."
 msgstr "Zeroconf-palvelu ei ole käynnissä. DNS-SD ei löytänyt palvelimia."
 
-#: smb4kclient_p.cpp:1244
+#: smb4kclient_p.cpp:1243
 #, kde-format
 msgid "Zeroconf support is not available in this version of KDE."
 msgstr "Zeroconf-tuki ei ole käytettävissä tässä KDE-versiossa."
 
-#: smb4kclient_p.cpp:1248
+#: smb4kclient_p.cpp:1247
 #, kde-format
 msgid "An unknown error with Zeroconf occurred."
 msgstr "Zeroconfissa tapahtui tuntematon virhe."
@@ -2847,16 +2847,7 @@ msgid_plural "%1 shares have been unmounted."
 msgstr[0] "%1 jako on irrotettu."
 msgstr[1] "%1 jakoa on irrotettu."
 
-#: smb4knotification.cpp:166 smb4knotification.cpp:171
-#, kde-format
-msgid ""
-"The way Smb4K stores the login credentials has changed. They will now be "
-"migrated. This change is incompatible with earlier versions of Smb4K."
-msgstr ""
-"Smb4K:n tapa tallettaa todennustietoja on muuttunut. Ne siirretään nyt. "
-"Muutos on epäyhteensopiva Smb4K:n aiempien versioiden kanssa."
-
-#: smb4knotification.cpp:190
+#: smb4knotification.cpp:170
 #, kde-format
 msgid ""
 "The mimetype <b>%1</b> is not supported for printing. Please convert the "
@@ -2865,7 +2856,7 @@ msgstr ""
 "MIME-tyypin <b>%1</b> tulostamista ei tueta. Muunna tiedosto PDF- tai "
 "Postscript-muotoon ja yritä uudelleen."
 
-#: smb4knotification.cpp:194
+#: smb4knotification.cpp:174
 #, kde-format
 msgid ""
 "The mimetype %1 is not supported for printing. Please convert the file to "
@@ -2874,17 +2865,17 @@ msgstr ""
 "MIME-tyypin %1 tulostamista ei tueta. Muunna tiedosto PDF- tai Postscript-"
 "muotoon ja yritä uudelleen."
 
-#: smb4knotification.cpp:214
+#: smb4knotification.cpp:194
 #, kde-format
 msgid "The bookmark for share <b>%1</b> already exists and will be skipped."
 msgstr "Jaolle <b>%1</b> on jo kirjanmerkki: ohitetaan."
 
-#: smb4knotification.cpp:218
+#: smb4knotification.cpp:198
 #, kde-format
 msgid "The bookmark for share %1 already exists and will be skipped."
 msgstr "Jaolle %1 on jo kirjanmerkki: sivuutetaan."
 
-#: smb4knotification.cpp:237
+#: smb4knotification.cpp:217
 #, kde-format
 msgid ""
 "The label <b>%1</b> of the bookmark for the share <b>%2</b> is already being "
@@ -2893,7 +2884,7 @@ msgstr ""
 "Nimiö <b>%1</b> jaon <b>%2</b> kirjanmerkille on jo käytössä: nimeä "
 "muutetaan automaattisesti."
 
-#: smb4knotification.cpp:243
+#: smb4knotification.cpp:223
 #, kde-format
 msgid ""
 "The label %1 of the bookmark for the share %2 is already being used and will "
@@ -2902,212 +2893,212 @@ msgstr ""
 "Nimiö %1 jaon %2 kirjanmerkille on jo käytössä: nimeä muutetaan "
 "automaattisesti."
 
-#: smb4knotification.cpp:266
+#: smb4knotification.cpp:246
 #, kde-format
 msgid "Mounting the share <b>%1</b> failed: <tt>%2</tt>"
 msgstr "Jaon <b>%1</b> liittäminen epäonnistui: <tt>%2</tt>"
 
-#: smb4knotification.cpp:268
+#: smb4knotification.cpp:248
 #, kde-format
 msgid "Mounting the share <b>%1</b> failed."
 msgstr "Jaon <b>%1</b> liittäminen epäonnistui."
 
-#: smb4knotification.cpp:284
+#: smb4knotification.cpp:264
 #, kde-format
 msgid "Mounting the share %1 failed: %2"
 msgstr "Jaon %1 liittäminen epäonnistui: %2"
 
-#: smb4knotification.cpp:286
+#: smb4knotification.cpp:266
 #, kde-format
 msgid "Mounting the share %1 failed."
 msgstr "Jaon %1 liittäminen epäonnistui."
 
-#: smb4knotification.cpp:305
+#: smb4knotification.cpp:285
 #, fuzzy, kde-format
 #| msgid "Mounting the share <b>%1</b> failed: <tt>%2</tt>"
 msgid "Unmounting the share <b>%1</b> failed: <tt>%2</tt>"
 msgstr "Jaon <b>%1</b> liittäminen epäonnistui: <tt>%2</tt>"
 
-#: smb4knotification.cpp:307
+#: smb4knotification.cpp:287
 #, fuzzy, kde-format
 #| msgid "Mounting the share <b>%1</b> failed."
 msgid "Unmounting the share <b>%1</b> failed."
 msgstr "Jaon <b>%1</b> liittäminen epäonnistui."
 
-#: smb4knotification.cpp:323
+#: smb4knotification.cpp:303
 #, fuzzy, kde-format
 #| msgid "Mounting the share %1 failed: %2"
 msgid "Unmounting the share %1 failed: %2"
 msgstr "Jaon %1 liittäminen epäonnistui: %2"
 
-#: smb4knotification.cpp:325
+#: smb4knotification.cpp:305
 #, fuzzy, kde-format
 #| msgid "Mounting the share %1 failed."
 msgid "Unmounting the share %1 failed."
 msgstr "Jaon %1 liittäminen epäonnistui."
 
-#: smb4knotification.cpp:338
+#: smb4knotification.cpp:318
 #, kde-format
 msgid "Synchronizing <b>%1</b> with <b>%2</b> failed: <tt>%3</tt>"
 msgstr "Kansioiden <b>%1</b> ja <b>%2</b> tahdistus epäonnistui: <tt>%3</tt>"
 
-#: smb4knotification.cpp:340
+#: smb4knotification.cpp:320
 #, kde-format
 msgid "Synchronizing <b>%1</b> with <b>%2</b> failed."
 msgstr "Kansioiden <b>%1</b> ja <b>%2</b> tahdistus epäonnistui."
 
-#: smb4knotification.cpp:356
+#: smb4knotification.cpp:336
 #, kde-format
 msgid "Synchronizing %1 with %2 failed: %3"
 msgstr "Kansioiden %1 ja %2 tahdistaminen epäonnistui: %3"
 
-#: smb4knotification.cpp:358
+#: smb4knotification.cpp:338
 #, kde-format
 msgid "Synchronizing %1 with %2 failed."
 msgstr "Kansioiden %1 ja %2 tahdistaminen epäonnistui."
 
-#: smb4knotification.cpp:374
+#: smb4knotification.cpp:354
 #, kde-format
 msgid ""
 "The command <b>%1</b> could not be found. Please check your installation."
 msgstr "Komentoa <b>%1</b> ei löydy. Tarkista asennus."
 
-#: smb4knotification.cpp:378
+#: smb4knotification.cpp:358
 #, kde-format
 msgid "The command %1 could not be found. Please check your installation."
 msgstr "Komentoa %1 ei löytynyt. Tarkista asennus."
 
-#: smb4knotification.cpp:397 smb4knotification.cpp:401
+#: smb4knotification.cpp:377 smb4knotification.cpp:381
 #, kde-format
 msgid "The share <b>%1</b> is a printer and cannot be bookmarked."
 msgstr "Jako <b>%1</b> on tulostin, eikä siitä voi tehdä kirjanmerkkiä."
 
-#: smb4knotification.cpp:414
+#: smb4knotification.cpp:394
 #, kde-format
 msgid "The file <b>%1</b> could not be found."
 msgstr "Tiedostoa <b>%1</b> ei löytynyt."
 
-#: smb4knotification.cpp:418
+#: smb4knotification.cpp:398
 #, kde-format
 msgid "The file %1 could not be found."
 msgstr "Tiedostoa %1 ei löytynyt."
 
-#: smb4knotification.cpp:428
+#: smb4knotification.cpp:408
 #, kde-format
 msgid "Opening the file <b>%1</b> failed: <tt>%2</tt>"
 msgstr "Tiedoston <b>%1</b> avaaminen epäonnistui: <tt>%2</tt>"
 
-#: smb4knotification.cpp:430
+#: smb4knotification.cpp:410
 #, kde-format
 msgid "Opening the file <b>%1</b> failed."
 msgstr "Tiedoston <b>%1</b> avaaminen epäonnistui."
 
-#: smb4knotification.cpp:446
+#: smb4knotification.cpp:426
 #, kde-format
 msgid "Opening the file %1 failed: %2"
 msgstr "Tiedoston %1 avaaminen epäonnistui: %2"
 
-#: smb4knotification.cpp:448
+#: smb4knotification.cpp:428
 #, kde-format
 msgid "Opening the file %1 failed."
 msgstr "Tiedoston %1 avaaminen epäonnistui."
 
-#: smb4knotification.cpp:461 smb4knotification.cpp:464
+#: smb4knotification.cpp:441 smb4knotification.cpp:444
 #, kde-format
 msgid "Reading from file <b>%1</b> failed: <tt>%2</tt>"
 msgstr "Luku tiedostosta <b>%1</b> epäonnistui: <tt>%2</tt>"
 
-#: smb4knotification.cpp:466
+#: smb4knotification.cpp:446
 #, kde-format
 msgid "Reading from file <b>%1</b> failed."
 msgstr "Luku tiedostosta <b>%1</b> epäonnistui."
 
-#: smb4knotification.cpp:483 smb4knotification.cpp:486
+#: smb4knotification.cpp:463 smb4knotification.cpp:466
 #, kde-format
 msgid "Reading from file %1 failed: %2"
 msgstr "Luku tiedostosta %1 epäonnistui: %2"
 
-#: smb4knotification.cpp:488
+#: smb4knotification.cpp:468
 #, kde-format
 msgid "Reading from file %1 failed."
 msgstr "Luku tiedostosta %1 epäonnistui."
 
-#: smb4knotification.cpp:505
+#: smb4knotification.cpp:485
 #, kde-format
 msgid "The following directory could not be created: <tt>%1</tt>"
 msgstr "Seuraavaa kansiota ei voitu luoda: <tt>%1</tt>"
 
-#: smb4knotification.cpp:509
+#: smb4knotification.cpp:489
 #, kde-format
 msgid "The following directory could not be created: %1"
 msgstr "Seuraavaa kansiota ei voitu luoda: %1"
 
-#: smb4knotification.cpp:520
+#: smb4knotification.cpp:500
 #, kde-format
 msgid "The process failed to start (error code: <tt>%1</tt>)."
 msgstr "Prosessin käynnistys epäonnistui (virhekoodi: <tt>%1</tt>)."
 
-#: smb4knotification.cpp:524
+#: smb4knotification.cpp:504
 #, kde-format
 msgid "The process crashed (error code: <tt>%1</tt>)."
 msgstr "Prosessi kaatui (virhekoodi: <tt>%1</tt>)."
 
-#: smb4knotification.cpp:528
+#: smb4knotification.cpp:508
 #, kde-format
 msgid "The process timed out (error code: <tt>%1</tt>)."
 msgstr "Prosessin aikakatkaisu (virhekoodi: <tt>%1</tt>)."
 
-#: smb4knotification.cpp:532
+#: smb4knotification.cpp:512
 #, kde-format
 msgid "Could not write to the process (error code: <tt>%1</tt>)."
 msgstr "Prosessiin ei voitu kirjoittaa (virhekoodi: <tt>%1</tt>)."
 
-#: smb4knotification.cpp:536
+#: smb4knotification.cpp:516
 #, kde-format
 msgid "Could not read from the process (error code: <tt>%1</tt>)."
 msgstr "Prosessista ei voitu lukea (virhekoodi: <tt>%1</tt>)."
 
-#: smb4knotification.cpp:541 smb4knotification.cpp:581
+#: smb4knotification.cpp:521 smb4knotification.cpp:561
 #, kde-format
 msgid "The process reported an unknown error."
 msgstr "Prosessi ilmoitti tuntemattoman virheen."
 
-#: smb4knotification.cpp:560
+#: smb4knotification.cpp:540
 #, kde-format
 msgid "The process failed to start (error code: %1)."
 msgstr "Prosessin käynnistäminen epäonnistui (virhekoodi: %1)."
 
-#: smb4knotification.cpp:564
+#: smb4knotification.cpp:544
 #, kde-format
 msgid "The process crashed (error code: %1)."
 msgstr "Prosessi kaatui (virhekoodi: %1)."
 
-#: smb4knotification.cpp:568
+#: smb4knotification.cpp:548
 #, kde-format
 msgid "The process timed out (error code: %1)."
 msgstr "Prosessin aikakatkaisu (virhekoodi: %1)."
 
-#: smb4knotification.cpp:572
+#: smb4knotification.cpp:552
 #, kde-format
 msgid "Could not write to the process (error code: %1)."
 msgstr "Prosessiin ei voitu kirjoittaa (virhekoodi: %1)."
 
-#: smb4knotification.cpp:576
+#: smb4knotification.cpp:556
 #, kde-format
 msgid "Could not read from the process (error code: %1)."
 msgstr "Prosessista ei voitu lukea (virhekoodi: %1)."
 
-#: smb4knotification.cpp:637 smb4knotification.cpp:695
+#: smb4knotification.cpp:617 smb4knotification.cpp:675
 #, kde-format
 msgid "Executing an action with root privileges failed%1%2"
 msgstr "Toiminnon suoritus pääkäyttäjäoikeuksin epäonnistui%1%2"
 
-#: smb4knotification.cpp:712 smb4knotification.cpp:716
+#: smb4knotification.cpp:692 smb4knotification.cpp:696
 #, kde-format
 msgid "The URL that was passed is invalid."
 msgstr "Annettu verkko-osoite on virheellinen."
 
-#: smb4knotification.cpp:729
+#: smb4knotification.cpp:709
 #, kde-format
 msgid ""
 "The network communication failed with the following error message: <tt>%1</"
@@ -3116,22 +3107,22 @@ msgstr ""
 "Verkkoviestintä epäonnistui ja palautti seuraavan virheilmoituksen: <tt>%1</"
 "tt>"
 
-#: smb4knotification.cpp:733
+#: smb4knotification.cpp:713
 #, kde-format
 msgid "The network communication failed with the following error message: %1"
 msgstr "Verkkoviestintä epäonnistui ja palautti seuraavan virheilmoituksen: %1"
 
-#: smb4knotification.cpp:746
+#: smb4knotification.cpp:726
 #, kde-format
 msgid "An error with the Zeroconf service occurred: <tt>%1</tt>"
 msgstr "Zeroconf-palvelussa tapahtui virhe: <tt>%1</tt>"
 
-#: smb4knotification.cpp:750
+#: smb4knotification.cpp:730
 #, kde-format
 msgid "An error with the Zeroconf service occurred: %1"
 msgstr "Zeroconf-palvelussa tapahtui virhe: %1"
 
-#: smb4knotification.cpp:763
+#: smb4knotification.cpp:743
 #, kde-format
 msgid ""
 "An error occurred while reading the login credentials from the secure "
@@ -3140,7 +3131,7 @@ msgstr ""
 "Luettaessa todennustietoja salatusta talletustilasta sattui virhe: <tt>%1</"
 "tt>"
 
-#: smb4knotification.cpp:767
+#: smb4knotification.cpp:747
 #, kde-format
 msgid ""
 "An error occurred while reading the login credentials from the secure "
@@ -3183,6 +3174,13 @@ msgstr "Kohde"
 #, kde-format
 msgid "Synchronizing"
 msgstr "Synkronoidaan"
+
+#~ msgid ""
+#~ "The way Smb4K stores the login credentials has changed. They will now be "
+#~ "migrated. This change is incompatible with earlier versions of Smb4K."
+#~ msgstr ""
+#~ "Smb4K:n tapa tallettaa todennustietoja on muuttunut. Ne siirretään nyt. "
+#~ "Muutos on epäyhteensopiva Smb4K:n aiempien versioiden kanssa."
 
 #~ msgid "Master browsers require authentication"
 #~ msgstr "Pääselaimet vaativat todennuksen"
