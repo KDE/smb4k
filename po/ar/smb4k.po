@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: smb4k\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-01 01:00+0000\n"
+"POT-Creation-Date: 2026-12-11 01:05+0000\n"
 "PO-Revision-Date: 2026-11-11 20:47+0400\n"
 "Last-Translator: Zayed Al-Saidi <zayed.alsaidi@gmail.com>\n"
 "Language-Team: ar\n"
@@ -33,47 +33,47 @@ msgstr "zayed.alsaidi@gmail.com"
 msgid "The computer is not online."
 msgstr "الحاسوب غير متصل"
 
-#: helpers/smb4kmounthelper.cpp:76
+#: helpers/smb4kmounthelper.cpp:78
 #, kde-format
 msgid "Could not create mount point for share %1."
 msgstr "لا يُمكِن إنشاء نقطة وصل للمشاركة  %1"
 
-#: helpers/smb4kmounthelper.cpp:80 helpers/smb4kmounthelper.cpp:195
+#: helpers/smb4kmounthelper.cpp:82 helpers/smb4kmounthelper.cpp:200
 #, kde-format
 msgid "The mount point %1 is illegal."
 msgstr "نقط الوصل %1 غير قانونية."
 
-#: helpers/smb4kmounthelper.cpp:86
+#: helpers/smb4kmounthelper.cpp:88
 #, kde-format
 msgid "The mount command could not be found."
 msgstr "تعذّر العثور على أمر الوصل"
 
-#: helpers/smb4kmounthelper.cpp:92
+#: helpers/smb4kmounthelper.cpp:94
 #, kde-format
 msgid "Forbidden mount options were passed."
 msgstr "مُررت خيارات وصل محظورة."
 
-#: helpers/smb4kmounthelper.cpp:142
+#: helpers/smb4kmounthelper.cpp:144
 #, kde-format
 msgid "There is something wrong with the provided Kerberos ticket."
 msgstr "هناك خطأ في تذكرة Kerberos المقدمة."
 
-#: helpers/smb4kmounthelper.cpp:182
+#: helpers/smb4kmounthelper.cpp:184
 #, kde-format
 msgid "The mount process could not be started."
 msgstr "لم يتمكن من بدء عملية الوصل."
 
-#: helpers/smb4kmounthelper.cpp:201
+#: helpers/smb4kmounthelper.cpp:206
 #, kde-format
 msgid "The umount command could not be found."
 msgstr "تعذّر العثور على أمر فك الوصل"
 
-#: helpers/smb4kmounthelper.cpp:207
+#: helpers/smb4kmounthelper.cpp:212
 #, kde-format
 msgid "Forbidden unmount options were passed."
 msgstr "مُررت خيارات فك وصل محظورة."
 
-#: helpers/smb4kmounthelper.cpp:249
+#: helpers/smb4kmounthelper.cpp:254
 #, kde-format
 msgid "The unmount process could not be started."
 msgstr "لم يتمكن من بدء عملية إلغاء التثبيت."

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: smb4k\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-01 01:00+0000\n"
+"POT-Creation-Date: 2026-12-11 01:05+0000\n"
 "PO-Revision-Date: 2026-03-17 10:54+0000\n"
 "Last-Translator: Sveinn í Felli <sv1@fellsnet.is>\n"
 "Language-Team: Icelandic\n"
@@ -37,48 +37,48 @@ msgstr "sv1@fellsnet.is"
 msgid "The computer is not online."
 msgstr "Tölvan er ekki nettengd."
 
-#: helpers/smb4kmounthelper.cpp:76
+#: helpers/smb4kmounthelper.cpp:78
 #, kde-format
 msgid "Could not create mount point for share %1."
 msgstr "Gat ekki búið til tengipunkt fyrir sameignina %1."
 
-#: helpers/smb4kmounthelper.cpp:80 helpers/smb4kmounthelper.cpp:195
+#: helpers/smb4kmounthelper.cpp:82 helpers/smb4kmounthelper.cpp:200
 #, fuzzy, kde-format
 #| msgid "The mountpoint %1 is illegal."
 msgid "The mount point %1 is illegal."
 msgstr "Tengipunkturinn %1 er óleyfilegur."
 
-#: helpers/smb4kmounthelper.cpp:86
+#: helpers/smb4kmounthelper.cpp:88
 #, kde-format
 msgid "The mount command could not be found."
 msgstr "Skipunin mount fannst ekki."
 
-#: helpers/smb4kmounthelper.cpp:92
+#: helpers/smb4kmounthelper.cpp:94
 #, kde-format
 msgid "Forbidden mount options were passed."
 msgstr "Bannaðar tengistillingar voru gefnar."
 
-#: helpers/smb4kmounthelper.cpp:142
+#: helpers/smb4kmounthelper.cpp:144
 #, kde-format
 msgid "There is something wrong with the provided Kerberos ticket."
 msgstr "Eitthvað er ekki í lagi með uppgefna Kerberos-verkbeiðni."
 
-#: helpers/smb4kmounthelper.cpp:182
+#: helpers/smb4kmounthelper.cpp:184
 #, kde-format
 msgid "The mount process could not be started."
 msgstr "Ekki tókst að ræsa tengiferlið."
 
-#: helpers/smb4kmounthelper.cpp:201
+#: helpers/smb4kmounthelper.cpp:206
 #, kde-format
 msgid "The umount command could not be found."
 msgstr "Ekki tókst að finna umount-aftengingarskipunina."
 
-#: helpers/smb4kmounthelper.cpp:207
+#: helpers/smb4kmounthelper.cpp:212
 #, kde-format
 msgid "Forbidden unmount options were passed."
 msgstr "Bannaðar aftengistillingar voru gefnar."
 
-#: helpers/smb4kmounthelper.cpp:249
+#: helpers/smb4kmounthelper.cpp:254
 #, kde-format
 msgid "The unmount process could not be started."
 msgstr "Ekki tókst að ræsa aftengiferlið."
