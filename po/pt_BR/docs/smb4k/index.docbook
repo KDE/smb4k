@@ -2677,13 +2677,13 @@
 > e escolha &smb4k; na lista que aparece. A seguinte caixa de diálogo será aberta:</para>
       <screenshot>
         <screeninfo
->Captura de tela do módulo de notificações das Configurações do Sistema</screeninfo>
+>Captura de tela do módulo de notificações das Configurações do sistema</screeninfo>
         <mediaobject>
           <imageobject
 ><imagedata fileref="systemsettings_manage_notifications.png" format="PNG"/></imageobject>
           <textobject
 ><phrase
->Módulo de notificações das Configurações do Sistema</phrase
+>Módulo de notificações das Configurações do sistema</phrase
 ></textobject>
         </mediaobject>
       </screenshot>
