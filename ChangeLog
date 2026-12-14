@@ -1,3 +1,45 @@
+Smb4K 4.0.9 (2026-12-12):
+
+See the summary of changes below. For a full list of changes, please
+refer to the Git log at https://invent.kde.org/network/smb4k/-/commits/4.0
+
+- Fixed URL generation for the server that is supposed to be woken up in
+  Smb4KMounter::mountShare().
+- Fixed propagation of settings from hosts to their shares where accidentally
+  the remount settings were wiped. Also, disallow upward propagation of
+  settings.
+- The "Wake-On-LAN" tab in the custom settings editor widgets is only enabled
+  with hosts.
+- Improved check for symlinks in Smb4KMounterHelper::isMountPointAllowed().
+
+Smb4K 4.0.8 (2026-11-06):
+
+See the summary of changes below. For a full list of changes, please
+refer to the Git log at https://invent.kde.org/network/smb4k/-/commits/4.0
+
+- Make Smb4K compile under NetBSD: Adjust code in the mount helper, because
+  NetBSD does not support the O_PATH flag.
+- Backported from master: Fix the ability to edit and save the IP address and
+  the workgroup/domain for custom settings.
+- Backported from master: Do not allow mounting of shares named '.' and when
+  the mount point is a symlink.
+- Fixed regression when mounting shares using Kerberos tickets. The 'cruid'
+  option has been readded to the mount helper's whitelist (BUG #528097).
+
+Smb4K 4.0.7 (2026-09-04):
+
+See the summary of changes below. For a full list of changes, please
+refer to the Git log at https://invent.kde.org/network/smb4k/-/commits/4.0
+
+- Remove unused (servern, netbiosname) and unnecessary (vers) mount options
+  from the mount helper. The former two are not used by the mounter anymore
+  and the latter is not needed, because the correct SMB protocol version
+  (>= 2.1) is negotiated during connection.
+- Adjust the rest of the programm to the changes made to the mount helper:
+  Remove the SMB protocol version mount option, since it is not accepted
+  by the mount helper anymore (it is actually not needed).
+- Updated handbook and translations.
+
 Smb4K 4.0.6 (2026-02-15):
 
 See the summary of changes below. For a full list of changes, please
