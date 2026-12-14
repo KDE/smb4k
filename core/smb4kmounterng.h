@@ -25,6 +25,8 @@ class SMB4KCORE_EXPORT Smb4KMounterNG : public KCompositeJob
 public:
     /**
      * The constructor
+     *
+     * @param parent        The parent object
      */
     explicit Smb4KMounterNG(QObject *parent = nullptr);
 
@@ -35,6 +37,8 @@ public:
 
     /**
      * Returns a static pointer to this class.
+     *
+     * @returns a pointer to this class.
      */
     static Smb4KMounterNG *self();
 
