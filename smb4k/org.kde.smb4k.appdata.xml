@@ -308,7 +308,7 @@ SPDX-License-Identifier: CC0-1.0
       <li xml:lang="pl">Samoczynne wykrywanie zewnętrznych działań podpinania i odpinania</li>
       <li xml:lang="pt">Detectar automaticamente as montagens e desmontagens externas</li>
       <li xml:lang="pt-BR">Detectar automaticamente as montagens e desmontagens externas</li>
-      <li xml:lang="ru">Отслеживание событий подключения и отключения общих папок извне программы;</li>
+      <li xml:lang="ru">Отслеживание событий подключения и отключения общих ресурсов извне программы;</li>
       <li xml:lang="sk">Automatická detekcia externých pripojení a odpojení</li>
       <li xml:lang="sl">Samodejno zaznavanje zunanjih priklopov in odklopov</li>
       <li xml:lang="sv">Automatiskt detektion av externa monteringar och avmonteringar</li>
