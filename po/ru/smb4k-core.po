@@ -14,7 +14,7 @@ msgstr ""
 "Project-Id-Version: ru\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-11 01:05+0000\n"
-"PO-Revision-Date: 2026-11-22 07:38+0200\n"
+"PO-Revision-Date: 2026-12-19 10:21+0200\n"
 "Last-Translator: Alexander Yavorsky <kekcuha@gmail.com>\n"
 "Language-Team: Russian <kde-russian@lists.kde.ru>\n"
 "Language: ru\n"
@@ -291,7 +291,7 @@ msgstr "Указать размер значков для диспетчера �
 #, kde-format
 msgid "Use Web Services Dynamic Discovery (WS-Discovery) for browsing"
 msgstr ""
-"Использование Web Services Dynamic Discovery (WS-Discovery) для просмотра"
+"Использовать Web Services Dynamic Discovery (WS-Discovery) для просмотра сети"
 
 #. i18n: ectx: whatsthis, entry (UseWsDiscovery), group (Network)
 #: smb4k.kcfg:121
@@ -315,7 +315,7 @@ msgstr ""
 #: smb4k.kcfg:125
 #, kde-format
 msgid "Use DNS Service Discovery (DNS-SD) for browsing"
-msgstr "Использование DNS Service Discovery (DNS-SD) для просмотра"
+msgstr "Использовать DNS Service Discovery (DNS-SD) для просмотра сети"
 
 #. i18n: ectx: whatsthis, entry (UseDnsServiceDiscovery), group (Network)
 #: smb4k.kcfg:126
@@ -510,7 +510,7 @@ msgstr "Требовать шифрование"
 #: smb4k.kcfg:202
 #, kde-format
 msgid "Preview hidden files and directories"
-msgstr "Пред. просмотр скрытых файлов и каталогов"
+msgstr "Показывать скрытые файлы и папки при предварительном просмотре"
 
 #. i18n: ectx: whatsthis, entry (PreviewHiddenItems), group (Network)
 #: smb4k.kcfg:203
@@ -522,10 +522,10 @@ msgid ""
 "etc.). Since they are not of any importance for your regular work, you "
 "normally do not need to enable this feature."
 msgstr ""
-"Показывать в предварительном просмотре скрытые файлы и каталоги. Скрытыми "
-"являются файлы и каталоги, имена которых начинаются с точки. Они обычно "
+"Показывать в предварительном просмотре скрытые файлы и папки. Скрытыми "
+"являются файлы и папки, имена которых начинаются с точки. Они обычно "
 "требуются для специальных целей (хранения информации о конфигурации "
-"приложения и тому подобного). Поскольку такие файлы и каталоги не имеют "
+"приложения и тому подобного). Поскольку такие файлы и папки не имеют "
 "никакого значения для вашей обычной работы, то обычно включать эту функцию "
 "не требуется."
 
@@ -693,7 +693,7 @@ msgid ""
 "last parts of the file names."
 msgstr ""
 "Если этот параметр включён, на сервер передаются полные пути, указанные в "
-"командной строке, а не только последние части имен файлов (параметр -R, --"
+"командной строке, а не только последние части имён файлов (параметр -R, --"
 "relative)."
 
 #. i18n: ectx: label, entry (NoImpliedDirectories), group (Synchronization)
@@ -2006,7 +2006,7 @@ msgstr ""
 #: smb4kmountsettings_bsd.kcfg:36
 #, kde-format
 msgid "Use character sets"
-msgstr "Используемая кодировка:"
+msgstr "Использовать кодировки"
 
 #. i18n: ectx: whatsthis, entry (UseCharacterSets), group (Mounting)
 #. i18n: ectx: whatsthis, entry (ClientCharset), group (Mounting)
@@ -2114,7 +2114,7 @@ msgstr "iso8859-15"
 #: smb4kmountsettings_bsd.kcfg:84 smb4kmountsettings_linux.kcfg:88
 #, kde-format
 msgid "utf8"
-msgstr "cp1251"
+msgstr "utf8"
 
 #. i18n: ectx: label, entry (ClientCharset), group (Mounting)
 #: smb4kmountsettings_bsd.kcfg:87 smb4kmountsettings_linux.kcfg:91
@@ -2452,7 +2452,7 @@ msgstr ""
 #, kde-format
 msgid "Check the online state of the server before remounting a share"
 msgstr ""
-"Проверять наличие сервера в сети перед повторным подключением общей папки."
+"Проверять наличие сервера в сети перед повторным подключением общего ресурса"
 
 #. i18n: ectx: whatsthis, entry (CheckServerOnlineState), group (Mounting)
 #: smb4kmountsettings_bsd.kcfg:248 smb4kmountsettings_linux.kcfg:256
@@ -2463,10 +2463,11 @@ msgid ""
 "no remounting will be done, because the server is most likely down. Switch "
 "this option off, if e.g. the server uses non-default ports."
 msgstr ""
-"Проверять сетевое состояние сервера, на котором находится подключаемая общая "
-"папка. Smb4K пытается подключиться к порту 445 сервера. Если это не удаётся, "
-"повторное подключение не выполняется, так как сервер, скорее всего, не "
-"работает. Отключите эту проверку, если сервер использует нестандартные порты."
+"Проверять сетевое состояние сервера, на котором находится подключаемый общий "
+"ресурс. Smb4K пытается подключиться к порту 445 сервера. Если это не "
+"удаётся, повторное подключение не выполняется, так как сервер, скорее всего, "
+"не работает. Отключите эту проверку, если сервер использует нестандартные "
+"порты."
 
 #. i18n: ectx: label, entry (ForceUnmountInaccessible), group (Mounting)
 #: smb4kmountsettings_bsd.kcfg:252 smb4kmountsettings_linux.kcfg:260
@@ -2964,8 +2965,7 @@ msgstr ""
 #, kde-format
 msgid "The bookmark for share %1 already exists and will be skipped."
 msgstr ""
-"Для общего ресурса <b>%1</b> уже существует закладка, поэтому она будет "
-"пропущена."
+"Для общего ресурса %1 уже существует закладка, поэтому она будет пропущена."
 
 #: smb4knotification.cpp:217
 #, kde-format
@@ -3057,8 +3057,8 @@ msgstr ""
 #, kde-format
 msgid "The command %1 could not be found. Please check your installation."
 msgstr ""
-"Не удалось найти команду <b>%1</b>. Проверьте правильность установки "
-"программного обеспечения."
+"Не удалось найти команду %1. Проверьте правильность установки программного "
+"обеспечения."
 
 #: smb4knotification.cpp:377 smb4knotification.cpp:381
 #, kde-format
@@ -3140,7 +3140,7 @@ msgstr "Процесс аварийно завершился (код ошибк�
 #: smb4knotification.cpp:508
 #, kde-format
 msgid "The process timed out (error code: <tt>%1</tt>)."
-msgstr "Истекло время ожидания ответа от процесса (код ошибки: <tt>%1</tt>).u"
+msgstr "Истекло время ожидания ответа от процесса (код ошибки: <tt>%1</tt>)."
 
 #: smb4knotification.cpp:512
 #, kde-format
@@ -3160,7 +3160,7 @@ msgstr "Процесс сообщил о неизвестной ошибке."
 #: smb4knotification.cpp:540
 #, kde-format
 msgid "The process failed to start (error code: %1)."
-msgstr "Не удалось запустить процесс (код ошибки: <tt>%1</tt>)."
+msgstr "Не удалось запустить процесс (код ошибки: %1)."
 
 #: smb4knotification.cpp:544
 #, kde-format
@@ -3170,17 +3170,17 @@ msgstr "Процесс аварийно завершился (код ошибк�
 #: smb4knotification.cpp:548
 #, kde-format
 msgid "The process timed out (error code: %1)."
-msgstr "Истёкло время ожидания ответа от процесса (код ошибки: %1)."
+msgstr "Истекло время ожидания ответа от процесса (код ошибки: %1)."
 
 #: smb4knotification.cpp:552
 #, kde-format
 msgid "Could not write to the process (error code: %1)."
-msgstr "Не удалось записать данные в процесс (код ошибки: <tt>%1</tt>)."
+msgstr "Не удалось записать данные в процесс (код ошибки: %1)."
 
 #: smb4knotification.cpp:556
 #, kde-format
 msgid "Could not read from the process (error code: %1)."
-msgstr "Не удалось прочитать данные из процесса (код ошибки: <tt>%1</tt>)."
+msgstr "Не удалось прочитать данные из процесса (код ошибки: %1)."
 
 #: smb4knotification.cpp:617 smb4knotification.cpp:675
 #, kde-format

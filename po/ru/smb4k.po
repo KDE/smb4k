@@ -14,7 +14,7 @@ msgstr ""
 "Project-Id-Version: ru\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-11 01:05+0000\n"
-"PO-Revision-Date: 2026-11-07 07:45+0200\n"
+"PO-Revision-Date: 2026-12-19 10:21+0200\n"
 "Last-Translator: Alexander Yavorsky <kekcuha@gmail.com>\n"
 "Language-Team: Russian <kde-russian@lists.kde.ru>\n"
 "Language: ru\n"
@@ -73,12 +73,12 @@ msgstr "Произошла ошибка, связанная с предоста�
 #: helpers/smb4kmounthelper.cpp:184
 #, kde-format
 msgid "The mount process could not be started."
-msgstr "Не удалось запустить процесс подключения общей папки."
+msgstr "Не удалось запустить процесс подключения общего ресурса."
 
 #: helpers/smb4kmounthelper.cpp:206
 #, kde-format
 msgid "The umount command could not be found."
-msgstr "Не удалось найти команду отключения общей папки."
+msgstr "Не удалось найти команду отключения общего ресурса."
 
 #: helpers/smb4kmounthelper.cpp:212
 #, kde-format
@@ -88,7 +88,7 @@ msgstr "Переданы запрещённые параметры отключ�
 #: helpers/smb4kmounthelper.cpp:254
 #, kde-format
 msgid "The unmount process could not be started."
-msgstr "Не удалось запустить процесс отключения общей папки."
+msgstr "Не удалось запустить процесс отключения общего ресурса."
 
 #: smb4k/main.cpp:47
 #, kde-format
@@ -191,7 +191,7 @@ msgstr "С&еть"
 #: smb4k/smb4k_shell.rc:12
 #, kde-format
 msgid "Sh&ares"
-msgstr "&Ресурс"
+msgstr "&Общие ресурсы"
 
 #. i18n: ectx: Menu (bookmarks)
 #: smb4k/smb4k_shell.rc:15
@@ -250,7 +250,7 @@ msgstr "Закладки"
 #: smb4k/smb4kbookmarkmenu.cpp:36
 #, kde-format
 msgid "&Edit Bookmarks"
-msgstr "&Изменить закладки..."
+msgstr "&Изменить закладки"
 
 #: smb4k/smb4kbookmarkmenu.cpp:42 smb4k/smb4kmainwindow.cpp:111
 #: smb4k/smb4knetworkbrowserdockwidget.cpp:133
@@ -351,7 +351,7 @@ msgstr "Пароль:"
 #: smb4k/smb4ktooltip.cpp:167
 #, kde-format
 msgid "Workgroup:"
-msgstr "Рабочая группа"
+msgstr "Рабочая группа:"
 
 #: smb4k/smb4kconfigpagebookmarks.cpp:92
 #: smb4k/smb4kcustomsettingseditorwidget.cpp:74
@@ -377,7 +377,7 @@ msgstr "Добавить категорию"
 #: smb4k/smb4kconfigpageprofiles.cpp:78
 #, kde-format
 msgid "Remove"
-msgstr "Переместить выше"
+msgstr "Удалить"
 
 #: smb4k/smb4kconfigpagebookmarks.cpp:143
 #: smb4k/smb4kconfigpagecustomsettings.cpp:88
@@ -463,7 +463,7 @@ msgstr "Дополнительные параметры"
 #: smb4k/smb4kcustomsettingseditorwidget.cpp:193
 #, kde-format
 msgid "Advanced Mount Settings"
-msgstr "Расширенные параметры"
+msgstr "Дополнительные параметры подключения"
 
 #: smb4k/smb4kconfigpagemounting.cpp:509
 #, kde-format
@@ -529,7 +529,7 @@ msgstr "Сделать активным"
 #: smb4k/smb4kconfigpageprofiles.cpp:86
 #, kde-format
 msgid "Move Up"
-msgstr "Вверх"
+msgstr "Переместить выше"
 
 #: smb4k/smb4kconfigpageprofiles.cpp:90
 #, kde-format
@@ -663,7 +663,7 @@ msgstr "Сетевое окружение"
 #: smb4k/smb4kconfigpageuserinterface.cpp:96
 #, kde-format
 msgid "Shares View"
-msgstr "Вид списка папок"
+msgstr "Вид списка общих ресурсов"
 
 #: smb4k/smb4kconfigpageuserinterface.cpp:162
 #, kde-format
@@ -702,7 +702,7 @@ msgstr "Всегда переподключать этот ресурс"
 #: smb4k/smb4kcustomsettingseditorwidget.cpp:118
 #, kde-format
 msgid "This server supports the CIFS Unix extensions"
-msgstr "Расширения Unix для CIFS поддерживаются этим севером"
+msgstr "Расширения Unix для CIFS поддерживаются этим сервером"
 
 #: smb4k/smb4kcustomsettingseditorwidget.cpp:253
 #: smb4k/smb4kcustomsettingseditorwidget.cpp:429
@@ -714,7 +714,7 @@ msgstr "MAC-адрес:"
 #: smb4k/smb4kcustomsettingseditorwidget.cpp:436
 #, kde-format
 msgid "Find MAC address"
-msgstr "Найти MAC-адрес:"
+msgstr "Найти MAC-адрес"
 
 #: smb4k/smb4kcustomsettingseditorwidget.cpp:270
 #: smb4k/smb4kcustomsettingseditorwidget.cpp:445
@@ -758,7 +758,7 @@ msgstr "Панели"
 #: smb4k/smb4kmainwindow.cpp:180 smb4k/smb4ksharesmenu.cpp:39
 #, kde-format
 msgid "Mounted Shares"
-msgstr "Подключённые общие папки"
+msgstr "Подключённые общие ресурсы"
 
 #: smb4k/smb4kmainwindow.cpp:281
 #, kde-format
@@ -778,16 +778,16 @@ msgstr "Сворачивание в системный лоток"
 #: smb4k/smb4kmainwindow.cpp:338
 #, kde-format
 msgid "There are currently no shares mounted."
-msgstr "Не подключено ни одной общей папки."
+msgstr "Не подключено ни одного общего ресурса."
 
 #: smb4k/smb4kmainwindow.cpp:341
 #, kde-format
 msgid "There is currently %1 share mounted."
 msgid_plural "There are currently %1 shares mounted."
-msgstr[0] "Подключена %1 общая папка."
-msgstr[1] "Подключены %1 общих папки."
-msgstr[2] "Подключены %1 общих папок."
-msgstr[3] "Подключена %1 общая папка."
+msgstr[0] "Подключён %1 общий ресурс."
+msgstr[1] "Подключены %1 общих ресурса."
+msgstr[2] "Подключено %1 общих ресурсов."
+msgstr[3] "Подключён %1 общий ресурс."
 
 #: smb4k/smb4kmainwindow.cpp:479
 #, kde-format
@@ -807,7 +807,7 @@ msgstr "Запрос списка общих ресурсов, доступны�
 #: smb4k/smb4kmainwindow.cpp:497 smb4k/smb4kmainwindow.cpp:506
 #, kde-format
 msgid "Looking for files and directories in %1..."
-msgstr "Поиск папок и каталогов в %1..."
+msgstr "Поиск файлов и папок в %1..."
 
 #: smb4k/smb4kmainwindow.cpp:523
 #, kde-format
@@ -1227,7 +1227,7 @@ msgid ""
 "Please provide the source and destination directory for the synchronization "
 "of <b>%1</b>."
 msgstr ""
-"Укажите каталог источника и каталог назначения для синхронизации <b>%1</b>."
+"Укажите папку источника и папку назначения для синхронизации <b>%1</b>."
 
 #: smb4k/smb4ktooltip.cpp:128
 #, kde-format
@@ -1263,7 +1263,7 @@ msgstr "Комментарий:"
 #: smb4k/smb4ktooltip.cpp:174
 #, kde-format
 msgid "Share (%1)"
-msgstr "Ресурс (%1)"
+msgstr "Общий ресурс (%1)"
 
 # [общая папка] подключена: да/нет --aspotashev
 #: smb4k/smb4ktooltip.cpp:181
@@ -1284,7 +1284,7 @@ msgstr "нет"
 #: smb4k/smb4ktooltip.cpp:190
 #, kde-format
 msgid "Host:"
-msgstr "Узел:"
+msgstr "Хост:"
 
 #: smb4k/smb4ktooltip.cpp:227
 #, kde-format
