@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: smb4k\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-11 01:05+0000\n"
-"PO-Revision-Date: 2026-12-13 09:48+0200\n"
+"PO-Revision-Date: 2026-12-20 12:41+0200\n"
 "Last-Translator: Rihards Priedītis <rprieditis@gmail.com>\n"
 "Language-Team: Latvian <kde-i18n-doc@kde.org>\n"
 "Language: lv\n"
@@ -2617,7 +2617,7 @@ msgstr ""
 #: smb4kmountsettings_linux.kcfg:158
 #, kde-format
 msgid "Use server inode numbers"
-msgstr "Izmantot servera inodu numurus"
+msgstr "Izmantot servera i-mezglu numurus"
 
 #. i18n: ectx: whatsthis, entry (ServerInodeNumbers), group (Mounting)
 #: smb4kmountsettings_linux.kcfg:159
@@ -2627,8 +2627,8 @@ msgid ""
 "server instead of automatically generating temporary inode numbers on the "
 "client side."
 msgstr ""
-"Izmantot servera atgrieztos inodu numurus (unikālus pastāvīgus datņu "
-"identifikatorus), nevis klienta pusē automātiski ģenerēt pagaidu inodu "
+"Izmantot servera atgrieztos i-mezglu numurus (unikālus pastāvīgus datņu "
+"identifikatorus), nevis klienta pusē automātiski ģenerēt pagaidu i-mezglu "
 "numurus."
 
 #. i18n: ectx: label, entry (NoLocking), group (Mounting)
