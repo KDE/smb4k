@@ -2,7 +2,7 @@
     This file contains private helper classes for the Smb4KSynchronizer
     class.
 
-    SPDX-FileCopyrightText: 2008-2023 Alexander Reinholdt <alexander.reinholdt@kdemail.net>
+    SPDX-FileCopyrightText: 2008-2026 Alexander Reinholdt <alexander.reinholdt@kdemail.net>
     SPDX-License-Identifier: GPL-2.0-or-later
 */
 
@@ -83,17 +83,13 @@ void Smb4KSyncJob::slotStartSynchronization()
         }
     }
 
-    //
     // The command
-    //
     QStringList command;
     command << rsync;
     command << QStringLiteral("--progress");
     command << QStringLiteral("--info=progress2");
 
-    //
     // Basic settings
-    //
     if (Smb4KSettings::archiveMode()) {
         command << QStringLiteral("--archive");
     }
@@ -126,9 +122,7 @@ void Smb4KSyncJob::slotStartSynchronization()
         }
     }
 
-    //
     // File handling
-    //
     if (Smb4KSettings::updateTarget()) {
         command << QStringLiteral("--update");
     }
@@ -227,9 +221,7 @@ void Smb4KSyncJob::slotStartSynchronization()
         command << QStringLiteral("--omit-dir-times");
     }
 
-    //
     // File transfer
-    //
     if (Smb4KSettings::compressData()) {
         command << QStringLiteral("--compress");
 
@@ -262,9 +254,7 @@ void Smb4KSyncJob::slotStartSynchronization()
         command << QStringLiteral("--bwlimit=") + QString::number(Smb4KSettings::bandwidthLimit()) + QStringLiteral("kB");
     }
 
-    //
     // File deletion
-    //
     if (Smb4KSettings::removeSourceFiles()) {
         command << QStringLiteral("--remove-source-files");
     }
@@ -301,9 +291,7 @@ void Smb4KSyncJob::slotStartSynchronization()
         command << QStringLiteral("--max-delete=") + QString::number(Smb4KSettings::maximumDeleteValue());
     }
 
-    //
     // Filtering
-    //
     if (Smb4KSettings::useCVSExclude()) {
         command << QStringLiteral("--cvs-exclude");
     }
@@ -340,9 +328,7 @@ void Smb4KSyncJob::slotStartSynchronization()
         command << QStringLiteral("-F");
     }
 
-    //
     // Miscellaneous
-    //
     if (Smb4KSettings::useBlockSize()) {
         command << QStringLiteral("--block-size=") + QString::number(Smb4KSettings::blockSize());
     }
@@ -371,15 +357,11 @@ void Smb4KSyncJob::slotStartSynchronization()
     command << source;
     command << destination;
 
-    //
     // The job tracker
-    //
     m_jobTracker->registerJob(this);
     connect(this, &Smb4KSyncJob::result, m_jobTracker, &KUiServerV2JobTracker::unregisterJob);
 
-    //
     // The process
-    //
     m_process = new KProcess(this);
     m_process->setOutputChannelMode(KProcess::SeparateChannels);
     m_process->setProgram(command);
@@ -408,7 +390,7 @@ void Smb4KSyncJob::slotReadStandardOutput()
 {
     QStringList stdOut = QString::fromUtf8(m_process->readAllStandardOutput()).split(QStringLiteral("\r"), Qt::SkipEmptyParts);
 
-    for (const QString &line : stdOut) {
+    for (const QString &line : std::as_const(stdOut)) {
         if (line.contains(QStringLiteral("%"))) {
             bool success = true;
             QString transferInfo = line.trimmed().simplified();
