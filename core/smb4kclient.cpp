@@ -432,32 +432,8 @@ void Smb4KClient::processWorkgroups(Smb4KClientBaseJob *job)
         for (const WorkgroupPtr &workgroup : std::as_const(d->tempWorkgroupList)) {
             if (!findWorkgroup(workgroup->workgroupName())) {
                 addWorkgroup(workgroup);
-
-                // Since this is a new workgroup, no master browser is present.
-                HostPtr masterBrowser = HostPtr::create();
-                masterBrowser->setWorkgroupName(workgroup->workgroupName());
-                masterBrowser->setHostName(workgroup->masterBrowserName());
-                masterBrowser->setIpAddress(workgroup->masterBrowserIpAddress());
-                masterBrowser->setIsMasterBrowser(true);
-
-                addHost(masterBrowser);
             } else {
                 updateWorkgroup(workgroup);
-
-                // Check if the master browser changed
-                QList<HostPtr> members = workgroupMembers(workgroup);
-
-                for (const HostPtr &host : std::as_const(members)) {
-                    if (workgroup->masterBrowserName() == host->hostName()) {
-                        host->setIsMasterBrowser(true);
-
-                        if (!host->hasIpAddress() && workgroup->hasMasterBrowserIpAddress()) {
-                            host->setIpAddress(workgroup->masterBrowserIpAddress());
-                        }
-                    } else {
-                        host->setIsMasterBrowser(false);
-                    }
-                }
             }
         }
 
@@ -552,12 +528,6 @@ void Smb4KClient::processHosts(Smb4KClientBaseJob *job)
             for (const HostPtr &host : std::as_const(d->tempHostList)) {
                 if (host->workgroupName() != workgroup->workgroupName()) {
                     continue;
-                }
-
-                if (host->hostName() == workgroup->masterBrowserName()) {
-                    host->setIsMasterBrowser(true);
-                } else {
-                    host->setIsMasterBrowser(false);
                 }
 
                 if (!findHost(host->hostName(), host->workgroupName())) {

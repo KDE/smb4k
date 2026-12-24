@@ -1,7 +1,7 @@
 /*
     smb4ktooltip  -  Provides tooltips for Smb4K
 
-    SPDX-FileCopyrightText: 2020-2024 Alexander Reinholdt <alexander.reinholdt@kdemail.net>
+    SPDX-FileCopyrightText: 2020-2026 Alexander Reinholdt <alexander.reinholdt@kdemail.net>
     SPDX-License-Identifier: GPL-2.0-or-later
 */
 
@@ -44,7 +44,7 @@ Smb4KToolTip::~Smb4KToolTip()
 {
 }
 
-void Smb4KToolTip::setupToolTip(Smb4KToolTip::Type type, NetworkItemPtr item)
+void Smb4KToolTip::setupToolTip(Smb4KToolTip::Type type, const NetworkItemPtr &item)
 {
     if (type != m_type) {
         m_type = type;
@@ -137,17 +137,6 @@ void Smb4KToolTip::setupNetworkItemContents()
             typeName->setText(i18n("DNS-SD Browsing Domain"));
         } else {
             typeName->setText(i18n("Workgroup"));
-        }
-
-        if (workgroup->hasMasterBrowser()) {
-            QLabel *masterBrowserName = new QLabel(m_contentsWidget);
-            m_formLayout->addRow(i18n("Master Browser:"), masterBrowserName);
-
-            if (workgroup->hasMasterBrowserIpAddress()) {
-                masterBrowserName->setText(workgroup->masterBrowserName() + QStringLiteral(" (") + workgroup->masterBrowserIpAddress() + QStringLiteral(")"));
-            } else {
-                masterBrowserName->setText(workgroup->masterBrowserName());
-            }
         }
 
         break;

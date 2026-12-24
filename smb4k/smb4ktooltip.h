@@ -1,7 +1,7 @@
 /*
     smb4ktooltip  -  Provides tooltips for Smb4K
 
-    SPDX-FileCopyrightText: 2020-2024 Alexander Reinholdt <alexander.reinholdt@kdemail.net>
+    SPDX-FileCopyrightText: 2020-2026 Alexander Reinholdt <alexander.reinholdt@kdemail.net>
     SPDX-License-Identifier: GPL-2.0-or-later
 */
 
@@ -55,7 +55,7 @@ public:
     /**
      * Set up the tooltip.
      */
-    void setupToolTip(Type type, NetworkItemPtr item);
+    void setupToolTip(Type type, const NetworkItemPtr &item);
 
     /**
      * Show the tooltip

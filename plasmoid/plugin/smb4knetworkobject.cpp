@@ -2,7 +2,7 @@
     This class derives from QObject and encapsulates the network items.
     It is for use with QtQuick.
 
-    SPDX-FileCopyrightText: 2012-2022 Alexander Reinholdt <alexander.reinholdt@kdemail.net>
+    SPDX-FileCopyrightText: 2012-2026 Alexander Reinholdt <alexander.reinholdt@kdemail.net>
     SPDX-License-Identifier: GPL-2.0-or-later
 */
 
@@ -29,7 +29,6 @@ public:
     bool mounted;
     QUrl mountPoint;
     bool printer;
-    bool isMaster;
     bool inaccessible;
     QIcon icon;
 };
@@ -50,7 +49,6 @@ Smb4KNetworkObject::Smb4KNetworkObject(Smb4KBasicNetworkItem *networkItem, QObje
             d->mounted = false;
             d->inaccessible = false;
             d->printer = false;
-            d->isMaster = false;
             setType(Workgroup);
         }
 
@@ -66,7 +64,6 @@ Smb4KNetworkObject::Smb4KNetworkObject(Smb4KBasicNetworkItem *networkItem, QObje
             d->mounted = false;
             d->inaccessible = false;
             d->printer = false;
-            d->isMaster = host->isMasterBrowser();
             setType(Host);
         }
 
@@ -82,7 +79,6 @@ Smb4KNetworkObject::Smb4KNetworkObject(Smb4KBasicNetworkItem *networkItem, QObje
             d->mounted = share->isMounted();
             d->inaccessible = share->isInaccessible();
             d->printer = share->isPrinter();
-            d->isMaster = false;
             d->mountPoint = QUrl::fromLocalFile(share->mountPoint());
             setType(Share);
         }
@@ -96,13 +92,11 @@ Smb4KNetworkObject::Smb4KNetworkObject(Smb4KBasicNetworkItem *networkItem, QObje
             d->mounted = false;
             d->inaccessible = false;
             d->printer = false;
-            d->isMaster = false;
             setType(Network);
         } else {
             d->mounted = false;
             d->inaccessible = false;
             d->printer = false;
-            d->isMaster = false;
             setType(Unknown);
         }
         break;
@@ -118,7 +112,6 @@ Smb4KNetworkObject::Smb4KNetworkObject(QObject *parent)
     d->mounted = false;
     d->inaccessible = false;
     d->printer = false;
-    d->isMaster = false;
     setType(Network);
 }
 
@@ -175,19 +168,6 @@ void Smb4KNetworkObject::setWorkgroupName(const QString &name)
 QString Smb4KNetworkObject::hostName() const
 {
     return d->url.host().toUpper();
-}
-
-bool Smb4KNetworkObject::isMasterBrowser() const
-{
-    return d->isMaster;
-}
-
-void Smb4KNetworkObject::setMasterBrowser(bool master)
-{
-    if (type() == Host && d->isMaster != master) {
-        d->isMaster = master;
-        Q_EMIT changed();
-    }
 }
 
 QString Smb4KNetworkObject::shareName() const

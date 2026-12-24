@@ -2,7 +2,7 @@
     This class derives from QObject and encapsulates the network items.
     It is for use with QtQuick.
 
-    SPDX-FileCopyrightText: 2012-2024 Alexander Reinholdt <alexander.reinholdt@kdemail.net>
+    SPDX-FileCopyrightText: 2012-2026 Alexander Reinholdt <alexander.reinholdt@kdemail.net>
     SPDX-License-Identifier: GPL-2.0-or-later
 */
 
@@ -48,7 +48,6 @@ class Q_DECL_EXPORT Smb4KNetworkObject : public QObject
     Q_PROPERTY(bool isMounted READ isMounted WRITE setMounted NOTIFY changed)
     Q_PROPERTY(bool isPrinter READ isPrinter WRITE setPrinter NOTIFY changed)
     Q_PROPERTY(QUrl mountPoint READ mountPoint WRITE setMountPoint NOTIFY changed)
-    Q_PROPERTY(bool isMasterBrowser READ isMasterBrowser WRITE setMasterBrowser NOTIFY changed)
     Q_PROPERTY(bool isInaccessible READ isInaccessible WRITE setInaccessible NOTIFY changed)
 
     friend class Smb4KNetworkObjectPrivate;
@@ -127,22 +126,6 @@ public:
      * @returns the host name or an empty string
      */
     QString hostName() const;
-
-    /**
-     * Returns TRUE if this network object represents a master browser
-     * and FALSE otherwise.
-     * @returns TRUE if the network object is a master browser
-     */
-    bool isMasterBrowser() const;
-
-    /**
-     * Set this network object to be a master browser. This function
-     * only does something, if type() returns Host.
-     *
-     * @param master      Set to TRUE, if the network item is a master
-     *                    browser
-     */
-    void setMasterBrowser(bool master);
 
     /**
      * In case of a share, this function returns the name of the
