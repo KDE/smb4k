@@ -124,7 +124,7 @@ void Smb4KMounterNG::abort()
 
     while (it != subjobs().end()) {
         (*it)->kill(KJob::EmitResult);
-        it++;
+        ++it;
     }
 }
 
@@ -1185,7 +1185,7 @@ void Smb4KMounterNG::slotShareMounted(const QString &mountPoint)
                 break;
             }
 
-            it++;
+            ++it;
         }
 
         Q_EMIT mounted(share);
@@ -1281,7 +1281,7 @@ void Smb4KMounterNG::slotConfigChanged()
             }
         }
 
-        it++;
+        ++it;
     }
 
     // Add all shares that need to be added

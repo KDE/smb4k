@@ -424,7 +424,6 @@ bool Smb4KConfigPageBookmarks::eventFilter(QObject *obj, QEvent *e)
                     QVariant variant = QVariant::fromValue(bookmark);
                     (*it)->setData(0, DataRole, variant);
                 }
-
                 ++it;
             }
         }
