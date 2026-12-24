@@ -1,7 +1,7 @@
 /*
     This is the new synchronizer of Smb4K.
 
-    SPDX-FileCopyrightText: 2011-2025 Alexander Reinholdt <alexander.reinholdt@kdemail.net>
+    SPDX-FileCopyrightText: 2011-2026 Alexander Reinholdt <alexander.reinholdt@kdemail.net>
     SPDX-License-Identifier: GPL-2.0-or-later
 */
 
@@ -41,19 +41,21 @@ Smb4KSynchronizer *Smb4KSynchronizer::self()
 
 void Smb4KSynchronizer::synchronize(const QUrl &sourceUrl, const QUrl &destinationUrl)
 {
-    if (!isRunning(sourceUrl)) {
-        Smb4KSyncJob *job = new Smb4KSyncJob(this);
-        job->setObjectName(QStringLiteral("SyncJob_") + sourceUrl.toLocalFile());
-        job->setupSynchronization(sourceUrl, destinationUrl);
-
-        connect(job, &Smb4KSyncJob::result, this, &Smb4KSynchronizer::slotJobFinished);
-        connect(job, &Smb4KSyncJob::aboutToStart, this, &Smb4KSynchronizer::aboutToStart);
-        connect(job, &Smb4KSyncJob::finished, this, &Smb4KSynchronizer::finished);
-
-        addSubjob(job);
-
-        job->start();
+    if (isRunning(sourceUrl)) {
+        return;
     }
+
+    Smb4KSyncJob *job = new Smb4KSyncJob(this);
+    job->setObjectName(QStringLiteral("SyncJob_") + sourceUrl.toLocalFile());
+    job->setupSynchronization(sourceUrl, destinationUrl);
+
+    connect(job, &Smb4KSyncJob::result, this, &Smb4KSynchronizer::slotJobFinished);
+    connect(job, &Smb4KSyncJob::aboutToStart, this, &Smb4KSynchronizer::aboutToStart);
+    connect(job, &Smb4KSyncJob::finished, this, &Smb4KSynchronizer::finished);
+
+    addSubjob(job);
+
+    job->start();
 }
 
 bool Smb4KSynchronizer::isRunning()
@@ -65,13 +67,15 @@ bool Smb4KSynchronizer::isRunning(const QUrl &sourceUrl)
 {
     bool running = false;
 
-    QListIterator<KJob *> it(subjobs());
+    QList<KJob *>::const_iterator it = subjobs().begin();
 
-    while (it.hasNext()) {
-        if (it.next()->objectName() == QStringLiteral("SyncJob_") + sourceUrl.toLocalFile()) {
+    while (it != subjobs().end()) {
+        if ((*it)->objectName() == QStringLiteral("SyncJob_") + sourceUrl.toLocalFile()) {
             running = true;
             break;
         }
+
+        ++it;
     }
 
     return running;
@@ -80,21 +84,21 @@ bool Smb4KSynchronizer::isRunning(const QUrl &sourceUrl)
 void Smb4KSynchronizer::abort(const QUrl &sourceUrl)
 {
     if (!sourceUrl.isEmpty() && sourceUrl.isValid()) {
-        QListIterator<KJob *> it(subjobs());
+        QList<KJob *>::const_iterator it = subjobs().begin();
 
-        while (it.hasNext()) {
-            KJob *job = it.next();
-
-            if (QStringLiteral("SyncJob_") + sourceUrl.toLocalFile() == job->objectName()) {
-                job->kill(KJob::EmitResult);
+        while (it != subjobs().end()) {
+            if ((*it)->objectName() == QStringLiteral("SyncJob_") + sourceUrl.toLocalFile()) {
+                (*it)->kill(KJob::EmitResult);
                 break;
             }
+            ++it;
         }
     } else {
-        QListIterator<KJob *> it(subjobs());
+        QList<KJob *>::const_iterator it = subjobs().begin();
 
-        while (it.hasNext()) {
-            it.next()->kill(KJob::EmitResult);
+        while (it != subjobs().end()) {
+            (*it)->kill(KJob::EmitResult);
+            ++it;
         }
     }
 }
