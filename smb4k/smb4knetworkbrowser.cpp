@@ -176,7 +176,8 @@ void Smb4KNetworkBrowser::slotItemSelectionChanged()
                     break;
                 }
                 case Share: {
-                    if (item->shareItem()->isPrinter()) {
+                    SharePtr share = item->networkItem().staticCast<Smb4KShare>();
+                    if (share->isPrinter()) {
                         item->setSelected(false);
                     }
                     break;

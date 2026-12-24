@@ -294,11 +294,11 @@ void Smb4KNetworkBrowserDockWidget::saveSettings()
     configGroup.writeEntry("ColumnPositionType", m_networkBrowser->header()->visualIndex(Smb4KNetworkBrowser::Type));
     configGroup.writeEntry("ColumnPositionIP", m_networkBrowser->header()->visualIndex(Smb4KNetworkBrowser::IP));
     configGroup.writeEntry("ColumnPositionComment", m_networkBrowser->header()->visualIndex(Smb4KNetworkBrowser::Comment));
-    configGroup.sync();
+    configGroup.syncNow();
 
     KConfigGroup completionGroup(Smb4KSettings::self()->config(), QStringLiteral("CompletionItems"));
     completionGroup.writeEntry("SearchItemCompletion", m_searchToolBar->completionItems());
-    completionGroup.sync();
+    completionGroup.syncNow();
 }
 
 KActionCollection *Smb4KNetworkBrowserDockWidget::actionCollection()
@@ -315,35 +315,40 @@ void Smb4KNetworkBrowserDockWidget::slotItemActivated(QTreeWidgetItem *item, int
 {
     Q_UNUSED(column);
 
-    if (QApplication::keyboardModifiers() == Qt::NoModifier && m_networkBrowser->selectedItems().size() == 1) {
-        Smb4KNetworkBrowserItem *browserItem = static_cast<Smb4KNetworkBrowserItem *>(item);
+    if (!item || QApplication::keyboardModifiers() != Qt::NoModifier || m_networkBrowser->selectedItems().size() != 1) {
+        return;
+    }
 
-        if (browserItem) {
-            switch (browserItem->type()) {
-            case Workgroup: {
-                if (browserItem->isExpanded()) {
-                    Smb4KClient::self()->lookupDomainMembers(browserItem->workgroupItem());
-                }
-                break;
+    Smb4KNetworkBrowserItem *browserItem = static_cast<Smb4KNetworkBrowserItem *>(item);
+
+    if (browserItem) {
+        switch (browserItem->type()) {
+        case Workgroup: {
+            if (browserItem->isExpanded()) {
+                WorkgroupPtr workgroup = browserItem->networkItem().staticCast<Smb4KWorkgroup>();
+                Smb4KClient::self()->lookupDomainMembers(workgroup);
             }
-            case Host: {
-                if (browserItem->isExpanded()) {
-                    Smb4KClient::self()->lookupShares(browserItem->hostItem());
-                }
-                break;
+            break;
+        }
+        case Host: {
+            if (browserItem->isExpanded()) {
+                HostPtr host = browserItem->networkItem().staticCast<Smb4KHost>();
+                Smb4KClient::self()->lookupShares(host);
             }
-            case Share: {
-                if (!browserItem->shareItem()->isPrinter()) {
-                    slotMountActionTriggered(false); // boolean is ignored
-                } else {
-                    slotPrint(false); // boolean is ignored
-                }
-                break;
+            break;
+        }
+        case Share: {
+            SharePtr share = browserItem->networkItem().staticCast<Smb4KShare>();
+            if (!share->isPrinter()) {
+                slotMountActionTriggered(false); // boolean is ignored
+            } else {
+                slotPrint(false); // boolean is ignored
             }
-            default: {
-                break;
-            }
-            }
+            break;
+        }
+        default: {
+            break;
+        }
         }
     }
 }
@@ -353,7 +358,6 @@ void Smb4KNetworkBrowserDockWidget::slotItemSelectionChanged()
     QList<QTreeWidgetItem *> selectedItems = m_networkBrowser->selectedItems();
 
     if (selectedItems.size() > 1) {
-        //
         // In this case there are only shares selected, because all other items
         // are automatically deselected in extended selection mode.
         //
@@ -362,21 +366,24 @@ void Smb4KNetworkBrowserDockWidget::slotItemSelectionChanged()
         // it will mount the items, otherwise it will unmount them.
         //
         // The print action will be enabled when at least one printer was marked.
-        //
         int unmountedShares = selectedItems.size();
         int printerShares = 0;
 
         for (QTreeWidgetItem *selectedItem : std::as_const(selectedItems)) {
             Smb4KNetworkBrowserItem *item = static_cast<Smb4KNetworkBrowserItem *>(selectedItem);
 
-            if (item) {
-                if (item->shareItem()->isMounted() && !item->shareItem()->isForeign()) {
-                    unmountedShares--;
-                }
+            if (!item || item->type() != Share) {
+                continue;
+            }
 
-                if (item->shareItem()->isPrinter()) {
-                    printerShares++;
-                }
+            SharePtr share = item->networkItem().staticCast<Smb4KShare>();
+
+            if (share && share->isMounted() && !share->isForeign()) {
+                unmountedShares--;
+            }
+
+            if (share && share->isPrinter()) {
+                printerShares++;
             }
         }
 
@@ -391,56 +398,59 @@ void Smb4KNetworkBrowserDockWidget::slotItemSelectionChanged()
     } else if (selectedItems.size() == 1) {
         Smb4KNetworkBrowserItem *item = static_cast<Smb4KNetworkBrowserItem *>(selectedItems.first());
 
-        if (item) {
-            switch (item->type()) {
-            case Host: {
-                qobject_cast<KDualAction *>(m_actionCollection->action(QStringLiteral("rescan_abort_action")))->setInactiveText(i18n("Scan Compute&r"));
-                m_actionCollection->action(QStringLiteral("bookmark_action"))->setEnabled(false);
-                m_actionCollection->action(QStringLiteral("authentication_action"))->setEnabled(true);
-                m_actionCollection->action(QStringLiteral("custom_action"))->setEnabled(true);
-                m_actionCollection->action(QStringLiteral("preview_action"))->setEnabled(false);
-                m_actionCollection->action(QStringLiteral("print_action"))->setEnabled(false);
-                qobject_cast<KDualAction *>(m_actionCollection->action(QStringLiteral("mount_action")))->setActive(true);
-                m_actionCollection->action(QStringLiteral("mount_action"))->setEnabled(false);
-                break;
-            }
-            case Share: {
-                qobject_cast<KDualAction *>(m_actionCollection->action(QStringLiteral("rescan_abort_action")))->setInactiveText(i18n("Scan Compute&r"));
-                m_actionCollection->action(QStringLiteral("bookmark_action"))->setEnabled(!item->shareItem()->isPrinter());
-                m_actionCollection->action(QStringLiteral("authentication_action"))->setEnabled(true);
-                m_actionCollection->action(QStringLiteral("custom_action"))->setEnabled(!item->shareItem()->isPrinter());
-                m_actionCollection->action(QStringLiteral("preview_action"))->setEnabled(!item->shareItem()->isPrinter());
-                m_actionCollection->action(QStringLiteral("print_action"))->setEnabled(item->shareItem()->isPrinter());
+        if (!item) {
+            return;
+        }
 
-                if (!item->shareItem()->isPrinter()) {
-                    if (!item->shareItem()->isMounted() || item->shareItem()->isForeign()) {
-                        qobject_cast<KDualAction *>(m_actionCollection->action(QStringLiteral("mount_action")))->setActive(true);
-                        m_actionCollection->action(QStringLiteral("mount_action"))->setEnabled(true);
-                    } else if (item->shareItem()->isMounted() && !item->shareItem()->isForeign()) {
-                        qobject_cast<KDualAction *>(m_actionCollection->action(QStringLiteral("mount_action")))->setActive(false);
-                        m_actionCollection->action(QStringLiteral("mount_action"))->setEnabled(true);
-                    } else {
-                        qobject_cast<KDualAction *>(m_actionCollection->action(QStringLiteral("mount_action")))->setActive(true);
-                        m_actionCollection->action(QStringLiteral("mount_action"))->setEnabled(false);
-                    }
+        switch (item->type()) {
+        case Host: {
+            qobject_cast<KDualAction *>(m_actionCollection->action(QStringLiteral("rescan_abort_action")))->setInactiveText(i18n("Scan Compute&r"));
+            m_actionCollection->action(QStringLiteral("bookmark_action"))->setEnabled(false);
+            m_actionCollection->action(QStringLiteral("authentication_action"))->setEnabled(true);
+            m_actionCollection->action(QStringLiteral("custom_action"))->setEnabled(true);
+            m_actionCollection->action(QStringLiteral("preview_action"))->setEnabled(false);
+            m_actionCollection->action(QStringLiteral("print_action"))->setEnabled(false);
+            qobject_cast<KDualAction *>(m_actionCollection->action(QStringLiteral("mount_action")))->setActive(true);
+            m_actionCollection->action(QStringLiteral("mount_action"))->setEnabled(false);
+            break;
+        }
+        case Share: {
+            SharePtr share = item->networkItem().staticCast<Smb4KShare>();
+            qobject_cast<KDualAction *>(m_actionCollection->action(QStringLiteral("rescan_abort_action")))->setInactiveText(i18n("Scan Compute&r"));
+            m_actionCollection->action(QStringLiteral("bookmark_action"))->setEnabled(!share->isPrinter());
+            m_actionCollection->action(QStringLiteral("authentication_action"))->setEnabled(true);
+            m_actionCollection->action(QStringLiteral("custom_action"))->setEnabled(!share->isPrinter());
+            m_actionCollection->action(QStringLiteral("preview_action"))->setEnabled(!share->isPrinter());
+            m_actionCollection->action(QStringLiteral("print_action"))->setEnabled(share->isPrinter());
+
+            if (!share->isPrinter()) {
+                if (!share->isMounted() || share->isForeign()) {
+                    qobject_cast<KDualAction *>(m_actionCollection->action(QStringLiteral("mount_action")))->setActive(true);
+                    m_actionCollection->action(QStringLiteral("mount_action"))->setEnabled(true);
+                } else if (share->isMounted() && !share->isForeign()) {
+                    qobject_cast<KDualAction *>(m_actionCollection->action(QStringLiteral("mount_action")))->setActive(false);
+                    m_actionCollection->action(QStringLiteral("mount_action"))->setEnabled(true);
                 } else {
                     qobject_cast<KDualAction *>(m_actionCollection->action(QStringLiteral("mount_action")))->setActive(true);
                     m_actionCollection->action(QStringLiteral("mount_action"))->setEnabled(false);
                 }
-                break;
-            }
-            default: {
-                qobject_cast<KDualAction *>(m_actionCollection->action(QStringLiteral("rescan_abort_action")))->setInactiveText(i18n("Scan Wo&rkgroup"));
-                m_actionCollection->action(QStringLiteral("bookmark_action"))->setEnabled(false);
-                m_actionCollection->action(QStringLiteral("authentication_action"))->setEnabled(false);
-                m_actionCollection->action(QStringLiteral("custom_action"))->setEnabled(false);
-                m_actionCollection->action(QStringLiteral("preview_action"))->setEnabled(false);
-                m_actionCollection->action(QStringLiteral("print_action"))->setEnabled(false);
+            } else {
                 qobject_cast<KDualAction *>(m_actionCollection->action(QStringLiteral("mount_action")))->setActive(true);
                 m_actionCollection->action(QStringLiteral("mount_action"))->setEnabled(false);
-                break;
             }
-            }
+            break;
+        }
+        default: {
+            qobject_cast<KDualAction *>(m_actionCollection->action(QStringLiteral("rescan_abort_action")))->setInactiveText(i18n("Scan Wo&rkgroup"));
+            m_actionCollection->action(QStringLiteral("bookmark_action"))->setEnabled(false);
+            m_actionCollection->action(QStringLiteral("authentication_action"))->setEnabled(false);
+            m_actionCollection->action(QStringLiteral("custom_action"))->setEnabled(false);
+            m_actionCollection->action(QStringLiteral("preview_action"))->setEnabled(false);
+            m_actionCollection->action(QStringLiteral("print_action"))->setEnabled(false);
+            qobject_cast<KDualAction *>(m_actionCollection->action(QStringLiteral("mount_action")))->setActive(true);
+            m_actionCollection->action(QStringLiteral("mount_action"))->setEnabled(false);
+            break;
+        }
         }
     } else {
         qobject_cast<KDualAction *>(m_actionCollection->action(QStringLiteral("rescan_abort_action")))->setInactiveText(i18n("Scan Netwo&rk"));
@@ -488,265 +498,256 @@ void Smb4KNetworkBrowserDockWidget::slotClientFinished(const NetworkItemPtr &ite
 
 void Smb4KNetworkBrowserDockWidget::slotWorkgroups()
 {
-    if (!workgroupsList().isEmpty()) {
-        //
-        // Remove obsolete workgroups and update existing ones
-        //
-        QTreeWidgetItemIterator itemIt(m_networkBrowser, QTreeWidgetItemIterator::All);
-
-        while (*itemIt) {
-            Smb4KNetworkBrowserItem *networkItem = static_cast<Smb4KNetworkBrowserItem *>(*itemIt);
-
-            if (networkItem->type() == Workgroup) {
-                WorkgroupPtr workgroup = findWorkgroup(networkItem->workgroupItem()->workgroupName());
-
-                if (workgroup) {
-                    networkItem->update();
-
-                    // Update the master browser
-                    for (int i = 0; i < networkItem->childCount(); ++i) {
-                        Smb4KNetworkBrowserItem *host = static_cast<Smb4KNetworkBrowserItem *>(networkItem->child(i));
-                        host->update();
-                    }
-                } else {
-                    delete networkItem;
-                }
-            }
-
-            ++itemIt;
-        }
-
-        //
-        // Add new workgroups to the tree widget
-        //
-        for (const WorkgroupPtr &workgroup : workgroupsList()) {
-            QList<QTreeWidgetItem *> items = m_networkBrowser->findItems(workgroup->workgroupName(), Qt::MatchFixedString, Smb4KNetworkBrowser::Network);
-
-            if (items.isEmpty()) {
-                (void)new Smb4KNetworkBrowserItem(m_networkBrowser, workgroup);
-            }
-        }
-
-        //
-        // Sort the items
-        //
-        m_networkBrowser->sortItems(Smb4KNetworkBrowser::Network, Qt::AscendingOrder);
-    } else {
-        //
-        // Clear the tree widget
-        //
+    if (workgroupsList().isEmpty()) {
         m_networkBrowser->clear();
+        return;
     }
+
+    // Remove obsolete workgroups and update existing ones
+    QTreeWidgetItemIterator itemIt(m_networkBrowser);
+
+    while (*itemIt) {
+        Smb4KNetworkBrowserItem *item = static_cast<Smb4KNetworkBrowserItem *>(*itemIt);
+
+        if (item->type() == Workgroup) {
+            WorkgroupPtr tempWorkgroup = item->networkItem().staticCast<Smb4KWorkgroup>();
+            WorkgroupPtr workgroup = findWorkgroup(tempWorkgroup->workgroupName());
+
+            if (workgroup) {
+                item->update();
+            } else {
+                delete item;
+            }
+        }
+
+        ++itemIt;
+    }
+
+    // Add new workgroups to the tree widget
+    for (const WorkgroupPtr &workgroup : workgroupsList()) {
+        QList<QTreeWidgetItem *> items = m_networkBrowser->findItems(workgroup->workgroupName(), Qt::MatchFixedString, Smb4KNetworkBrowser::Network);
+
+        if (items.isEmpty()) {
+            (void)new Smb4KNetworkBrowserItem(m_networkBrowser, workgroup);
+        }
+    }
+
+    // Sort the items
+    m_networkBrowser->sortItems(Smb4KNetworkBrowser::Network, Qt::AscendingOrder);
 }
 
 void Smb4KNetworkBrowserDockWidget::slotWorkgroupMembers(const WorkgroupPtr &workgroup)
 {
-    if (workgroup) {
-        //
-        // Find the right workgroup
-        //
-        QList<QTreeWidgetItem *> workgroups =
-            m_networkBrowser->findItems(workgroup->workgroupName(), Qt::MatchFixedString | Qt::MatchRecursive, Smb4KNetworkBrowser::Network);
-        Smb4KNetworkBrowserItem *workgroupItem = nullptr;
+    if (!workgroup) {
+        return;
+    }
 
-        for (QTreeWidgetItem *item : std::as_const(workgroups)) {
-            Smb4KNetworkBrowserItem *tempWorkgroup = static_cast<Smb4KNetworkBrowserItem *>(item);
+    // Find the right workgroup
+    QList<QTreeWidgetItem *> workgroups =
+        m_networkBrowser->findItems(workgroup->workgroupName(), Qt::MatchFixedString | Qt::MatchRecursive, Smb4KNetworkBrowser::Network);
+    Smb4KNetworkBrowserItem *workgroupItem = nullptr;
 
-            if (tempWorkgroup->type() == Workgroup && tempWorkgroup->workgroupItem()->workgroupName() == workgroup->workgroupName()) {
-                workgroupItem = tempWorkgroup;
+    for (QTreeWidgetItem *wItem : std::as_const(workgroups)) {
+        Smb4KNetworkBrowserItem *item = static_cast<Smb4KNetworkBrowserItem *>(wItem);
+
+        if (item->type() != Workgroup) {
+            continue;
+        }
+
+        WorkgroupPtr tempWorkgroup = item->networkItem().staticCast<Smb4KWorkgroup>();
+
+        if (tempWorkgroup && tempWorkgroup->workgroupName() == workgroup->workgroupName()) {
+            workgroupItem = item;
+            break;
+        }
+    }
+
+    // Process the hosts
+    if (!workgroupItem) {
+        return;
+    }
+
+    // Remove obsolete hosts and update existing ones
+    QTreeWidgetItemIterator hostIt(workgroupItem);
+
+    while (*hostIt) {
+        Smb4KNetworkBrowserItem *item = static_cast<Smb4KNetworkBrowserItem *>(*hostIt);
+
+        if (item->type() == Host) {
+            HostPtr tempHost = item->networkItem().staticCast<Smb4KHost>();
+            HostPtr host = findHost(tempHost->hostName(), tempHost->workgroupName());
+
+            if (host) {
+                item->update();
+            } else {
+                delete item;
+            }
+        }
+
+        ++hostIt;
+    }
+
+    // Add new hosts to the workgroup item and remove obsolete workgroups if
+    // necessary. Honor the auto-expand feature.
+    QList<HostPtr> members = workgroupMembers(workgroup);
+
+    if (members.isEmpty()) {
+        delete workgroupItem;
+        return;
+    }
+
+    for (const HostPtr &host : std::as_const(members)) {
+        bool foundHost = false;
+
+        for (int i = 0; i < workgroupItem->childCount(); ++i) {
+            Smb4KNetworkBrowserItem *item = static_cast<Smb4KNetworkBrowserItem *>(workgroupItem->child(i));
+
+            if (item->type() != Host) {
+                continue;
+            }
+
+            HostPtr tempHost = item->networkItem().staticCast<Smb4KHost>();
+
+            if (tempHost->hostName() == host->hostName()) {
+                foundHost = true;
                 break;
             }
         }
 
-        //
-        // Process the hosts
-        //
-        if (workgroupItem) {
-            //
-            // Remove obsolete hosts and update existing ones
-            //
-            QTreeWidgetItemIterator hostIt(workgroupItem);
-
-            while (*hostIt) {
-                Smb4KNetworkBrowserItem *hostItem = static_cast<Smb4KNetworkBrowserItem *>(*hostIt);
-
-                if (hostItem->type() == Host) {
-                    HostPtr host = findHost(hostItem->hostItem()->hostName(), hostItem->hostItem()->workgroupName());
-
-                    if (host) {
-                        hostItem->update();
-                    } else {
-                        delete hostItem;
-                    }
-                }
-
-                ++hostIt;
-            }
-
-            //
-            // Add new hosts to the workgroup item and remove obsolete workgroups if
-            // necessary. Honor the auto-expand feature.
-            //
-            QList<HostPtr> members = workgroupMembers(workgroup);
-
-            if (!members.isEmpty()) {
-                for (const HostPtr &host : std::as_const(members)) {
-                    bool foundHost = false;
-
-                    for (int i = 0; i < workgroupItem->childCount(); ++i) {
-                        Smb4KNetworkBrowserItem *hostItem = static_cast<Smb4KNetworkBrowserItem *>(workgroupItem->child(i));
-
-                        if (hostItem->hostItem()->hostName() == host->hostName()) {
-                            foundHost = true;
-                            break;
-                        }
-                    }
-
-                    if (!foundHost) {
-                        (void)new Smb4KNetworkBrowserItem(workgroupItem, host);
-                    }
-                }
-
-                //
-                // Auto-expand the workgroup item, if applicable
-                //
-                if (Smb4KSettings::autoExpandNetworkItems() && !workgroupItem->isExpanded() && !m_searchRunning) {
-                    m_networkBrowser->expandItem(workgroupItem);
-                }
-            } else {
-                //
-                // Remove empty workgroup.
-                //
-                delete workgroupItem;
-            }
-
-            //
-            // Sort the items
-            //
-            m_networkBrowser->sortItems(Smb4KNetworkBrowser::Network, Qt::AscendingOrder);
+        if (!foundHost) {
+            (void)new Smb4KNetworkBrowserItem(workgroupItem, host);
         }
     }
+
+    // Auto-expand the workgroup item, if applicable
+    if (Smb4KSettings::autoExpandNetworkItems() && !workgroupItem->isExpanded() && !m_searchRunning) {
+        m_networkBrowser->expandItem(workgroupItem);
+    }
+
+    m_networkBrowser->sortItems(Smb4KNetworkBrowser::Network, Qt::AscendingOrder);
 }
 
 void Smb4KNetworkBrowserDockWidget::slotShares(const HostPtr &host)
 {
-    if (host) {
-        //
-        // Find the right host
-        //
-        QList<QTreeWidgetItem *> hosts = m_networkBrowser->findItems(host->hostName(), Qt::MatchFixedString | Qt::MatchRecursive, Smb4KNetworkBrowser::Network);
-        Smb4KNetworkBrowserItem *hostItem = nullptr;
+    if (!host) {
+        return;
+    }
 
-        for (QTreeWidgetItem *item : std::as_const(hosts)) {
-            Smb4KNetworkBrowserItem *tempHost = static_cast<Smb4KNetworkBrowserItem *>(item);
+    // Find the right host
+    QList<QTreeWidgetItem *> hostItems = m_networkBrowser->findItems(host->hostName(), Qt::MatchFixedString | Qt::MatchRecursive, Smb4KNetworkBrowser::Network);
+    Smb4KNetworkBrowserItem *hostItem = nullptr;
 
-            if (tempHost->type() == Host && tempHost->hostItem()->workgroupName() == host->workgroupName()) {
-                hostItem = tempHost;
+    for (QTreeWidgetItem *hItem : std::as_const(hostItems)) {
+        Smb4KNetworkBrowserItem *item = static_cast<Smb4KNetworkBrowserItem *>(hItem);
+
+        if (item->type() != Host) {
+            continue;
+        }
+
+        HostPtr tempHost = item->networkItem().staticCast<Smb4KHost>();
+
+        if (tempHost && tempHost->workgroupName() == host->workgroupName()) {
+            hostItem = item;
+            break;
+        }
+    }
+
+    if (!hostItem) {
+        return;
+    }
+
+    // Remove obsolete shares and update existing ones
+    QTreeWidgetItemIterator shareIt(hostItem);
+
+    while (*shareIt) {
+        Smb4KNetworkBrowserItem *item = static_cast<Smb4KNetworkBrowserItem *>(*shareIt);
+
+        if (item->type() == Share) {
+            SharePtr tempShare = item->networkItem().staticCast<Smb4KShare>();
+            SharePtr share = findShare(tempShare->url(), tempShare->workgroupName());
+
+            if (share) {
+                item->update();
+            } else {
+                delete item;
+            }
+        }
+
+        ++shareIt;
+    }
+
+    // Add new shares to the host item. The host will not be removed from the
+    // view when it has no shares. Honor the auto-expand feature.
+    QList<SharePtr> shares = sharedResources(host);
+
+    if (shares.isEmpty()) {
+        return;
+    }
+
+    for (const SharePtr &share : std::as_const(shares)) {
+        bool foundShare = false;
+
+        for (int i = 0; i < hostItem->childCount(); ++i) {
+            Smb4KNetworkBrowserItem *shareItem = static_cast<Smb4KNetworkBrowserItem *>(hostItem->child(i));
+
+            if (shareItem->networkItem()->url().matches(share->url(), QUrl::RemoveUserInfo | QUrl::RemovePort)) {
+                foundShare = true;
                 break;
             }
         }
 
-        //
-        // Process the shares
-        //
-        if (hostItem) {
-            //
-            // Remove obsolete shares and update existing ones
-            //
-            QTreeWidgetItemIterator shareIt(hostItem);
-
-            while (*shareIt) {
-                Smb4KNetworkBrowserItem *shareItem = static_cast<Smb4KNetworkBrowserItem *>(*shareIt);
-
-                if (shareItem->type() == Share) {
-                    SharePtr share = findShare(shareItem->shareItem()->url(), shareItem->shareItem()->workgroupName());
-
-                    if (share) {
-                        shareItem->update();
-                    } else {
-                        delete shareItem;
-                    }
-                }
-
-                ++shareIt;
-            }
-
-            //
-            // Add new shares to the host item. The host will not be removed from the
-            // view when it has no shares. Honor the auto-expand feature.
-            //
-            QList<SharePtr> shares = sharedResources(host);
-
-            if (!shares.isEmpty()) {
-                for (const SharePtr &share : std::as_const(shares)) {
-                    bool foundShare = false;
-
-                    for (int i = 0; i < hostItem->childCount(); ++i) {
-                        Smb4KNetworkBrowserItem *shareItem = static_cast<Smb4KNetworkBrowserItem *>(hostItem->child(i));
-
-                        if (shareItem->shareItem()->url().toString(QUrl::RemoveUserInfo | QUrl::RemovePort)
-                            == share->url().toString(QUrl::RemoveUserInfo | QUrl::RemovePort)) {
-                            foundShare = true;
-                            break;
-                        }
-                    }
-
-                    if (!foundShare) {
-                        (void)new Smb4KNetworkBrowserItem(hostItem, share);
-                    }
-                }
-
-                //
-                // Auto-expand the host item, if applicable
-                //
-                if (Smb4KSettings::autoExpandNetworkItems() && !hostItem->isExpanded() && !m_searchRunning) {
-                    m_networkBrowser->expandItem(hostItem);
-                }
-            }
+        if (!foundShare) {
+            (void)new Smb4KNetworkBrowserItem(hostItem, share);
         }
-
-        //
-        // Sort the items
-        //
-        m_networkBrowser->sortItems(Smb4KNetworkBrowser::Network, Qt::AscendingOrder);
     }
+
+    // Auto-expand the host item, if applicable
+    if (Smb4KSettings::autoExpandNetworkItems() && !hostItem->isExpanded() && !m_searchRunning) {
+        m_networkBrowser->expandItem(hostItem);
+    }
+
+    m_networkBrowser->sortItems(Smb4KNetworkBrowser::Network, Qt::AscendingOrder);
 }
 
 void Smb4KNetworkBrowserDockWidget::slotRescanAbortActionTriggered(bool checked)
 {
     Q_UNUSED(checked);
 
-    //
-    // Get the Rescan/Abort action
-    //
     KDualAction *rescanAbortAction = static_cast<KDualAction *>(m_actionCollection->action(QStringLiteral("rescan_abort_action")));
-
-    //
-    // Get the selected items
-    //
     QList<QTreeWidgetItem *> selectedItems = m_networkBrowser->selectedItems();
 
-    //
-    // Perform actions according to the state of the action and the number of
-    // selected items.
-    //
     if (!rescanAbortAction->isActive()) {
         if (selectedItems.size() == 1) {
-            Smb4KNetworkBrowserItem *browserItem = static_cast<Smb4KNetworkBrowserItem *>(selectedItems.first());
+            Smb4KNetworkBrowserItem *item = static_cast<Smb4KNetworkBrowserItem *>(selectedItems.first());
 
-            if (browserItem) {
-                switch (browserItem->type()) {
+            if (item) {
+                switch (item->type()) {
                 case Workgroup: {
-                    Smb4KClient::self()->lookupDomainMembers(browserItem->workgroupItem());
+                    WorkgroupPtr workgroup = item->networkItem().staticCast<Smb4KWorkgroup>();
+
+                    if (workgroup) {
+                        Smb4KClient::self()->lookupDomainMembers(workgroup);
+                    }
                     break;
                 }
                 case Host: {
-                    Smb4KClient::self()->lookupShares(browserItem->hostItem());
+                    HostPtr host = item->networkItem().staticCast<Smb4KHost>();
+
+                    if (host) {
+                        Smb4KClient::self()->lookupShares(host);
+                    }
                     break;
                 }
                 case Share: {
-                    Smb4KNetworkBrowserItem *parentItem = static_cast<Smb4KNetworkBrowserItem *>(browserItem->parent());
-                    Smb4KClient::self()->lookupShares(parentItem->hostItem());
+                    Smb4KNetworkBrowserItem *parentItem = static_cast<Smb4KNetworkBrowserItem *>(item->parent());
+
+                    if (parentItem) {
+                        HostPtr host = parentItem->networkItem().staticCast<Smb4KHost>();
+
+                        if (host) {
+                            Smb4KClient::self()->lookupShares(host);
+                        }
+                    }
                     break;
                 }
                 default: {
@@ -755,16 +756,11 @@ void Smb4KNetworkBrowserDockWidget::slotRescanAbortActionTriggered(bool checked)
                 }
             }
         } else {
-            //
             // If several items are selected or no selected items,
             // only the network can be scanned.
-            //
             Smb4KClient::self()->lookupDomains();
         }
     } else {
-        //
-        // Stop all actions performed by the client
-        //
         if (Smb4KClient::self()->isRunning()) {
             Smb4KClient::self()->abort();
         }
@@ -786,9 +782,17 @@ void Smb4KNetworkBrowserDockWidget::slotAddBookmark(bool checked)
     for (QTreeWidgetItem *selectedItem : std::as_const(selectedItems)) {
         Smb4KNetworkBrowserItem *item = static_cast<Smb4KNetworkBrowserItem *>(selectedItem);
 
-        if (item && item->type() == Share && !item->shareItem()->isPrinter()) {
-            shares << item->shareItem();
+        if (!item || item->type() != Share) {
+            continue;
         }
+
+        SharePtr share = item->networkItem().staticCast<Smb4KShare>();
+
+        if (share->isPrinter()) {
+            continue;
+        }
+
+        shares << share;
     }
 
     if (shares.isEmpty()) {
@@ -860,14 +864,22 @@ void Smb4KNetworkBrowserDockWidget::slotPreview(bool checked)
     for (QTreeWidgetItem *selectedItem : std::as_const(selectedItems)) {
         Smb4KNetworkBrowserItem *item = static_cast<Smb4KNetworkBrowserItem *>(selectedItem);
 
-        if (item && item->type() == Share && !item->shareItem()->isPrinter()) {
-            QPointer<Smb4KPreviewDialog> previewDialog = new Smb4KPreviewDialog(this);
+        if (!item || item->type() != Share) {
+            continue;
+        }
 
-            if (previewDialog->setShare(item->shareItem())) {
-                previewDialog->show();
-            } else {
-                delete previewDialog;
-            }
+        SharePtr share = item->networkItem().staticCast<Smb4KShare>();
+
+        if (share->isPrinter()) {
+            continue;
+        }
+
+        QPointer<Smb4KPreviewDialog> previewDialog = new Smb4KPreviewDialog(this);
+
+        if (previewDialog->setShare(share)) {
+            previewDialog->show();
+        } else {
+            delete previewDialog;
         }
     }
 }
@@ -881,10 +893,16 @@ void Smb4KNetworkBrowserDockWidget::slotPrint(bool checked)
     for (QTreeWidgetItem *selectedItem : std::as_const(selectedItems)) {
         Smb4KNetworkBrowserItem *item = static_cast<Smb4KNetworkBrowserItem *>(selectedItem);
 
-        if (item && item->shareItem()->isPrinter()) {
+        if (!item || item->type() != Share) {
+            continue;
+        }
+
+        SharePtr share = item->networkItem().staticCast<Smb4KShare>();
+
+        if (share->isPrinter()) {
             QPointer<Smb4KPrintDialog> printDialog = new Smb4KPrintDialog(this);
 
-            if (printDialog->setPrinterShare(item->shareItem())) {
+            if (printDialog->setPrinterShare(share)) {
                 printDialog->show();
             } else {
                 delete printDialog;
@@ -903,25 +921,33 @@ void Smb4KNetworkBrowserDockWidget::slotMountActionTriggered(bool checked)
     for (QTreeWidgetItem *selectedItem : std::as_const(selectedItems)) {
         Smb4KNetworkBrowserItem *item = static_cast<Smb4KNetworkBrowserItem *>(selectedItem);
 
-        if (item && item->type() == Share && !item->shareItem()->isPrinter()) {
-            if (item->shareItem()->isMounted()) {
-                mountedShares << item->shareItem();
-            } else {
-                if (item->shareItem()->isHomesShare()) {
-                    QPointer<Smb4KHomesUserDialog> homesUserDialog = new Smb4KHomesUserDialog(this);
+        if (!item || item->type() != Share) {
+            continue;
+        }
 
-                    if (homesUserDialog->setShare(item->shareItem())) {
-                        int returnValue = homesUserDialog->exec();
-                        delete homesUserDialog;
+        SharePtr share = item->networkItem().staticCast<Smb4KShare>();
 
-                        if (returnValue == QDialog::Rejected) {
-                            continue;
-                        }
+        if (share->isPrinter()) {
+            continue;
+        }
+
+        if (share->isMounted()) {
+            mountedShares << share;
+        } else {
+            if (share->isHomesShare()) {
+                QPointer<Smb4KHomesUserDialog> homesUserDialog = new Smb4KHomesUserDialog(this);
+
+                if (homesUserDialog->setShare(share)) {
+                    int returnValue = homesUserDialog->exec();
+                    delete homesUserDialog;
+
+                    if (returnValue == QDialog::Rejected) {
+                        continue;
                     }
                 }
-
-                unmountedShares << item->shareItem();
             }
+
+            unmountedShares << share;
         }
     }
 
@@ -936,14 +962,8 @@ void Smb4KNetworkBrowserDockWidget::slotMountActionTriggered(bool checked)
 
 void Smb4KNetworkBrowserDockWidget::slotMountActionChanged(bool active)
 {
-    //
-    // Get the mount action
-    //
     KDualAction *mountAction = static_cast<KDualAction *>(m_actionCollection->action(QStringLiteral("mount_action")));
 
-    //
-    // Change the shortcuts depending on the value of the 'active' argument
-    //
     if (mountAction) {
         if (active) {
             m_actionCollection->setDefaultShortcut(mountAction, QKeySequence(i18n("Ctrl+M")));
@@ -961,7 +981,9 @@ void Smb4KNetworkBrowserDockWidget::slotShareMounted(const SharePtr &share)
         Smb4KNetworkBrowserItem *item = static_cast<Smb4KNetworkBrowserItem *>(*it);
 
         if (item->type() == Share) {
-            if (QString::compare(item->shareItem()->url().toString(QUrl::RemoveUserInfo | QUrl::RemovePort),
+            // NOTE: We need to use this instead of QUrl::matches(), because we
+            // allow manual mounting by the user.
+            if (QString::compare(item->networkItem()->url().toString(QUrl::RemoveUserInfo | QUrl::RemovePort),
                                  share->url().toString(QUrl::RemoveUserInfo | QUrl::RemovePort),
                                  Qt::CaseInsensitive)
                 == 0) {
@@ -982,7 +1004,9 @@ void Smb4KNetworkBrowserDockWidget::slotShareUnmounted(const SharePtr &share)
         Smb4KNetworkBrowserItem *item = static_cast<Smb4KNetworkBrowserItem *>(*it);
 
         if (item->type() == Share) {
-            if (QString::compare(item->shareItem()->url().toString(QUrl::RemoveUserInfo | QUrl::RemovePort),
+            // NOTE: We need to use this instead of QUrl::matches(), because we
+            // allow manual mounting by the user.
+            if (QString::compare(item->networkItem()->url().toString(QUrl::RemoveUserInfo | QUrl::RemovePort),
                                  share->url().toString(QUrl::RemoveUserInfo | QUrl::RemovePort),
                                  Qt::CaseInsensitive)
                 == 0) {
@@ -1094,7 +1118,7 @@ void Smb4KNetworkBrowserDockWidget::slotSearchResults(const QList<SharePtr> &sha
 
         if (networkItem->type() == Share) {
             for (const SharePtr &share : shares) {
-                if (networkItem->shareItem() == share) {
+                if (networkItem->networkItem() == share) {
                     networkItem->setSelected(true);
 
                     if (!networkItem->parent()->isExpanded()) {
@@ -1108,7 +1132,7 @@ void Smb4KNetworkBrowserDockWidget::slotSearchResults(const QList<SharePtr> &sha
             }
         }
 
-        it++;
+        ++it;
     }
 
     QTreeWidgetItem *firstItem = m_networkBrowser->selectedItems().first();
@@ -1124,12 +1148,12 @@ void Smb4KNetworkBrowserDockWidget::slotJumpToResult(const QString &url)
     while (*it) {
         Smb4KNetworkBrowserItem *networkItem = static_cast<Smb4KNetworkBrowserItem *>(*it);
 
-        if (networkItem->type() == Share && networkItem->shareItem()->url().toString() == url) {
+        if (networkItem->type() == Share && networkItem->networkItem()->url().toString() == url) {
             m_networkBrowser->setCurrentItem(networkItem);
             break;
         }
 
-        it++;
+        ++it;
     }
 }
 
