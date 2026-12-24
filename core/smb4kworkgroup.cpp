@@ -21,8 +21,6 @@ using namespace Smb4KGlobal;
 class Smb4KWorkgroupPrivate
 {
 public:
-    QUrl masterURL;
-    QHostAddress masterIP;
 };
 
 Smb4KWorkgroup::Smb4KWorkgroup(const QString &name)
@@ -87,50 +85,10 @@ QString Smb4KWorkgroup::workgroupName() const
     return pUrl->host().toUpper();
 }
 
-void Smb4KWorkgroup::setMasterBrowserName(const QString &name)
-{
-    d->masterURL.setHost(name);
-    d->masterURL.setScheme(QStringLiteral("smb"));
-}
-
-QString Smb4KWorkgroup::masterBrowserName() const
-{
-    return d->masterURL.host().toUpper();
-}
-
-bool Smb4KWorkgroup::hasMasterBrowser() const
-{
-    return !d->masterURL.host().isEmpty();
-}
-
-void Smb4KWorkgroup::setMasterBrowserIpAddress(const QString &ip)
-{
-    d->masterIP.setAddress(ip);
-}
-
-void Smb4KWorkgroup::setMasterBrowserIpAddress(const QHostAddress &address)
-{
-    if (!address.isNull() && address.protocol() != QAbstractSocket::UnknownNetworkLayerProtocol) {
-        d->masterIP = address;
-    }
-}
-
-QString Smb4KWorkgroup::masterBrowserIpAddress() const
-{
-    return d->masterIP.toString();
-}
-
-bool Smb4KWorkgroup::hasMasterBrowserIpAddress() const
-{
-    return !d->masterIP.isNull();
-}
-
 void Smb4KWorkgroup::update(Smb4KWorkgroup *workgroup)
 {
-    if (QString::compare(workgroupName(), workgroup->workgroupName()) == 0) {
-        setMasterBrowserName(workgroup->masterBrowserName());
-        setMasterBrowserIpAddress(workgroup->masterBrowserIpAddress());
-    }
+    Q_UNUSED(workgroup);
+    qDebug() << "Smb4KWorkgroup::update(): Not used at the moment";
 }
 
 Smb4KWorkgroup &Smb4KWorkgroup::operator=(const Smb4KWorkgroup &other)

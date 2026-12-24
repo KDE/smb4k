@@ -118,21 +118,6 @@ public:
     bool hasIpAddress() const;
 
     /**
-     * Set this host to be a master browser.
-     *
-     * @param master              Set this to TRUE if the host is a master
-     *                            browser.
-     */
-    void setIsMasterBrowser(bool master);
-
-    /**
-     * Returns TRUE if the host is a master browser and FALSE otherwise.
-     *
-     * @returns TRUE if the host is a master browser.
-     */
-    bool isMasterBrowser() const;
-
-    /**
      * Set the user name for the host.
      *
      * @param name          The login name

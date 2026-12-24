@@ -23,14 +23,12 @@ class Smb4KHostPrivate
 public:
     QString workgroup;
     QHostAddress ip;
-    bool isMaster;
 };
 
 Smb4KHost::Smb4KHost(const QUrl &url)
     : Smb4KBasicNetworkItem(Host)
     , d(new Smb4KHostPrivate)
 {
-    d->isMaster = false;
     *pIcon = KDE::icon(QStringLiteral("network-server"));
     *pUrl = url;
 }
@@ -50,7 +48,6 @@ Smb4KHost::Smb4KHost()
     : Smb4KBasicNetworkItem(Host)
     , d(new Smb4KHostPrivate)
 {
-    d->isMaster = false;
     *pIcon = KDE::icon(QStringLiteral("network-server"));
 }
 
@@ -101,16 +98,6 @@ bool Smb4KHost::hasIpAddress() const
     return !d->ip.isNull();
 }
 
-void Smb4KHost::setIsMasterBrowser(bool master)
-{
-    d->isMaster = master;
-}
-
-bool Smb4KHost::isMasterBrowser() const
-{
-    return d->isMaster;
-}
-
 void Smb4KHost::setUserName(const QString &name)
 {
     pUrl->setUserName(name);
@@ -136,7 +123,6 @@ void Smb4KHost::update(Smb4KHost *host)
     if (QString::compare(workgroupName(), host->workgroupName()) == 0 && QString::compare(hostName(), host->hostName()) == 0) {
         *pUrl = host->url();
         setComment(host->comment());
-        setIsMasterBrowser(host->isMasterBrowser());
 
         // Do not kill the already discovered IP address
         if (!hasIpAddress() && host->hasIpAddress()) {

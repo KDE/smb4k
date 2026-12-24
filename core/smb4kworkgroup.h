@@ -76,61 +76,6 @@ public:
     QString workgroupName() const;
 
     /**
-     * Sets the name of the master browser of this workgroup or domain.
-     *
-     * @param masterName      The name of the master browser
-     */
-    void setMasterBrowserName(const QString &name);
-
-    /**
-     * Returns the name of the master browser of this workgroup or domain.
-     *
-     * @returns the name of the master browser.
-     */
-    QString masterBrowserName() const;
-
-    /**
-     * Returns TRUE if there is a master browser and FALSE otherwise. No master
-     * browser might be defined, if the DNS-SD method is used.
-     *
-     * @returns TRUE if there is a master browser.
-     */
-    bool hasMasterBrowser() const;
-
-    /**
-     * Set the IP address of the master browser. @p ip will only be accepted
-     * if it is compatible with either IPv4 or IPv6.
-     *
-     * @param ip              The master browser's IP address
-     */
-    void setMasterBrowserIpAddress(const QString &ip);
-
-    /**
-     * Set the IP address of the master browser. @p address will only be accepted
-     * if it is compatible with either IPv4 or IPv6.
-     *
-     * @param address         The master browser's IP address
-     */
-    void setMasterBrowserIpAddress(const QHostAddress &address);
-
-    /**
-     * Returns the IP address of the master browser of this workgroup
-     * or domain. If the IP address was not compatible with IPv4 and
-     * IPv6 or if no IP address was supplied, an empty string is returned.
-     *
-     * @returns the IP address of the master browser or an empty string.
-     */
-    QString masterBrowserIpAddress() const;
-
-    /**
-     * Returns TRUE if the workgroup/domain master browsers IP address is set and
-     * FALSE otherwise.
-     *
-     * @returns TRUE if the master browsers IP address is known.
-     */
-    bool hasMasterBrowserIpAddress() const;
-
-    /**
      * Updates the workgroup item if the workgroup name of @p workgroup and
      * of this item is equal. Otherwise it does nothing.
      * @param workgroup       The workgroup object that is used to update
