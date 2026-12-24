@@ -1,7 +1,7 @@
 /*
     smb4knetworkbrowseritem  -  Smb4K's network browser list item.
 
-    SPDX-FileCopyrightText: 2007-2021 Alexander Reinholdt <alexander.reinholdt@kdemail.net>
+    SPDX-FileCopyrightText: 2007-2026 Alexander Reinholdt <alexander.reinholdt@kdemail.net>
     SPDX-License-Identifier: GPL-2.0-or-later
 */
 
@@ -58,30 +58,6 @@ public:
         IP = 2,
         Comment = 3
     };
-
-    /**
-     * This function is provided for convenience. It returns a pointer to
-     * the Smb4KWorkgroup object if it is present or NULL if it is not.
-     *
-     * @returns a pointer to the workgroup item or NULL.
-     */
-    WorkgroupPtr workgroupItem();
-
-    /**
-     * This function is provided for convenience. It returns a pointer to
-     * the Smb4KHost object if it is present or NULL if it is not.
-     *
-     * @returns a pointer to the host item or NULL.
-     */
-    HostPtr hostItem();
-
-    /**
-     * This function is provided for convenience. It returns a pointer to
-     * the Smb4KShare object if it is present or NULL if it is not.
-     *
-     * @returns a pointer to the share item or NULL.
-     */
-    SharePtr shareItem();
 
     /**
      * This function returns the encapsulated network item.
