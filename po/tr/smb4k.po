@@ -13,7 +13,7 @@ msgstr ""
 "Project-Id-Version: extragear-network-kde4\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-11-27 03:07+0000\n"
-"PO-Revision-Date: 2026-12-03 21:03+0300\n"
+"PO-Revision-Date: 2026-12-24 17:53+0300\n"
 "Last-Translator: Emir SARI <emir_sari@icloud.com>\n"
 "Language-Team: Turkish <kde-l10n-tr@kde.org>\n"
 "Language: tr\n"
@@ -21,7 +21,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
-"X-Generator: Lokalize 26.08.2\n"
+"X-Generator: Lokalize 26.12.0\n"
 
 #, kde-format
 msgctxt "NAME OF TRANSLATORS"
@@ -444,7 +444,8 @@ msgstr " sn"
 msgid ""
 "Define the hosts that should be woken up via the custom settings editor."
 msgstr ""
-"Özel ayarlar düzenleyicisi ile uyandırılması gereken istemcileri tanımlayın."
+"Özel ayarlar düzenleyicisi ile uyandırılması gereken ana bilgisayarları "
+"tanımlayın."
 
 #: smb4k/smb4kconfigpagenetwork.cpp:228
 #, kde-format
@@ -619,7 +620,8 @@ msgstr "Ayarlı ağ ögesi yok."
 msgid ""
 "Define custom settings for host <b>%1</b> and all the shares it provides."
 msgstr ""
-"<b>%1</b> makinesi ve sağladığı tüm paylaşımlar için özel ayarlar tanımlayın."
+"<b>%1</b> ana bilgisayarı ve sağladığı tüm paylaşımlar için özel ayarlar "
+"tanımlayın."
 
 #: smb4k/smb4kcustomsettingseditor.cpp:149
 #, kde-format
@@ -727,12 +729,12 @@ msgstr "Çalışma gruplarına ve alanlara bakılıyor…"
 #: smb4k/smb4kmainwindow.cpp:490
 #, kde-format
 msgid "Looking for hosts in domain %1..."
-msgstr "%1 alanındaki istemcilere bakılıyor…"
+msgstr "%1 alanındaki ana bilgisayarlara bakılıyor…"
 
 #: smb4k/smb4kmainwindow.cpp:495
 #, kde-format
 msgid "Looking for shares provided by host %1..."
-msgstr "%1 istemcisi tarafından sağlanan paylaşımlara bakılıyor…"
+msgstr "%1 ana bilgisayarı tarafından sağlanan paylaşımlara bakılıyor…"
 
 #: smb4k/smb4kmainwindow.cpp:503 smb4k/smb4kmainwindow.cpp:512
 #, kde-format
@@ -742,7 +744,7 @@ msgstr "%1 içindeki dosya ve dizinlere bakılıyor…"
 #: smb4k/smb4kmainwindow.cpp:529
 #, kde-format
 msgid "Waking up remote hosts..."
-msgstr "Uzak istemciler uyandırılıyor…"
+msgstr "Uzak ana bilgisayarlar uyandırılıyor…"
 
 #: smb4k/smb4kmainwindow.cpp:534
 #, kde-format
@@ -773,7 +775,7 @@ msgstr "Bağlantı kesiliyor…"
 #: smb4k/smb4kmainwindow.cpp:577
 #, kde-format
 msgid "Waking up host..."
-msgstr "Sunucu uyandırılıyor…"
+msgstr "Ana bilgisayar uyandırılıyor…"
 
 #: smb4k/smb4kmainwindow.cpp:607
 #, kde-format
@@ -983,7 +985,7 @@ msgstr "Temizle"
 #: smb4k/smb4kpassworddialog.cpp:39
 #, kde-format
 msgid "Please enter a username and a password for the host <b>%1</b>."
-msgstr "<b>%1</b> makinesi için bir kullanıcı adı ve parola girin."
+msgstr "<b>%1</b> ana bilgisayarı için bir kullanıcı adı ve parola girin."
 
 #: smb4k/smb4kpassworddialog.cpp:52
 #, kde-format
@@ -1180,7 +1182,7 @@ msgstr "Ana tarayıcı:"
 #: smb4k/smb4ktooltip.cpp:158
 #, kde-format
 msgid "Host"
-msgstr "Makine"
+msgstr "Ana bilgisayar"
 
 #: smb4k/smb4ktooltip.cpp:161 smb4k/smb4ktooltip.cpp:177
 #, kde-format
@@ -1210,7 +1212,7 @@ msgstr "hayır"
 #: smb4k/smb4ktooltip.cpp:190
 #, kde-format
 msgid "Host:"
-msgstr "Makine:"
+msgstr "Ana bilgisayar:"
 
 #: smb4k/smb4ktooltip.cpp:227
 #, kde-format
