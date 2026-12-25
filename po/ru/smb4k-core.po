@@ -13,7 +13,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ru\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-11 01:05+0000\n"
+"POT-Creation-Date: 2026-12-25 01:03+0000\n"
 "PO-Revision-Date: 2026-12-19 10:21+0200\n"
 "Last-Translator: Alexander Yavorsky <kekcuha@gmail.com>\n"
 "Language-Team: Russian <kde-russian@lists.kde.ru>\n"
@@ -3245,23 +3245,23 @@ msgstr "Принтер"
 msgid "IPC"
 msgstr "IPC"
 
-#: smb4ksynchronizer_p.cpp:396
+#: smb4ksynchronizer_p.cpp:378
 #, kde-format
 msgctxt "Synchronization is running"
 msgid "Synchronizing"
 msgstr "Синхронизация"
 
-#: smb4ksynchronizer_p.cpp:397 smb4ksynchronizer_p.cpp:479
+#: smb4ksynchronizer_p.cpp:379 smb4ksynchronizer_p.cpp:461
 #, kde-format
 msgid "Source"
 msgstr "Откуда"
 
-#: smb4ksynchronizer_p.cpp:398 smb4ksynchronizer_p.cpp:479
+#: smb4ksynchronizer_p.cpp:380 smb4ksynchronizer_p.cpp:461
 #, kde-format
 msgid "Destination"
 msgstr "Куда"
 
-#: smb4ksynchronizer_p.cpp:479
+#: smb4ksynchronizer_p.cpp:461
 #, kde-format
 msgid "Synchronizing"
 msgstr "Синхронизация"

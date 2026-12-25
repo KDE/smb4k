@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: smb4k\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-11 01:05+0000\n"
+"POT-Creation-Date: 2026-12-25 01:03+0000\n"
 "PO-Revision-Date: 2011-06-20 06:00+0000\n"
 "Last-Translator: Sveinn í Felli <sveinki@nett.is>\n"
 "Language-Team: Icelandic <kde-isl@molar.is>\n"
@@ -2830,26 +2830,26 @@ msgstr "Prentari"
 msgid "IPC"
 msgstr ""
 
-#: smb4ksynchronizer_p.cpp:396
+#: smb4ksynchronizer_p.cpp:378
 #, fuzzy, kde-format
 #| msgid "Synchronizing data..."
 msgctxt "Synchronization is running"
 msgid "Synchronizing"
 msgstr "Samræmi gögn..."
 
-#: smb4ksynchronizer_p.cpp:397 smb4ksynchronizer_p.cpp:479
+#: smb4ksynchronizer_p.cpp:379 smb4ksynchronizer_p.cpp:461
 #, fuzzy, kde-format
 #| msgid "Source:"
 msgid "Source"
 msgstr "Upphaf:"
 
-#: smb4ksynchronizer_p.cpp:398 smb4ksynchronizer_p.cpp:479
+#: smb4ksynchronizer_p.cpp:380 smb4ksynchronizer_p.cpp:461
 #, fuzzy, kde-format
 #| msgid "Destination:"
 msgid "Destination"
 msgstr "Áfangastaður:"
 
-#: smb4ksynchronizer_p.cpp:479
+#: smb4ksynchronizer_p.cpp:461
 #, fuzzy, kde-format
 #| msgid "Synchronizing data..."
 msgid "Synchronizing"

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: cs\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-11 01:05+0000\n"
+"POT-Creation-Date: 2026-12-25 01:03+0000\n"
 "PO-Revision-Date: 2026-11-22 12:20+0100\n"
 "Last-Translator: Libor Filípek <libor.filipek@gmail.com>\n"
 "Language-Team: Czech <kde-i18n-doc@kde.org>\n"
@@ -3172,23 +3172,23 @@ msgstr "Tiskárna"
 msgid "IPC"
 msgstr "IPC"
 
-#: smb4ksynchronizer_p.cpp:396
+#: smb4ksynchronizer_p.cpp:378
 #, kde-format
 msgctxt "Synchronization is running"
 msgid "Synchronizing"
 msgstr "Synchronizace"
 
-#: smb4ksynchronizer_p.cpp:397 smb4ksynchronizer_p.cpp:479
+#: smb4ksynchronizer_p.cpp:379 smb4ksynchronizer_p.cpp:461
 #, kde-format
 msgid "Source"
 msgstr "Zdroj"
 
-#: smb4ksynchronizer_p.cpp:398 smb4ksynchronizer_p.cpp:479
+#: smb4ksynchronizer_p.cpp:380 smb4ksynchronizer_p.cpp:461
 #, kde-format
 msgid "Destination"
 msgstr "Cíl"
 
-#: smb4ksynchronizer_p.cpp:479
+#: smb4ksynchronizer_p.cpp:461
 #, kde-format
 msgid "Synchronizing"
 msgstr "Synchronizace"

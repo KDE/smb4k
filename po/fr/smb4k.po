@@ -20,7 +20,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: smb4k\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-11 01:05+0000\n"
+"POT-Creation-Date: 2026-12-25 01:03+0000\n"
 "PO-Revision-Date: 2026-11-08 09:21+0100\n"
 "Last-Translator: Xavier Besnard <xavier.besnard@kde.org>\n"
 "Language-Team: fr\n"
@@ -342,7 +342,7 @@ msgstr "Identifiant par défaut"
 
 #: smb4k/smb4kconfigpageauthentication.cpp:37
 #: smb4k/smb4kconfigpagebookmarks.cpp:75 smb4k/smb4khomesuserdialog.cpp:63
-#: smb4k/smb4ktooltip.cpp:230
+#: smb4k/smb4ktooltip.cpp:219
 #, kde-format
 msgid "Username:"
 msgstr "Nom d'utilisateur :"
@@ -355,7 +355,7 @@ msgstr "Mot de passe :"
 #: smb4k/smb4kconfigpagebookmarks.cpp:84
 #: smb4k/smb4kcustomsettingseditorwidget.cpp:82
 #: smb4k/smb4kcustomsettingseditorwidget.cpp:300 smb4k/smb4kmountdialog.cpp:94
-#: smb4k/smb4ktooltip.cpp:167
+#: smb4k/smb4ktooltip.cpp:156
 #, kde-format
 msgid "Workgroup:"
 msgstr "Groupe de travail :"
@@ -363,7 +363,7 @@ msgstr "Groupe de travail :"
 #: smb4k/smb4kconfigpagebookmarks.cpp:92
 #: smb4k/smb4kcustomsettingseditorwidget.cpp:74
 #: smb4k/smb4kcustomsettingseditorwidget.cpp:292 smb4k/smb4kmountdialog.cpp:87
-#: smb4k/smb4ktooltip.cpp:164 smb4k/smb4ktooltip.cpp:193
+#: smb4k/smb4ktooltip.cpp:153 smb4k/smb4ktooltip.cpp:182
 #, kde-format
 msgid "IP Address:"
 msgstr "Adresse IP :"
@@ -392,7 +392,7 @@ msgstr "Supprimer"
 msgid "Clear List"
 msgstr "Effacer la liste"
 
-#: smb4k/smb4kconfigpagebookmarks.cpp:455
+#: smb4k/smb4kconfigpagebookmarks.cpp:454
 #, kde-format
 msgid "New Category"
 msgstr "Nouvelle catégorie"
@@ -877,8 +877,8 @@ msgstr ""
 "Saisissez l'emplacement et, de façon facultative, l'adresse IP et le groupe "
 "de travail pour monter un partage."
 
-#: smb4k/smb4kmountdialog.cpp:79 smb4k/smb4ktooltip.cpp:196
-#: smb4k/smb4ktooltip.cpp:224
+#: smb4k/smb4kmountdialog.cpp:79 smb4k/smb4ktooltip.cpp:185
+#: smb4k/smb4ktooltip.cpp:213
 #, kde-format
 msgid "Location:"
 msgstr "Emplacement :"
@@ -909,8 +909,8 @@ msgid "Comment"
 msgstr "Commentaire"
 
 #: smb4k/smb4knetworkbrowserdockwidget.cpp:101
-#: smb4k/smb4knetworkbrowserdockwidget.cpp:383
-#: smb4k/smb4knetworkbrowserdockwidget.cpp:446
+#: smb4k/smb4knetworkbrowserdockwidget.cpp:390
+#: smb4k/smb4knetworkbrowserdockwidget.cpp:456
 #, kde-format
 msgid "Scan Netwo&rk"
 msgstr "Parcourir le &réseau"
@@ -995,23 +995,23 @@ msgid "&Unmount"
 msgstr "&Libérer"
 
 #: smb4k/smb4knetworkbrowserdockwidget.cpp:221
-#: smb4k/smb4knetworkbrowserdockwidget.cpp:949
+#: smb4k/smb4knetworkbrowserdockwidget.cpp:969
 #, kde-format
 msgid "Ctrl+M"
 msgstr "CTRL + M"
 
-#: smb4k/smb4knetworkbrowserdockwidget.cpp:397
-#: smb4k/smb4knetworkbrowserdockwidget.cpp:408
+#: smb4k/smb4knetworkbrowserdockwidget.cpp:407
+#: smb4k/smb4knetworkbrowserdockwidget.cpp:419
 #, kde-format
 msgid "Scan Compute&r"
 msgstr "Analyser l'o&rdinateur"
 
-#: smb4k/smb4knetworkbrowserdockwidget.cpp:433
+#: smb4k/smb4knetworkbrowserdockwidget.cpp:444
 #, kde-format
 msgid "Scan Wo&rkgroup"
 msgstr "Analyser le grou&pe de travail"
 
-#: smb4k/smb4knetworkbrowserdockwidget.cpp:951
+#: smb4k/smb4knetworkbrowserdockwidget.cpp:971
 #: smb4k/smb4ksharesviewdockwidget.cpp:177
 #, kde-format
 msgid "Ctrl+U"
@@ -1249,76 +1249,74 @@ msgstr "Domaine de navigation « DNS-SD »"
 msgid "Workgroup"
 msgstr "Groupe de travail"
 
-#: smb4k/smb4ktooltip.cpp:144
-#, kde-format
-msgid "Master Browser:"
-msgstr "Navigateur principal :"
-
-#: smb4k/smb4ktooltip.cpp:158
+#: smb4k/smb4ktooltip.cpp:147
 #, kde-format
 msgid "Host"
 msgstr "Hôte"
 
-#: smb4k/smb4ktooltip.cpp:161 smb4k/smb4ktooltip.cpp:177
+#: smb4k/smb4ktooltip.cpp:150 smb4k/smb4ktooltip.cpp:166
 #, kde-format
 msgid "Comment:"
 msgstr "Commentaire :"
 
-#: smb4k/smb4ktooltip.cpp:174
+#: smb4k/smb4ktooltip.cpp:163
 #, kde-format
 msgid "Share (%1)"
 msgstr "Partage (%1)"
 
-#: smb4k/smb4ktooltip.cpp:181
+#: smb4k/smb4ktooltip.cpp:170
 #, kde-format
 msgid "Mounted:"
 msgstr "Monté :"
 
-#: smb4k/smb4ktooltip.cpp:184
+#: smb4k/smb4ktooltip.cpp:173
 #, kde-format
 msgid "yes"
 msgstr "oui"
 
-#: smb4k/smb4ktooltip.cpp:184
+#: smb4k/smb4ktooltip.cpp:173
 #, kde-format
 msgid "no"
 msgstr "non"
 
-#: smb4k/smb4ktooltip.cpp:190
+#: smb4k/smb4ktooltip.cpp:179
 #, kde-format
 msgid "Host:"
 msgstr "Hôte :"
 
-#: smb4k/smb4ktooltip.cpp:227
+#: smb4k/smb4ktooltip.cpp:216
 #, kde-format
 msgid "Mountpoint:"
 msgstr "Point de montage :"
 
-#: smb4k/smb4ktooltip.cpp:229 smb4k/smb4ktooltip.cpp:232
-#: smb4k/smb4ktooltip.cpp:233 smb4k/smb4ktooltip.cpp:246
+#: smb4k/smb4ktooltip.cpp:218 smb4k/smb4ktooltip.cpp:221
+#: smb4k/smb4ktooltip.cpp:222 smb4k/smb4ktooltip.cpp:235
 #, kde-format
 msgid "unknown"
 msgstr "inconnu"
 
-#: smb4k/smb4ktooltip.cpp:236
+#: smb4k/smb4ktooltip.cpp:225
 #, kde-format
 msgid "Owner:"
 msgstr "Propriétaire :"
 
-#: smb4k/smb4ktooltip.cpp:239
+#: smb4k/smb4ktooltip.cpp:228
 #, kde-format
 msgid "File system:"
 msgstr "Système de fichiers :"
 
-#: smb4k/smb4ktooltip.cpp:244
+#: smb4k/smb4ktooltip.cpp:233
 #, kde-format
 msgid "%1 free of %2 (%3 used)"
 msgstr "%1 libre(s) sur %2 (%3 utilisé(s))"
 
-#: smb4k/smb4ktooltip.cpp:250
+#: smb4k/smb4ktooltip.cpp:239
 #, kde-format
 msgid "Size:"
 msgstr "Taille :"
+
+#~ msgid "Master Browser:"
+#~ msgstr "Navigateur principal :"
 
 #~ msgid ""
 #~ "Mount the share pointed to by <url>. Make sure, you previously set the "

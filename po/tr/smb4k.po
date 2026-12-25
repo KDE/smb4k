@@ -12,8 +12,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: extragear-network-kde4\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-11 01:05+0000\n"
-"PO-Revision-Date: 2026-12-03 21:03+0300\n"
+"POT-Creation-Date: 2026-12-25 01:03+0000\n"
+"PO-Revision-Date: 2026-12-24 17:53+0300\n"
 "Last-Translator: Emir SARI <emir_sari@icloud.com>\n"
 "Language-Team: Turkish <kde-l10n-tr@kde.org>\n"
 "Language: tr\n"
@@ -21,7 +21,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
-"X-Generator: Lokalize 26.08.2\n"
+"X-Generator: Lokalize 26.12.0\n"
 
 #, kde-format
 msgctxt "NAME OF TRANSLATORS"
@@ -325,7 +325,7 @@ msgstr "Varsayılan Oturum Açma Verisi"
 
 #: smb4k/smb4kconfigpageauthentication.cpp:37
 #: smb4k/smb4kconfigpagebookmarks.cpp:75 smb4k/smb4khomesuserdialog.cpp:63
-#: smb4k/smb4ktooltip.cpp:230
+#: smb4k/smb4ktooltip.cpp:219
 #, kde-format
 msgid "Username:"
 msgstr "Kullanıcı adı:"
@@ -338,7 +338,7 @@ msgstr "Parola:"
 #: smb4k/smb4kconfigpagebookmarks.cpp:84
 #: smb4k/smb4kcustomsettingseditorwidget.cpp:82
 #: smb4k/smb4kcustomsettingseditorwidget.cpp:300 smb4k/smb4kmountdialog.cpp:94
-#: smb4k/smb4ktooltip.cpp:167
+#: smb4k/smb4ktooltip.cpp:156
 #, kde-format
 msgid "Workgroup:"
 msgstr "Çalışma grubu:"
@@ -346,7 +346,7 @@ msgstr "Çalışma grubu:"
 #: smb4k/smb4kconfigpagebookmarks.cpp:92
 #: smb4k/smb4kcustomsettingseditorwidget.cpp:74
 #: smb4k/smb4kcustomsettingseditorwidget.cpp:292 smb4k/smb4kmountdialog.cpp:87
-#: smb4k/smb4ktooltip.cpp:164 smb4k/smb4ktooltip.cpp:193
+#: smb4k/smb4ktooltip.cpp:153 smb4k/smb4ktooltip.cpp:182
 #, kde-format
 msgid "IP Address:"
 msgstr "IP adresi:"
@@ -375,7 +375,7 @@ msgstr "Kaldır"
 msgid "Clear List"
 msgstr "Listeyi Temizle"
 
-#: smb4k/smb4kconfigpagebookmarks.cpp:455
+#: smb4k/smb4kconfigpagebookmarks.cpp:454
 #, kde-format
 msgid "New Category"
 msgstr "Yeni Kategori"
@@ -491,7 +491,8 @@ msgstr " sn"
 msgid ""
 "Define the hosts that should be woken up via the custom settings editor."
 msgstr ""
-"Özel ayarlar düzenleyicisi ile uyandırılması gereken istemcileri tanımlayın."
+"Özel ayarlar düzenleyicisi ile uyandırılması gereken ana bilgisayarları "
+"tanımlayın."
 
 #: smb4k/smb4kconfigpagenetwork.cpp:212
 #, kde-format
@@ -671,7 +672,8 @@ msgstr "Ayarlı ağ ögesi yok."
 msgid ""
 "Define custom settings for host <b>%1</b> and all the shares it provides."
 msgstr ""
-"<b>%1</b> makinesi ve sağladığı tüm paylaşımlar için özel ayarlar tanımlayın."
+"<b>%1</b> ana bilgisayarı ve sağladığı tüm paylaşımlar için özel ayarlar "
+"tanımlayın."
 
 #: smb4k/smb4kcustomsettingseditor.cpp:149
 #, kde-format
@@ -779,12 +781,12 @@ msgstr "Çalışma gruplarına ve alanlara bakılıyor…"
 #: smb4k/smb4kmainwindow.cpp:484
 #, kde-format
 msgid "Looking for hosts in domain %1..."
-msgstr "%1 alanındaki istemcilere bakılıyor…"
+msgstr "%1 alanındaki ana bilgisayarlara bakılıyor…"
 
 #: smb4k/smb4kmainwindow.cpp:489
 #, kde-format
 msgid "Looking for shares provided by host %1..."
-msgstr "%1 istemcisi tarafından sağlanan paylaşımlara bakılıyor…"
+msgstr "%1 ana bilgisayarı tarafından sağlanan paylaşımlara bakılıyor…"
 
 #: smb4k/smb4kmainwindow.cpp:497 smb4k/smb4kmainwindow.cpp:506
 #, kde-format
@@ -794,7 +796,7 @@ msgstr "%1 içindeki dosya ve dizinlere bakılıyor…"
 #: smb4k/smb4kmainwindow.cpp:523
 #, kde-format
 msgid "Waking up remote hosts..."
-msgstr "Uzak istemciler uyandırılıyor…"
+msgstr "Uzak ana bilgisayarlar uyandırılıyor…"
 
 #: smb4k/smb4kmainwindow.cpp:528
 #, kde-format
@@ -825,7 +827,7 @@ msgstr "Bağlantı kesiliyor…"
 #: smb4k/smb4kmainwindow.cpp:575
 #, kde-format
 msgid "Waking up host..."
-msgstr "Sunucu uyandırılıyor…"
+msgstr "Ana bilgisayar uyandırılıyor…"
 
 #: smb4k/smb4kmainwindow.cpp:621
 #, kde-format
@@ -856,8 +858,8 @@ msgstr ""
 "Bir paylaşımı bağlamak için konumu ve isteğe bağlı olarak IP adresini ve "
 "çalışma grubunu girin."
 
-#: smb4k/smb4kmountdialog.cpp:79 smb4k/smb4ktooltip.cpp:196
-#: smb4k/smb4ktooltip.cpp:224
+#: smb4k/smb4kmountdialog.cpp:79 smb4k/smb4ktooltip.cpp:185
+#: smb4k/smb4ktooltip.cpp:213
 #, kde-format
 msgid "Location:"
 msgstr "Konum:"
@@ -888,8 +890,8 @@ msgid "Comment"
 msgstr "Açıklama"
 
 #: smb4k/smb4knetworkbrowserdockwidget.cpp:101
-#: smb4k/smb4knetworkbrowserdockwidget.cpp:383
-#: smb4k/smb4knetworkbrowserdockwidget.cpp:446
+#: smb4k/smb4knetworkbrowserdockwidget.cpp:390
+#: smb4k/smb4knetworkbrowserdockwidget.cpp:456
 #, kde-format
 msgid "Scan Netwo&rk"
 msgstr "Ağı Ta&ra"
@@ -974,23 +976,23 @@ msgid "&Unmount"
 msgstr "&Bağlantıyı Kes"
 
 #: smb4k/smb4knetworkbrowserdockwidget.cpp:221
-#: smb4k/smb4knetworkbrowserdockwidget.cpp:949
+#: smb4k/smb4knetworkbrowserdockwidget.cpp:969
 #, kde-format
 msgid "Ctrl+M"
 msgstr "Kontrol+M"
 
-#: smb4k/smb4knetworkbrowserdockwidget.cpp:397
-#: smb4k/smb4knetworkbrowserdockwidget.cpp:408
+#: smb4k/smb4knetworkbrowserdockwidget.cpp:407
+#: smb4k/smb4knetworkbrowserdockwidget.cpp:419
 #, kde-format
 msgid "Scan Compute&r"
 msgstr "Bilgisayarı &Tara"
 
-#: smb4k/smb4knetworkbrowserdockwidget.cpp:433
+#: smb4k/smb4knetworkbrowserdockwidget.cpp:444
 #, kde-format
 msgid "Scan Wo&rkgroup"
 msgstr "Çalışma &Grubunu Tara"
 
-#: smb4k/smb4knetworkbrowserdockwidget.cpp:951
+#: smb4k/smb4knetworkbrowserdockwidget.cpp:971
 #: smb4k/smb4ksharesviewdockwidget.cpp:177
 #, kde-format
 msgid "Ctrl+U"
@@ -1034,7 +1036,7 @@ msgstr "Temizle"
 #: smb4k/smb4kpassworddialog.cpp:39
 #, kde-format
 msgid "Please enter a username and a password for the host <b>%1</b>."
-msgstr "<b>%1</b> makinesi için bir kullanıcı adı ve parola girin."
+msgstr "<b>%1</b> ana bilgisayarı için bir kullanıcı adı ve parola girin."
 
 #: smb4k/smb4kpassworddialog.cpp:52
 #, kde-format
@@ -1223,76 +1225,74 @@ msgstr "DNS-SD Tarama Etki Alanı"
 msgid "Workgroup"
 msgstr "Çalışma grubu"
 
-#: smb4k/smb4ktooltip.cpp:144
-#, kde-format
-msgid "Master Browser:"
-msgstr "Ana tarayıcı:"
-
-#: smb4k/smb4ktooltip.cpp:158
+#: smb4k/smb4ktooltip.cpp:147
 #, kde-format
 msgid "Host"
-msgstr "Makine"
+msgstr "Ana bilgisayar"
 
-#: smb4k/smb4ktooltip.cpp:161 smb4k/smb4ktooltip.cpp:177
+#: smb4k/smb4ktooltip.cpp:150 smb4k/smb4ktooltip.cpp:166
 #, kde-format
 msgid "Comment:"
 msgstr "Açıklama:"
 
-#: smb4k/smb4ktooltip.cpp:174
+#: smb4k/smb4ktooltip.cpp:163
 #, kde-format
 msgid "Share (%1)"
 msgstr "Paylaşım (%1)"
 
-#: smb4k/smb4ktooltip.cpp:181
+#: smb4k/smb4ktooltip.cpp:170
 #, kde-format
 msgid "Mounted:"
 msgstr "Bağlı:"
 
-#: smb4k/smb4ktooltip.cpp:184
+#: smb4k/smb4ktooltip.cpp:173
 #, kde-format
 msgid "yes"
 msgstr "evet"
 
-#: smb4k/smb4ktooltip.cpp:184
+#: smb4k/smb4ktooltip.cpp:173
 #, kde-format
 msgid "no"
 msgstr "hayır"
 
-#: smb4k/smb4ktooltip.cpp:190
+#: smb4k/smb4ktooltip.cpp:179
 #, kde-format
 msgid "Host:"
-msgstr "Makine:"
+msgstr "Ana bilgisayar:"
 
-#: smb4k/smb4ktooltip.cpp:227
+#: smb4k/smb4ktooltip.cpp:216
 #, kde-format
 msgid "Mountpoint:"
 msgstr "Bağlama noktası:"
 
-#: smb4k/smb4ktooltip.cpp:229 smb4k/smb4ktooltip.cpp:232
-#: smb4k/smb4ktooltip.cpp:233 smb4k/smb4ktooltip.cpp:246
+#: smb4k/smb4ktooltip.cpp:218 smb4k/smb4ktooltip.cpp:221
+#: smb4k/smb4ktooltip.cpp:222 smb4k/smb4ktooltip.cpp:235
 #, kde-format
 msgid "unknown"
 msgstr "bilinmeyen"
 
-#: smb4k/smb4ktooltip.cpp:236
+#: smb4k/smb4ktooltip.cpp:225
 #, kde-format
 msgid "Owner:"
 msgstr "Sahip:"
 
-#: smb4k/smb4ktooltip.cpp:239
+#: smb4k/smb4ktooltip.cpp:228
 #, kde-format
 msgid "File system:"
 msgstr "Dosya sistemi:"
 
-#: smb4k/smb4ktooltip.cpp:244
+#: smb4k/smb4ktooltip.cpp:233
 #, kde-format
 msgid "%1 free of %2 (%3 used)"
 msgstr "%1/%2 boş (%3 kullanılıyor)"
 
-#: smb4k/smb4ktooltip.cpp:250
+#: smb4k/smb4ktooltip.cpp:239
 #, kde-format
 msgid "Size:"
 msgstr "Boyut:"
+
+#~ msgid "Master Browser:"
+#~ msgstr "Ana tarayıcı:"
 
 #~ msgid ""
 #~ "Mount the share pointed to by <url>. Make sure, you previously set the "
