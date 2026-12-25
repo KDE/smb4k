@@ -192,7 +192,7 @@ SPDX-License-Identifier: CC0-1.0
       <li xml:lang="sk">Vyhľadávanie (aktívnych) pracovných skupín, hostiteľov a zdieľaných priečinkov pomocou klientskej knižnice Samba, služby DNS Service Discovery (DNS-SD) a voliteľne aj Web Services Dynamic Discovery (WS-Discovery)</li>
       <li xml:lang="sl">Prečesavanje (aktivnih) delovnih skupin, gostiteljev in skupnih rab z uporabo Sambine odjemalske knjižnice, DNS Service Discovery (DNS-SD) in izbirino še Web Services Dynamic Discovery (WS-Discovery)</li>
       <li xml:lang="sv">Sökning efter (aktiva) arbetsgrupper, värddatorer och delade resurser genom att använda Sambas klientbibliotek, DNS Service Discovery (DNS-SD) och, valfritt, Web Services Dynamic Discovery (WS-Discovery)</li>
-      <li xml:lang="tr">Samba’nın istemci kitaplığını, DNS Hizmet Keşfini (DNS-SD) ve isteğe bağlı olarak Wib Hizmetleri Dinamik Keşfi’ni (WS-Discovery) kullanarak (etkin) çalışma gruplarını, makineleri ve paylaşımları tarayın</li>
+      <li xml:lang="tr">Samba’nın istemci kitaplığını, DNS Hizmet Keşfini (DNS-SD) ve isteğe bağlı olarak Web Hizmetleri Dinamik Keşfi’ni (WS-Discovery) kullanarak (etkin) çalışma gruplarını, ana bilgisayarları ve paylaşımları tarayın.</li>
       <li xml:lang="uk">Пошук (активних) робочих груп, вузлів та спільних ресурсів за допомогою клієнтської бібліотеки Samba, засобів виявлення служб DNS (DNS-SD) і, якщо вказано, динамічного виявлення вебслужб (WS-Discovery)</li>
       <li xml:lang="zh-CN">使用 SAMBA 的客户端程序库、DNS 服务发现 (DNS-SD) 和 网络服务动态发现 (WS-Discovery) 扫描 (活动的) 工作组、主机和共享</li>
       <li>Support of the CIFS and SMB3 file system under Linux as well as the SMBFS file system under BSD</li>
