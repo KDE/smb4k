@@ -317,7 +317,7 @@ msgstr ""
 #: smb4k/smb4kconfigpageauthentication.cpp:34
 #, kde-format
 msgid "Default Login"
-msgstr "Noklusējuma pieteikšanās"
+msgstr "Noklusējuma pierakstīšanās"
 
 #: smb4k/smb4kconfigpageauthentication.cpp:37
 #: smb4k/smb4kconfigpagebookmarks.cpp:75 smb4k/smb4khomesuserdialog.cpp:63

@@ -1114,7 +1114,7 @@ msgstr ""
 #: smb4k.kcfg:395
 #, kde-format
 msgid "Remove synchronized source files"
-msgstr "Izņemt sinhronizētās avota datnes"
+msgstr "Noņemt sinhronizētās avota datnes"
 
 #. i18n: ectx: whatsthis, entry (RemoveSourceFiles), group (Synchronization)
 #: smb4k.kcfg:396
@@ -1125,8 +1125,8 @@ msgid ""
 "part of the transfer and have been successfully duplicated on the receiving "
 "side."
 msgstr ""
-"Izņemt visas sinhronizētās avota datnes (--remove-source-files). Tas liek "
-"rsync sūtītāja pusē izņemt pārsūtītos vienumus, kas nav mapes un ir "
+"Noņemt visas sinhronizētās avota datnes (--remove-source-files). Tas liek "
+"rsync sūtītāja pusē noņemt pārsūtītos vienumus, kas nav mapes un ir "
 "veiksmīgi dublēti saņēmēja pusē."
 
 #. i18n: ectx: label, entry (DeleteExtraneous), group (Synchronization)
@@ -1736,7 +1736,7 @@ msgstr "Bloka izmērs"
 #: smb4k.kcfg:614
 #, kde-format
 msgid "Set block/file checksum seed:"
-msgstr "Iestatīt bloka/datnes kontrolsummas sēklu:"
+msgstr "Iestatīt bloka/datnes kontrolsummas sākumvērtību:"
 
 #. i18n: ectx: whatsthis, entry (UseChecksumSeed), group (Synchronization)
 #: smb4k.kcfg:615
@@ -1747,10 +1747,11 @@ msgid ""
 "and file MD4 checksum calculation. By default the checksum seed is generated "
 "by the server and defaults to the current time."
 msgstr ""
-"Iestatīt bloka/datnes kontrolsummas sēklu (--checksum-seed=NUM). Iestatīt "
-"MD4 kontrolsummas sēklu uz šo veselo skaitli. Šī 4 baitu kontrolsummas sēkla "
-"tiek iekļauta katra bloka un datnes MD4 kontrolsummas aprēķinā. Pēc "
-"noklusējuma kontrolsummas sēklu ģenerē serveris, un tā ir pašreizējais laiks."
+"Iestatīt bloka/datnes kontrolsummas sākumvērtību (--checksum-seed=NUM). "
+"Iestatīt MD4 kontrolsummas sākumvērtību uz šo veselo skaitli. Šī 4 baitu "
+"kontrolsummas sākumvērtība tiek iekļauta katra bloka un datnes MD4 "
+"kontrolsummas aprēķinā. Pēc noklusējuma kontrolsummas sākumvērtību ģenerē "
+"serveris, un tā ir pašreizējais laiks."
 
 #. i18n: ectx: label, entry (ChecksumSeed), group (Synchronization)
 #: smb4k.kcfg:619
@@ -1943,7 +1944,7 @@ msgid ""
 "will try to automatically determine the charset by looking up the \"unix "
 "charset\" option in the smb.conf."
 msgstr ""
-"Šī ir klienta pusē (t. i., Jūsu pusē) izmantotā rakstzīmju kopa, ko lieto "
+"Šī ir klienta pusē (t. i., jūsu pusē) izmantotā rakstzīmju kopa, ko lieto "
 "kodu lapu pārveidošanai rakstzīmju kopās. Ja paturat noklusējuma "
 "iestatījumu, Smb4K mēģinās rakstzīmju kopu noteikt automātiski pēc smb.conf "
 "opcijas „unix charset“."
@@ -2314,7 +2315,7 @@ msgid ""
 "Unmount all shares that belong to you when the program exits. Shares that "
 "are owned by other users are ignored."
 msgstr ""
-"Programmai beidzot darbu, atmontēt visus Jums piederošos koplietojumus. Citu "
+"Programmai beidzot darbu, atmontēt visus jums piederošos koplietojumus. Citu "
 "lietotāju koplietojumi tiek ignorēti."
 
 #. i18n: ectx: label, entry (RemountShares), group (Mounting)
@@ -2333,7 +2334,7 @@ msgid ""
 "ignored. Please note that this setting does not affect the automatic "
 "remounting of shares when your computer woke up from a sleep state."
 msgstr ""
-"Atkārtoti piemontēt visus Jūsu koplietojumus, kas bija piemontēti, kad "
+"Atkārtoti piemontēt visus jūsu koplietojumus, kas bija piemontēti, kad "
 "izgājāt no programmas vai mainījāt profilu. Ja koplietojumu atkārtoti "
 "piemontēt neizdodas, Smb4K mēģinās vēlreiz nākamajā palaišanas reizē. Citu "
 "lietotāju piemontētie koplietojumi tiek ignorēti. Ņemiet vērā, ka šis "
@@ -2423,7 +2424,7 @@ msgid ""
 "also all other mounts using the SMBFS and CIFS file system that are present "
 "on the system."
 msgstr ""
-"Redzēsiet ne tikai Jūsu piemontētos un Jums piederošos koplietojumus, bet "
+"Redzēsiet ne tikai jūsu piemontētos un jums piederošos koplietojumus, bet "
 "arī visus citus sistēmā esošos piemontējumus ar SMBFS un CIFS datņu sistēmu."
 
 #. i18n: ectx: label, entry (CifsUnixExtensionsSupport), group (Mounting)
@@ -2499,7 +2500,7 @@ msgid ""
 "setting, Smb4K will try to automatically determine the charset by looking up "
 "the \"unix charset\" option in the smb.conf."
 msgstr ""
-"Šī ir klienta pusē (t. i., Jūsu pusē) izmantotā rakstzīmju kopa, ko lieto "
+"Šī ir klienta pusē (t. i., jūsu pusē) izmantotā rakstzīmju kopa, ko lieto "
 "vai nu lokālo ceļu nosaukumu pārveidošanai uz Unicode un no tā (CIFS, "
 "Linux), vai kodu lapu pārveidošanai rakstzīmju kopās (SMBFS, FreeBSD). Ja "
 "paturat noklusējuma iestatījumu, Smb4K mēģinās rakstzīmju kopu noteikt "
@@ -2548,7 +2549,7 @@ msgid ""
 "the server for files and directories and to always assign the owner to be "
 "the value of the transmitted UID."
 msgstr ""
-"Likt klientam (t. i., Jūsu pusei) ignorēt jebkuru servera norādīto datņu un "
+"Likt klientam (t. i., jūsu pusei) ignorēt jebkuru servera norādīto datņu un "
 "mapju lietotāja ID (UID) un vienmēr par īpašnieku piešķirt nosūtīto UID "
 "vērtību."
 
@@ -2566,7 +2567,7 @@ msgid ""
 "by the server for files and directories and to always assign the owner to be "
 "the value of the transmitted GID."
 msgstr ""
-"Likt klientam (t. i., Jūsu pusei) ignorēt jebkuru servera norādīto datņu un "
+"Likt klientam (t. i., jūsu pusei) ignorēt jebkuru servera norādīto datņu un "
 "mapju grupas ID (GID) un vienmēr par īpašnieku piešķirt nosūtīto GID vērtību."
 
 #. i18n: ectx: label, entry (PermissionChecks), group (Mounting)
@@ -2585,9 +2586,9 @@ msgid ""
 "access the files and directories. This setting does not affect the normal "
 "ACL check."
 msgstr ""
-"Klienta puse (t. i., Jūsu puse) pārbaudīs, vai Jums ir pareizais UID/GID, "
+"Klienta puse (t. i., jūsu puse) pārbaudīs, vai jums ir pareizais UID/GID, "
 "lai darbotos ar datni vai mapi. Šo iespēju varat izslēgt, ja serveris(-i) "
-"atbalsta CIFS Unix paplašinājumus un Jums nav atļauts piekļūt datnēm un "
+"atbalsta CIFS Unix paplašinājumus un jums nav atļauts piekļūt datnēm un "
 "mapēm. Šis iestatījums neietekmē parasto ACL pārbaudi."
 
 #. i18n: ectx: label, entry (ClientControlsIDs), group (Mounting)
@@ -2607,7 +2608,7 @@ msgid ""
 "recommended that you read the manual page of mount.cifs before you change "
 "this setting."
 msgstr ""
-"Ja serveris atbalsta CIFS Unix paplašinājumus, klienta puse (t. i., Jūsu "
+"Ja serveris atbalsta CIFS Unix paplašinājumus, klienta puse (t. i., jūsu "
 "puse) mēģina jaunizveidotām datnēm, mapēm un ierīcēm iestatīt pašreizējā "
 "procesa efektīvo UID un GID. Ja šī iespēja ir izslēgta, serveris iestatīs "
 "koplietojuma noklusējuma UID un GID. Pirms maināt šo iestatījumu, ieteicams "
@@ -3113,14 +3114,15 @@ msgstr "Radās Zeroconf pakalpojuma kļūda: %1"
 msgid ""
 "An error occurred while reading the login credentials from the secure "
 "storage: <tt>%1</tt>"
-msgstr "Lasot pieteikšanās datus no drošās krātuves, radās kļūda: <tt>%1</tt>"
+msgstr ""
+"Lasot pierakstīšanās datus no drošās krātuves, radās kļūda: <tt>%1</tt>"
 
 #: smb4knotification.cpp:747
 #, kde-format
 msgid ""
 "An error occurred while reading the login credentials from the secure "
 "storage: %1"
-msgstr "Lasot pieteikšanās datus no drošās krātuves, radās kļūda: %1"
+msgstr "Lasot pierakstīšanās datus no drošās krātuves, radās kļūda: %1"
 
 #: smb4kshare.cpp:193
 #, kde-format
