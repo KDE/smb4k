@@ -517,7 +517,7 @@ SPDX-License-Identifier: CC0-1.0
       <li xml:lang="it">Nome utente predefinito</li>
       <li xml:lang="ka">ნაგულისხმევი მომხმარებელი</li>
       <li xml:lang="ko">기본 로그인</li>
-      <li xml:lang="lv">Noklusējuma pieteikšanās</li>
+      <li xml:lang="lv">Noklusējuma pierakstīšanās</li>
       <li xml:lang="nds">Standardanmellen</li>
       <li xml:lang="nl">Standaard aanmelden</li>
       <li xml:lang="pl">Domyślny użytkownik</li>
@@ -738,7 +738,7 @@ SPDX-License-Identifier: CC0-1.0
       <li xml:lang="it">Supporto a molte soluzioni di salvataggio sicuro delle credenziali di accesso con QtKeychain</li>
       <li xml:lang="ka">რამდენიმე დაცული საცავის გადაწყვეტილების მხარდაჭერა ავტორიზაციის დეტალებისთვის QtKeychain-ით</li>
       <li xml:lang="ko">QtKeychain을 사용한 로그인 자격 증명의 안전한 저장 지원</li>
-      <li xml:lang="lv">Vairāku drošo krātuvju atbalsts pieteikšanās datiem ar QtKeychain</li>
+      <li xml:lang="lv">Vairāku drošo krātuvju atbalsts pierakstīšanās datiem ar QtKeychain</li>
       <li xml:lang="nl">Ondersteuning van verschillende veilige oplossingen voor opslag voor de aanmeldgegevens via QtKeychain</li>
       <li xml:lang="pl">Obsługa kilku bezpiecznych rozwiązań przechowywania dla danych dostępowych poprzez QtKeychain</li>
       <li xml:lang="pt-BR">Suporta diversas soluções de armazenamento seguro para credenciais de login via QtKeychain</li>
