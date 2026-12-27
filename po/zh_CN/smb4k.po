@@ -1272,6 +1272,3 @@ msgstr "总共 %2，剩余 %1 (已用 %3)"
 #, kde-format
 msgid "Size:"
 msgstr "大小："
-
-#~ msgid "Master Browser:"
-#~ msgstr "主浏览器："
