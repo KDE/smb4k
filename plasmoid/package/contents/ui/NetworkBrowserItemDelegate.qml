@@ -1,5 +1,5 @@
 /*
-    SPDX-FileCopyrightText: 2017-2024 Alexander Reinholdt <alexander.reinholdt@kdemail.net>
+    SPDX-FileCopyrightText: 2017-2026 Alexander Reinholdt <alexander.reinholdt@kdemail.net>
 
     SPDX-License-Identifier: GPL-2.0-or-later
 */
@@ -68,7 +68,6 @@ RowLayout {
 
         elide: Text.ElideRight
         text: object.name+(object.comment.length != 0 ? "<br><font size=\"-1\">"+object.comment+"</font>" : "")
-        color: (object.type == NetworkObject.Host && object.isMasterBrowser) ? "darkblue" : Kirigami.Theme.textColor
       }
     }
   }

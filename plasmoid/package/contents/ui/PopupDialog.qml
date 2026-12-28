@@ -17,7 +17,7 @@ FocusScope {
   
   ColumnLayout {
     anchors.fill: parent
-    
+
     PlasmaComponents.TabBar {
       id: tabBar
 

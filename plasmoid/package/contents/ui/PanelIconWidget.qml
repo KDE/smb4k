@@ -21,7 +21,6 @@ MouseArea {
     id: panelIcon
     anchors.fill: parent
     source: "smb4k"
-    // colorGroup: PlasmaCore.ColorScope.colorGroup
     
     //
     // Busy indicator

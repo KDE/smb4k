@@ -20,16 +20,12 @@ PlasmoidItem {
   switchHeight: Kirigami.Units.gridUnit * 10
   activationTogglesExpanded: true
   
-  //
   // Smb4K interface
-  //
   Interface {
     id: iface
   }
 
-  //
   // Plasmoid representations
-  //
   compactRepresentation: PanelIconWidget {} // FIXME: Look at plasma-nm how this can be done
   fullRepresentation: PopupDialog {
     id: main
@@ -40,9 +36,7 @@ PlasmoidItem {
   }
   preferredRepresentation: fullRepresentation
   
-  //
   // Start interface
-  //
   Component.onCompleted: {
     iface.startClient();
     iface.startMounter();
