@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: smb4k\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-11 01:05+0000\n"
+"POT-Creation-Date: 2026-12-25 01:03+0000\n"
 "PO-Revision-Date: 2024-12-25 19:35+0530\n"
 "Last-Translator: kali <shreekantkalwar@gmail.com>\n"
 "Language-Team: Sanskrit <kde-i18n-doc@kde.org>\n"
@@ -325,7 +325,7 @@ msgstr "पूर्वनिर्धारित प्रवेशः"
 
 #: smb4k/smb4kconfigpageauthentication.cpp:37
 #: smb4k/smb4kconfigpagebookmarks.cpp:75 smb4k/smb4khomesuserdialog.cpp:63
-#: smb4k/smb4ktooltip.cpp:230
+#: smb4k/smb4ktooltip.cpp:219
 #, kde-format
 msgid "Username:"
 msgstr "उपयोक्तृनाम :"
@@ -338,7 +338,7 @@ msgstr "समाभाष्:"
 #: smb4k/smb4kconfigpagebookmarks.cpp:84
 #: smb4k/smb4kcustomsettingseditorwidget.cpp:82
 #: smb4k/smb4kcustomsettingseditorwidget.cpp:300 smb4k/smb4kmountdialog.cpp:94
-#: smb4k/smb4ktooltip.cpp:167
+#: smb4k/smb4ktooltip.cpp:156
 #, kde-format
 msgid "Workgroup:"
 msgstr "कार्यसमूहः :"
@@ -346,7 +346,7 @@ msgstr "कार्यसमूहः :"
 #: smb4k/smb4kconfigpagebookmarks.cpp:92
 #: smb4k/smb4kcustomsettingseditorwidget.cpp:74
 #: smb4k/smb4kcustomsettingseditorwidget.cpp:292 smb4k/smb4kmountdialog.cpp:87
-#: smb4k/smb4ktooltip.cpp:164 smb4k/smb4ktooltip.cpp:193
+#: smb4k/smb4ktooltip.cpp:153 smb4k/smb4ktooltip.cpp:182
 #, kde-format
 msgid "IP Address:"
 msgstr "IP पता: 1.1."
@@ -375,7 +375,7 @@ msgstr "अपाकरोति"
 msgid "Clear List"
 msgstr "स्पष्ट सूची"
 
-#: smb4k/smb4kconfigpagebookmarks.cpp:455
+#: smb4k/smb4kconfigpagebookmarks.cpp:454
 #, kde-format
 msgid "New Category"
 msgstr "नवीन श्रेणी"
@@ -853,8 +853,8 @@ msgid ""
 "share."
 msgstr "भागं माउण्ट् कर्तुं स्थानं वैकल्पिकरूपेण च IP-सङ्केतं कार्यसमूहं च प्रविशन्तु ।"
 
-#: smb4k/smb4kmountdialog.cpp:79 smb4k/smb4ktooltip.cpp:196
-#: smb4k/smb4ktooltip.cpp:224
+#: smb4k/smb4kmountdialog.cpp:79 smb4k/smb4ktooltip.cpp:185
+#: smb4k/smb4ktooltip.cpp:213
 #, kde-format
 msgid "Location:"
 msgstr "स्थानीय:"
@@ -886,8 +886,8 @@ msgid "Comment"
 msgstr "टिप्पणी"
 
 #: smb4k/smb4knetworkbrowserdockwidget.cpp:101
-#: smb4k/smb4knetworkbrowserdockwidget.cpp:383
-#: smb4k/smb4knetworkbrowserdockwidget.cpp:446
+#: smb4k/smb4knetworkbrowserdockwidget.cpp:390
+#: smb4k/smb4knetworkbrowserdockwidget.cpp:456
 #, kde-format
 msgid "Scan Netwo&rk"
 msgstr "स्कैन जाल&rk"
@@ -972,23 +972,23 @@ msgid "&Unmount"
 msgstr "&अनमाउंट"
 
 #: smb4k/smb4knetworkbrowserdockwidget.cpp:221
-#: smb4k/smb4knetworkbrowserdockwidget.cpp:949
+#: smb4k/smb4knetworkbrowserdockwidget.cpp:969
 #, kde-format
 msgid "Ctrl+M"
 msgstr "Ctrl+M"
 
-#: smb4k/smb4knetworkbrowserdockwidget.cpp:397
-#: smb4k/smb4knetworkbrowserdockwidget.cpp:408
+#: smb4k/smb4knetworkbrowserdockwidget.cpp:407
+#: smb4k/smb4knetworkbrowserdockwidget.cpp:419
 #, kde-format
 msgid "Scan Compute&r"
 msgstr "स्कैन कम्प्यूट&r"
 
-#: smb4k/smb4knetworkbrowserdockwidget.cpp:433
+#: smb4k/smb4knetworkbrowserdockwidget.cpp:444
 #, kde-format
 msgid "Scan Wo&rkgroup"
 msgstr "स्कैन कार्य&rkसमूह"
 
-#: smb4k/smb4knetworkbrowserdockwidget.cpp:951
+#: smb4k/smb4knetworkbrowserdockwidget.cpp:971
 #: smb4k/smb4ksharesviewdockwidget.cpp:177
 #, kde-format
 msgid "Ctrl+U"
@@ -1220,76 +1220,74 @@ msgstr "DNS-SD ब्राउजिंग डोमेन"
 msgid "Workgroup"
 msgstr "कार्यसमूह"
 
-#: smb4k/smb4ktooltip.cpp:144
-#, kde-format
-msgid "Master Browser:"
-msgstr "मास्टर ब्राउजर् :"
-
-#: smb4k/smb4ktooltip.cpp:158
+#: smb4k/smb4ktooltip.cpp:147
 #, kde-format
 msgid "Host"
 msgstr "निमन्त्रकः"
 
-#: smb4k/smb4ktooltip.cpp:161 smb4k/smb4ktooltip.cpp:177
+#: smb4k/smb4ktooltip.cpp:150 smb4k/smb4ktooltip.cpp:166
 #, kde-format
 msgid "Comment:"
 msgstr "टिप्पणी:"
 
-#: smb4k/smb4ktooltip.cpp:174
+#: smb4k/smb4ktooltip.cpp:163
 #, kde-format
 msgid "Share (%1)"
 msgstr "भाग (%1)"
 
-#: smb4k/smb4ktooltip.cpp:181
+#: smb4k/smb4ktooltip.cpp:170
 #, kde-format
 msgid "Mounted:"
 msgstr "माउण्टेड् :"
 
-#: smb4k/smb4ktooltip.cpp:184
+#: smb4k/smb4ktooltip.cpp:173
 #, kde-format
 msgid "yes"
 msgstr "आम्‌"
 
-#: smb4k/smb4ktooltip.cpp:184
+#: smb4k/smb4ktooltip.cpp:173
 #, kde-format
 msgid "no"
 msgstr "नहि"
 
-#: smb4k/smb4ktooltip.cpp:190
+#: smb4k/smb4ktooltip.cpp:179
 #, kde-format
 msgid "Host:"
 msgstr "निमन्त्रकः:"
 
-#: smb4k/smb4ktooltip.cpp:227
+#: smb4k/smb4ktooltip.cpp:216
 #, kde-format
 msgid "Mountpoint:"
 msgstr "पर्वतबिन्दुः :"
 
-#: smb4k/smb4ktooltip.cpp:229 smb4k/smb4ktooltip.cpp:232
-#: smb4k/smb4ktooltip.cpp:233 smb4k/smb4ktooltip.cpp:246
+#: smb4k/smb4ktooltip.cpp:218 smb4k/smb4ktooltip.cpp:221
+#: smb4k/smb4ktooltip.cpp:222 smb4k/smb4ktooltip.cpp:235
 #, kde-format
 msgid "unknown"
 msgstr "अज्ञात"
 
-#: smb4k/smb4ktooltip.cpp:236
+#: smb4k/smb4ktooltip.cpp:225
 #, kde-format
 msgid "Owner:"
 msgstr "स्वामी:"
 
-#: smb4k/smb4ktooltip.cpp:239
+#: smb4k/smb4ktooltip.cpp:228
 #, kde-format
 msgid "File system:"
 msgstr "सञ्चिकातन्त्रम् :"
 
-#: smb4k/smb4ktooltip.cpp:244
+#: smb4k/smb4ktooltip.cpp:233
 #, kde-format
 msgid "%1 free of %2 (%3 used)"
 msgstr "%1 %2 मुक्तं (%3 प्रयुक्तम्)"
 
-#: smb4k/smb4ktooltip.cpp:250
+#: smb4k/smb4ktooltip.cpp:239
 #, kde-format
 msgid "Size:"
 msgstr "आकृति:"
+
+#~ msgid "Master Browser:"
+#~ msgstr "मास्टर ब्राउजर् :"
 
 #~ msgctxt "Bookmark a share in the mount dialog."
 #~ msgid "Bookmark >>"

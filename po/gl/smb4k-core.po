@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-11 01:05+0000\n"
+"POT-Creation-Date: 2026-12-25 01:03+0000\n"
 "PO-Revision-Date: 2025-06-22 15:55+0200\n"
 "Last-Translator: Adrián Chaves (Gallaecio) <adrian@chaves.gal>\n"
 "Language-Team: Proxecto Trasno (proxecto@trasno.gal)\n"
@@ -3244,24 +3244,24 @@ msgstr "Impresora"
 msgid "IPC"
 msgstr "IPC"
 
-#: smb4ksynchronizer_p.cpp:396
+#: smb4ksynchronizer_p.cpp:378
 #, fuzzy, kde-format
 #| msgid "Synchronizing"
 msgctxt "Synchronization is running"
 msgid "Synchronizing"
 msgstr "Sincronizando"
 
-#: smb4ksynchronizer_p.cpp:397 smb4ksynchronizer_p.cpp:479
+#: smb4ksynchronizer_p.cpp:379 smb4ksynchronizer_p.cpp:461
 #, kde-format
 msgid "Source"
 msgstr "Orixe"
 
-#: smb4ksynchronizer_p.cpp:398 smb4ksynchronizer_p.cpp:479
+#: smb4ksynchronizer_p.cpp:380 smb4ksynchronizer_p.cpp:461
 #, kde-format
 msgid "Destination"
 msgstr "Destino"
 
-#: smb4ksynchronizer_p.cpp:479
+#: smb4ksynchronizer_p.cpp:461
 #, kde-format
 msgid "Synchronizing"
 msgstr "Sincronizando"

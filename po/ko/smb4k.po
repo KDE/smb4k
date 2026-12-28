@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: smb4k\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-11 01:05+0000\n"
+"POT-Creation-Date: 2026-12-25 01:03+0000\n"
 "PO-Revision-Date: 2026-11-21 21:52+0100\n"
 "Last-Translator: Shinjo Park <kde@peremen.name>\n"
 "Language-Team: Korean <kde-kr@kde.org>\n"
@@ -318,7 +318,7 @@ msgstr "기본 로그인"
 
 #: smb4k/smb4kconfigpageauthentication.cpp:37
 #: smb4k/smb4kconfigpagebookmarks.cpp:75 smb4k/smb4khomesuserdialog.cpp:63
-#: smb4k/smb4ktooltip.cpp:230
+#: smb4k/smb4ktooltip.cpp:219
 #, kde-format
 msgid "Username:"
 msgstr "사용자 이름:"
@@ -331,7 +331,7 @@ msgstr "암호:"
 #: smb4k/smb4kconfigpagebookmarks.cpp:84
 #: smb4k/smb4kcustomsettingseditorwidget.cpp:82
 #: smb4k/smb4kcustomsettingseditorwidget.cpp:300 smb4k/smb4kmountdialog.cpp:94
-#: smb4k/smb4ktooltip.cpp:167
+#: smb4k/smb4ktooltip.cpp:156
 #, kde-format
 msgid "Workgroup:"
 msgstr "작업 그룹:"
@@ -339,7 +339,7 @@ msgstr "작업 그룹:"
 #: smb4k/smb4kconfigpagebookmarks.cpp:92
 #: smb4k/smb4kcustomsettingseditorwidget.cpp:74
 #: smb4k/smb4kcustomsettingseditorwidget.cpp:292 smb4k/smb4kmountdialog.cpp:87
-#: smb4k/smb4ktooltip.cpp:164 smb4k/smb4ktooltip.cpp:193
+#: smb4k/smb4ktooltip.cpp:153 smb4k/smb4ktooltip.cpp:182
 #, kde-format
 msgid "IP Address:"
 msgstr "IP 주소:"
@@ -368,7 +368,7 @@ msgstr "삭제"
 msgid "Clear List"
 msgstr "목록 비우기"
 
-#: smb4k/smb4kconfigpagebookmarks.cpp:455
+#: smb4k/smb4kconfigpagebookmarks.cpp:454
 #, kde-format
 msgid "New Category"
 msgstr "새 분류"
@@ -847,8 +847,8 @@ msgstr ""
 "공유를 마운트하려면 공유의 위치와 IP 주소, 작업 그룹(선택 사항)을 입력하십시"
 "오."
 
-#: smb4k/smb4kmountdialog.cpp:79 smb4k/smb4ktooltip.cpp:196
-#: smb4k/smb4ktooltip.cpp:224
+#: smb4k/smb4kmountdialog.cpp:79 smb4k/smb4ktooltip.cpp:185
+#: smb4k/smb4ktooltip.cpp:213
 #, kde-format
 msgid "Location:"
 msgstr "위치:"
@@ -879,8 +879,8 @@ msgid "Comment"
 msgstr "설명"
 
 #: smb4k/smb4knetworkbrowserdockwidget.cpp:101
-#: smb4k/smb4knetworkbrowserdockwidget.cpp:383
-#: smb4k/smb4knetworkbrowserdockwidget.cpp:446
+#: smb4k/smb4knetworkbrowserdockwidget.cpp:390
+#: smb4k/smb4knetworkbrowserdockwidget.cpp:456
 #, kde-format
 msgid "Scan Netwo&rk"
 msgstr "네트워크 검색(&K)"
@@ -965,23 +965,23 @@ msgid "&Unmount"
 msgstr "마운트 해제(&U)"
 
 #: smb4k/smb4knetworkbrowserdockwidget.cpp:221
-#: smb4k/smb4knetworkbrowserdockwidget.cpp:949
+#: smb4k/smb4knetworkbrowserdockwidget.cpp:969
 #, kde-format
 msgid "Ctrl+M"
 msgstr "Ctrl+M"
 
-#: smb4k/smb4knetworkbrowserdockwidget.cpp:397
-#: smb4k/smb4knetworkbrowserdockwidget.cpp:408
+#: smb4k/smb4knetworkbrowserdockwidget.cpp:407
+#: smb4k/smb4knetworkbrowserdockwidget.cpp:419
 #, kde-format
 msgid "Scan Compute&r"
 msgstr "컴퓨터 검색(&R)"
 
-#: smb4k/smb4knetworkbrowserdockwidget.cpp:433
+#: smb4k/smb4knetworkbrowserdockwidget.cpp:444
 #, kde-format
 msgid "Scan Wo&rkgroup"
 msgstr "작업 그룹 검색(&R)"
 
-#: smb4k/smb4knetworkbrowserdockwidget.cpp:951
+#: smb4k/smb4knetworkbrowserdockwidget.cpp:971
 #: smb4k/smb4ksharesviewdockwidget.cpp:177
 #, kde-format
 msgid "Ctrl+U"
@@ -1213,76 +1213,74 @@ msgstr "DNS-SD 탐색 도메인"
 msgid "Workgroup"
 msgstr "작업 그룹"
 
-#: smb4k/smb4ktooltip.cpp:144
-#, kde-format
-msgid "Master Browser:"
-msgstr "마스터 브라우저:"
-
-#: smb4k/smb4ktooltip.cpp:158
+#: smb4k/smb4ktooltip.cpp:147
 #, kde-format
 msgid "Host"
 msgstr "호스트"
 
-#: smb4k/smb4ktooltip.cpp:161 smb4k/smb4ktooltip.cpp:177
+#: smb4k/smb4ktooltip.cpp:150 smb4k/smb4ktooltip.cpp:166
 #, kde-format
 msgid "Comment:"
 msgstr "설명:"
 
-#: smb4k/smb4ktooltip.cpp:174
+#: smb4k/smb4ktooltip.cpp:163
 #, kde-format
 msgid "Share (%1)"
 msgstr "공유(%1)"
 
-#: smb4k/smb4ktooltip.cpp:181
+#: smb4k/smb4ktooltip.cpp:170
 #, kde-format
 msgid "Mounted:"
 msgstr "마운트됨:"
 
-#: smb4k/smb4ktooltip.cpp:184
+#: smb4k/smb4ktooltip.cpp:173
 #, kde-format
 msgid "yes"
 msgstr "예"
 
-#: smb4k/smb4ktooltip.cpp:184
+#: smb4k/smb4ktooltip.cpp:173
 #, kde-format
 msgid "no"
 msgstr "아니요"
 
-#: smb4k/smb4ktooltip.cpp:190
+#: smb4k/smb4ktooltip.cpp:179
 #, kde-format
 msgid "Host:"
 msgstr "호스트:"
 
-#: smb4k/smb4ktooltip.cpp:227
+#: smb4k/smb4ktooltip.cpp:216
 #, kde-format
 msgid "Mountpoint:"
 msgstr "마운트 지점:"
 
-#: smb4k/smb4ktooltip.cpp:229 smb4k/smb4ktooltip.cpp:232
-#: smb4k/smb4ktooltip.cpp:233 smb4k/smb4ktooltip.cpp:246
+#: smb4k/smb4ktooltip.cpp:218 smb4k/smb4ktooltip.cpp:221
+#: smb4k/smb4ktooltip.cpp:222 smb4k/smb4ktooltip.cpp:235
 #, kde-format
 msgid "unknown"
 msgstr "알 수 없음"
 
-#: smb4k/smb4ktooltip.cpp:236
+#: smb4k/smb4ktooltip.cpp:225
 #, kde-format
 msgid "Owner:"
 msgstr "소유자:"
 
-#: smb4k/smb4ktooltip.cpp:239
+#: smb4k/smb4ktooltip.cpp:228
 #, kde-format
 msgid "File system:"
 msgstr "파일 시스템:"
 
-#: smb4k/smb4ktooltip.cpp:244
+#: smb4k/smb4ktooltip.cpp:233
 #, kde-format
 msgid "%1 free of %2 (%3 used)"
 msgstr "%2 중 %1 남음(%3% 사용함)"
 
-#: smb4k/smb4ktooltip.cpp:250
+#: smb4k/smb4ktooltip.cpp:239
 #, kde-format
 msgid "Size:"
 msgstr "크기:"
+
+#~ msgid "Master Browser:"
+#~ msgstr "마스터 브라우저:"
 
 #~ msgid ""
 #~ "Mount the share pointed to by <url>. Make sure, you previously set the "

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: smb4k\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-11 01:05+0000\n"
+"POT-Creation-Date: 2026-12-25 01:03+0000\n"
 "PO-Revision-Date: 2010-09-24 13:02+0530\n"
 "Last-Translator: Rajesh Ranjan <rajesh672@gmail.com>\n"
 "Language-Team: Maithili <bhashaghar@googlegroups.com>\n"
@@ -2806,26 +2806,26 @@ msgstr "मुद्रक"
 msgid "IPC"
 msgstr ""
 
-#: smb4ksynchronizer_p.cpp:396
+#: smb4ksynchronizer_p.cpp:378
 #, fuzzy, kde-format
 #| msgid "Synchronize"
 msgctxt "Synchronization is running"
 msgid "Synchronizing"
 msgstr "तुल्यकालित करू"
 
-#: smb4ksynchronizer_p.cpp:397 smb4ksynchronizer_p.cpp:479
+#: smb4ksynchronizer_p.cpp:379 smb4ksynchronizer_p.cpp:461
 #, fuzzy, kde-format
 #| msgid "Source:"
 msgid "Source"
 msgstr "श्रोत:"
 
-#: smb4ksynchronizer_p.cpp:398 smb4ksynchronizer_p.cpp:479
+#: smb4ksynchronizer_p.cpp:380 smb4ksynchronizer_p.cpp:461
 #, fuzzy, kde-format
 #| msgid "Destination:"
 msgid "Destination"
 msgstr "गंतव्य:"
 
-#: smb4ksynchronizer_p.cpp:479
+#: smb4ksynchronizer_p.cpp:461
 #, fuzzy, kde-format
 #| msgid "Synchronize"
 msgid "Synchronizing"
