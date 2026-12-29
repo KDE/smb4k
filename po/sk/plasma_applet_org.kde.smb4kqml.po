@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: plasma_applet_smb4k-qml\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2025-11-17 11:52+0000\n"
+"POT-Creation-Date: 2026-12-28 18:22+0000\n"
 "PO-Revision-Date: 2019-09-01 19:33+0200\n"
 "Last-Translator: Roman Paholík <wizzardsk@gmail.com>\n"
 "Language-Team: Slovak <kde-sk@linux.sk>\n"
@@ -37,16 +37,16 @@ msgstr "Dialóg nastavenia"
 msgid "Network Neighborhood"
 msgstr "Moje blízke okolie"
 
-#: package/contents/ui/NetworkBrowserItemDelegate.qml:93
+#: package/contents/ui/NetworkBrowserItemDelegate.qml:92
 #: package/contents/ui/SharesViewItemDelegate.qml:77
 msgid "Bookmark"
 msgstr "Záložka"
 
-#: package/contents/ui/NetworkBrowserItemDelegate.qml:123
+#: package/contents/ui/NetworkBrowserItemDelegate.qml:122
 msgid "Preview"
 msgstr "Náhľad"
 
-#: package/contents/ui/NetworkBrowserItemDelegate.qml:153
+#: package/contents/ui/NetworkBrowserItemDelegate.qml:152
 msgid "Configure"
 msgstr "Nastaviť pravidlo"
 

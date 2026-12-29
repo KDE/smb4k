@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: smb4k\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2025-11-17 11:52+0000\n"
+"POT-Creation-Date: 2026-12-28 18:22+0000\n"
 "PO-Revision-Date: 2024-02-29 03:23+0100\n"
 "Last-Translator: Temuri Doghonadze <temuri.doghonadze@gmail.com>\n"
 "Language-Team: Georgian <kde-i18n-doc@kde.org>\n"
@@ -39,16 +39,16 @@ msgstr "მორგების ფანჯარა"
 msgid "Network Neighborhood"
 msgstr "ქსელური მეზობლები"
 
-#: package/contents/ui/NetworkBrowserItemDelegate.qml:93
+#: package/contents/ui/NetworkBrowserItemDelegate.qml:92
 #: package/contents/ui/SharesViewItemDelegate.qml:77
 msgid "Bookmark"
 msgstr "სანიშნი"
 
-#: package/contents/ui/NetworkBrowserItemDelegate.qml:123
+#: package/contents/ui/NetworkBrowserItemDelegate.qml:122
 msgid "Preview"
 msgstr "მინიატურა"
 
-#: package/contents/ui/NetworkBrowserItemDelegate.qml:153
+#: package/contents/ui/NetworkBrowserItemDelegate.qml:152
 msgid "Configure"
 msgstr "მორგება"
 

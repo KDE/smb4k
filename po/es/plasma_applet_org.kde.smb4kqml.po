@@ -10,7 +10,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: plasma_applet_org.kde.smb4kqml\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2025-11-17 11:52+0000\n"
+"POT-Creation-Date: 2026-12-28 18:22+0000\n"
 "PO-Revision-Date: 2025-06-09 02:27+0100\n"
 "Last-Translator: Víctor Rodrigo Córdoba <vrcordoba@gmail.com>\n"
 "Language-Team: Spanish <kde-l10n-es@kde.org>\n"
@@ -42,16 +42,16 @@ msgstr "Diálogo de configuración"
 msgid "Network Neighborhood"
 msgstr "Entorno de red"
 
-#: package/contents/ui/NetworkBrowserItemDelegate.qml:93
+#: package/contents/ui/NetworkBrowserItemDelegate.qml:92
 #: package/contents/ui/SharesViewItemDelegate.qml:77
 msgid "Bookmark"
 msgstr "Marcador"
 
-#: package/contents/ui/NetworkBrowserItemDelegate.qml:123
+#: package/contents/ui/NetworkBrowserItemDelegate.qml:122
 msgid "Preview"
 msgstr "Vista previa"
 
-#: package/contents/ui/NetworkBrowserItemDelegate.qml:153
+#: package/contents/ui/NetworkBrowserItemDelegate.qml:152
 msgid "Configure"
 msgstr "Configurar"
 

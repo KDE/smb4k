@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version:plasma_applet_org.kde.smb4kqml \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2025-11-17 11:52+0000\n"
+"POT-Creation-Date: 2026-12-28 18:22+0000\n"
 "PO-Revision-Date: 2024-11-16 01:27-0300\n"
 "Last-Translator: Geraldo Simiao <geraldosimiao@fedoraproject.org>\n"
 "Language-Team: Brazilian Portuguese <kde-i18n-pt_BR@kde.org>\n"
@@ -41,16 +41,16 @@ msgstr "Diálogo de configuração"
 msgid "Network Neighborhood"
 msgstr "Vizinhança na rede"
 
-#: package/contents/ui/NetworkBrowserItemDelegate.qml:93
+#: package/contents/ui/NetworkBrowserItemDelegate.qml:92
 #: package/contents/ui/SharesViewItemDelegate.qml:77
 msgid "Bookmark"
 msgstr "Favoritos"
 
-#: package/contents/ui/NetworkBrowserItemDelegate.qml:123
+#: package/contents/ui/NetworkBrowserItemDelegate.qml:122
 msgid "Preview"
 msgstr "Visualização"
 
-#: package/contents/ui/NetworkBrowserItemDelegate.qml:153
+#: package/contents/ui/NetworkBrowserItemDelegate.qml:152
 msgid "Configure"
 msgstr "Configurar"
 

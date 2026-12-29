@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2025-11-17 11:52+0000\n"
+"POT-Creation-Date: 2026-12-28 18:22+0000\n"
 "PO-Revision-Date: 2024-02-25 08:50+0100\n"
 "Last-Translator: Paolo Zamponi <feus73@gmail.com>\n"
 "Language-Team: Italian <kde-i18n-it@kde.org>\n"
@@ -38,16 +38,16 @@ msgstr "Finestra di configurazione"
 msgid "Network Neighborhood"
 msgstr "Risorse di rete"
 
-#: package/contents/ui/NetworkBrowserItemDelegate.qml:93
+#: package/contents/ui/NetworkBrowserItemDelegate.qml:92
 #: package/contents/ui/SharesViewItemDelegate.qml:77
 msgid "Bookmark"
 msgstr "Segnalibro"
 
-#: package/contents/ui/NetworkBrowserItemDelegate.qml:123
+#: package/contents/ui/NetworkBrowserItemDelegate.qml:122
 msgid "Preview"
 msgstr "Anteprima"
 
-#: package/contents/ui/NetworkBrowserItemDelegate.qml:153
+#: package/contents/ui/NetworkBrowserItemDelegate.qml:152
 msgid "Configure"
 msgstr "Configura"
 
