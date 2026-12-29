@@ -294,11 +294,9 @@ void Smb4KNetworkBrowserDockWidget::saveSettings()
     configGroup.writeEntry("ColumnPositionType", m_networkBrowser->header()->visualIndex(Smb4KNetworkBrowser::Type));
     configGroup.writeEntry("ColumnPositionIP", m_networkBrowser->header()->visualIndex(Smb4KNetworkBrowser::IP));
     configGroup.writeEntry("ColumnPositionComment", m_networkBrowser->header()->visualIndex(Smb4KNetworkBrowser::Comment));
-    configGroup.syncNow();
 
     KConfigGroup completionGroup(Smb4KSettings::self()->config(), QStringLiteral("CompletionItems"));
     completionGroup.writeEntry("SearchItemCompletion", m_searchToolBar->completionItems());
-    completionGroup.syncNow();
 }
 
 KActionCollection *Smb4KNetworkBrowserDockWidget::actionCollection()
