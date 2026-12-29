@@ -69,17 +69,12 @@ int main(int argc, char **argv)
     // Program icon
     app.setWindowIcon(QIcon::fromTheme(QStringLiteral("smb4k")));
 
+    // Unique application
+    const KDBusService service(KDBusService::Unique);
+
     // Launch the main window
     Smb4KMainWindow *mainWindow = new Smb4KMainWindow();
     mainWindow->setVisible(!Smb4KSettings::startMainWindowDocked());
-
-    // FIXME: Move this to the main window?
-    // Start scanning the network neighborhood and remounting shares.
-    Smb4KClient::self()->start();
-    Smb4KMounter::self()->start();
-
-    // Unique application
-    const KDBusService service(KDBusService::Unique);
 
     QObject::connect(&service, &KDBusService::activateRequested, mainWindow, [mainWindow](const QStringList & /*args*/, const QString & /*workingDir*/) {
         if (mainWindow->isVisible()) {
@@ -89,6 +84,10 @@ int main(int argc, char **argv)
             mainWindow->setVisible(true);
         }
     });
+
+    // Start scanning the network neighborhood and remounting shares.
+    Smb4KClient::self()->start();
+    Smb4KMounter::self()->start();
 
     // Use a crash handler
     KCrash::setDrKonqiEnabled(true);
