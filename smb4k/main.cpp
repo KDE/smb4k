@@ -207,12 +207,12 @@ int main(int argc, char **argv)
     if (fullApp->isSessionRestored() && KMainWindow::canBeRestored(1)) {
         kRestoreMainWindows<Smb4KMainWindow>();
     } else {
+        // Unique application
+        const KDBusService service(KDBusService::Unique);
+
         Smb4KMainWindow *mainWindow = new Smb4KMainWindow();
         mainWindow->setObjectName("MainWindow#");
         mainWindow->setVisible(!Smb4KSettings::startMainWindowDocked());
-
-        // Unique application
-        const KDBusService service(KDBusService::Unique);
 
         QObject::connect(&service, &KDBusService::activateRequested, mainWindow, [mainWindow](const QStringList & /*args*/, const QString & /*workingDir*/) {
             if (mainWindow->isVisible()) {
