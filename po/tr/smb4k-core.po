@@ -12,7 +12,7 @@ msgstr ""
 "Project-Id-Version: extragear-network-kde4\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-25 01:03+0000\n"
-"PO-Revision-Date: 2026-12-07 17:31+0300\n"
+"PO-Revision-Date: 2026-12-29 22:51+0300\n"
 "Last-Translator: Emir SARI <emir_sari@icloud.com>\n"
 "Language-Team: Turkish <kde-l10n-tr@kde.org>\n"
 "Language: tr\n"
@@ -20,7 +20,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
-"X-Generator: Lokalize 26.08.2\n"
+"X-Generator: Lokalize 26.12.0\n"
 
 #, kde-format
 msgctxt "default profile name for use at home"
@@ -42,7 +42,7 @@ msgstr "Sekme yönelimi:"
 #: smb4k.kcfg:18
 #, kde-format
 msgid "Set the tab orientation for the tabified dock widgets."
-msgstr "Sekmelendirilmiş yerleşimli gereçler için sekme yönelimini ayarla."
+msgstr "Sekmeli rıhtım araç takımları için sekme yönelimini ayarlayın."
 
 #. i18n: ectx: label, entry (MainWindowTabOrientation), group (UserInterface)
 #: smb4k.kcfg:21
@@ -155,7 +155,7 @@ msgstr "Sunucunun IP adresi ağ tarayıcısında ayrı bir sütunda görüntüle
 #: smb4k.kcfg:61
 #, kde-format
 msgid "Show the comment"
-msgstr "Açıklamayı göster"
+msgstr "Yorumu göster"
 
 #. i18n: ectx: whatsthis, entry (ShowComment), group (UserInterface)
 #: smb4k.kcfg:62
@@ -171,7 +171,7 @@ msgstr ""
 #: smb4k.kcfg:66
 #, kde-format
 msgid "Show tooltips for network items"
-msgstr "Ağ ögeleri hakkında ipuçları göster"
+msgstr "Ağ ögeleri için araç ipuçları göster"
 
 #. i18n: ectx: whatsthis, entry (ShowNetworkItemToolTip), group (UserInterface)
 #: smb4k.kcfg:67
@@ -183,7 +183,7 @@ msgstr "Araç ipucu, geçerli ağ ögesi hakkında çeşitli bilgiler gösterir.
 #: smb4k.kcfg:71
 #, kde-format
 msgid "Automatically expand domains and hosts"
-msgstr "Alanları ve sunucuları otomatik genişlet"
+msgstr "Etki alanlarını ve ana bilgisayarları otomatik genişlet"
 
 #. i18n: ectx: whatsthis, entry (AutoExpandNetworkItems), group (UserInterface)
 #: smb4k.kcfg:72
@@ -202,7 +202,7 @@ msgstr ""
 #: smb4k.kcfg:76
 #, kde-format
 msgid "Show tooltips for mounted shares"
-msgstr "Bağlı paylaşımlar hakkında ipuçları göster"
+msgstr "Bağlı paylaşımlar için araç ipuçları göster"
 
 #. i18n: ectx: whatsthis, entry (ShowShareToolTip), group (UserInterface)
 #: smb4k.kcfg:77
@@ -223,8 +223,8 @@ msgid ""
 "This setting determines the view mode of the shares view. There are two "
 "modes: the icon view and the list view."
 msgstr ""
-"Bu yapılandırma paylaşımların görünüm kiplerini belirler. İki adet kip "
-"vardır: Simge görünümü ve liste görünümü."
+"Bu ayar, paylaşımlar görünümünün görünüm kipini belirler. İki kip vardır: "
+"simge görünümü ve liste görünümü."
 
 #. i18n: ectx: label, entry (SharesViewMode), group (UserInterface)
 #: smb4k.kcfg:85
@@ -274,7 +274,7 @@ msgstr "Simge boyutu:"
 #: smb4k.kcfg:109
 #, kde-format
 msgid "Set the icon size for the network neighborhood browser."
-msgstr "Ağ komşuluğu tarayıcısı için simge boyutunu ayarlayın."
+msgstr "Ağ komşuları tarayıcısı için simge boyutunu ayarlayın."
 
 #. i18n: ectx: label, entry (UseWsDiscovery), group (Network)
 #: smb4k.kcfg:120
@@ -330,7 +330,7 @@ msgstr ""
 #: smb4k.kcfg:130
 #, kde-format
 msgid "Set minimal and maximal SMB protocol version"
-msgstr "En düşük ve en yüksek SMB protokol sürümünü ayarlayın"
+msgstr "En düşük ve en yüksek SMB protokol sürümünü ayarla"
 
 #. i18n: ectx: whatsthis, entry (UseClientProtocolVersions), group (Network)
 #: smb4k.kcfg:131
@@ -347,7 +347,7 @@ msgid ""
 "Discovery (WS-Discovery) for domain and workgroup lookups instead."
 msgstr ""
 "Smb4K, ağ komşularına göz atmak için Samba’nın istemci kitaplığı tarafından "
-"kullanılan minimum ve maksimum SMB protokolü sürümünü ayarlayacaktır. Bu, "
+"kullanılan en düşük ve en yüksek SMB protokolü sürümünü ayarlayacaktır. Bu, "
 "smb.conf dosyasındaki ayarların üzerine yazacaktır. Normalde bu seçeneği "
 "kullanmanıza gerek yoktur; çünkü bir bağlantı kurulurken istemci ve sunucu "
 "arasında doğru protokol sürümlerinin görüşülmesi gerekir. Lütfen bu ayarın, "
@@ -406,7 +406,7 @@ msgid ""
 "This setting controls the maximum protocol version that Samba's client "
 "library will attempt to use."
 msgstr ""
-"Bu ayar, Samba’nın istemci kitaplığının kullanmayı deneyeceği enr yüksek "
+"Bu ayar, Samba’nın istemci kitaplığının kullanmayı deneyeceği en yüksek "
 "protokol sürümünü denetler."
 
 #. i18n: ectx: label, entry (LargeNetworkNeighborhood), group (Network)
@@ -483,19 +483,19 @@ msgstr "Yok"
 #: smb4k.kcfg:193
 #, kde-format
 msgid "Request"
-msgstr "İstek"
+msgstr "İste"
 
 #. i18n: ectx: label, entry (EncryptionLevel), group (Network)
 #: smb4k.kcfg:196
 #, kde-format
 msgid "Require"
-msgstr "Gerekli"
+msgstr "Gerektir"
 
 #. i18n: ectx: label, entry (PreviewHiddenItems), group (Network)
 #: smb4k.kcfg:202
 #, kde-format
 msgid "Preview hidden files and directories"
-msgstr "Gizli dosya ve dizinlerin ön izlemesini göster"
+msgstr "Gizli dosyaları ve dizinleri ön izle"
 
 #. i18n: ectx: whatsthis, entry (PreviewHiddenItems), group (Network)
 #: smb4k.kcfg:203
@@ -510,7 +510,7 @@ msgstr ""
 "Gizli dosyaları ve dizinleri ön izleyin. Gizli dosya ve dizinlerin adları "
 "nokta ile başlar. Genellikle çok özel amaçlar için gereklidirler (bir "
 "uygulamanın yapılandırma bilgilerini depolar ve benzeri.). Sizin günlük "
-"işleriniz için bir önem taşımıyorsa bu özelliği etkin hale getirmenize gerek "
+"işleriniz için bir önem taşımıyorsa bu özelliği etkin hâle getirmenize gerek "
 "yoktur."
 
 #. i18n: ectx: label, entry (DetectPrinterShares), group (Network)
@@ -523,7 +523,7 @@ msgstr "Yazıcı paylaşımlarını algıla"
 #: smb4k.kcfg:208
 #, kde-format
 msgid "Printer shares are detected."
-msgstr "Yazıcı paylaşımları algılandı."
+msgstr "Yazıcı paylaşımları algılanır."
 
 #. i18n: ectx: label, entry (DetectHiddenShares), group (Network)
 #: smb4k.kcfg:212
@@ -538,14 +538,14 @@ msgid ""
 "Hidden shares are detected. Hidden shares are ending with a $ sign, e.g. "
 "Musik$ or IPC$."
 msgstr ""
-"Gizli paylaşımlar algılandı. Gizli paylaşımlar $ işareti ile sonlanır, "
-"örneğin Musik$ ya da IPC$."
+"Gizli paylaşımlar algılanır. Gizli paylaşımlar $ imiyle biter; örneğin Musik"
+"$ veya IPC$."
 
 #. i18n: ectx: label, entry (EnableWakeOnLAN), group (Network)
 #: smb4k.kcfg:217
 #, kde-format
 msgid "Enable Wake-On-LAN features"
-msgstr "Ağdan Uyan özelliğini etkinleştir"
+msgstr "Ağdan Uyan özelliklerini etkinleştir"
 
 #. i18n: ectx: whatsthis, entry (EnableWakeOnLAN), group (Network)
 #: smb4k.kcfg:218
@@ -556,11 +556,11 @@ msgid ""
 "magic packet send via a UDP socket to wake up remote servers. If you want to "
 "take advantage of the Wake-On-LAN feature, you need to enable this option."
 msgstr ""
-"Ağdan Uyan (WOL) bir bilgisayarın açık olmasına ya da bir ağ paketi ile "
-"uyandırılmasına olanak sağlayan bir ethernet bilgisayar ağ standardıdır. "
-"Smb4K, UDP soketi üzerinden bir özel paket göndererek uzaktaki sunucuyu "
-"uyandırır. Eğer Ağdan Uyan özelliğinin avantajını kullanmak istiyorsanız bu "
-"seçeneği etkinleştirmeniz gerekir."
+"Ağdan Uyan (Wake-on-LAN, WOL), bir bilgisayarın bir ağ iletisiyle açılmasını "
+"veya uyandırılmasını sağlayan bir ethernet bilgisayar ağı standardıdır. "
+"Smb4K, uzak sunucuları uyandırmak için bir UDP yuvası üzerinden gönderilen "
+"sihirli bir paket kullanır. Ağdan Uyan özelliğinden yararlanmak istiyorsanız "
+"bu seçeneği etkinleştirmeniz gerekir."
 
 #. i18n: ectx: label, entry (WakeOnLANWaitingTime), group (Network)
 #: smb4k.kcfg:222
@@ -656,7 +656,7 @@ msgid ""
 "this is if you combine this option with --backup."
 msgstr ""
 "Hedef dosyaları yerinde güncelle (--inplace). Varsayılan olarak, rsync ilk "
-"önce bir dosyanın yeni bir kopyasını oluşturur ve aktarımı bittikten "
+"önce bir dosyanın yeni bir kopyasını oluşturur ve aktarımı bittikten sonra "
 "değiştirir. Eğer bu özelliği etkinleştirirseniz hiçbir kopya "
 "oluşturulmayacak, hedef dosyanın anında üzerine yazılacaktır. Buna bir "
 "istisna olarak --backup seçeneği ile birleştirirsiniz."
@@ -665,7 +665,7 @@ msgstr ""
 #: smb4k.kcfg:262
 #, kde-format
 msgid "Use relative path names"
-msgstr "Göreceli yol adları kullan"
+msgstr "Göreli yol adları kullan"
 
 #. i18n: ectx: whatsthis, entry (RelativePathNames), group (Synchronization)
 #: smb4k.kcfg:263
@@ -675,7 +675,7 @@ msgid ""
 "specified on the command line are sent to the server rather than just the "
 "last parts of the file names."
 msgstr ""
-"Göreceli yollar (-R, --relative) kullan. Dosya adlarının yalnızca son "
+"Göreli yollar (-R, --relative) kullan. Dosya adlarının yalnızca son "
 "kısımları yerine komut satırında belirtilen tam yol adları gönderilir "
 "anlamına gelir."
 
@@ -683,7 +683,7 @@ msgstr ""
 #: smb4k.kcfg:267
 #, kde-format
 msgid "Do not send implied directories"
-msgstr "Kastedilen dizinleri gönderme"
+msgstr "Örtük dizinleri gönderme"
 
 #. i18n: ectx: whatsthis, entry (NoImpliedDirectories), group (Synchronization)
 #: smb4k.kcfg:268
@@ -751,7 +751,7 @@ msgid ""
 "is non-zero, the --compress argument is implied."
 msgstr ""
 "Kullanılacak sıkıştırma düzeyini açıkça ayarlayın (--compress-level=SAYI). "
-"SAYI sıfır değilse --compress argümanı ima edilir."
+"SAYI sıfır değilse --compress bağımsız değişkeni ima edilir."
 
 #. i18n: ectx: label, entry (CompressionLevel), group (Synchronization)
 #: smb4k.kcfg:288
@@ -763,7 +763,7 @@ msgstr "UseCompressionLevel yapılandırma girdisi değeri"
 #: smb4k.kcfg:295
 #, kde-format
 msgid "Skip compression for following file suffixes:"
-msgstr "Şu dosya uzantıları için sıkıştırma yapma:"
+msgstr "Şu dosya son ekleri için sıkıştırmayı atla:"
 
 #. i18n: ectx: whatsthis, entry (UseSkipCompression), group (Synchronization)
 #: smb4k.kcfg:296
@@ -792,19 +792,20 @@ msgstr "UseSkipCompression yapılandırma girdisi değer(ler)i"
 #: smb4k.kcfg:305
 #, kde-format
 msgid "Preserve symlinks"
-msgstr "Sembolik bağları koru"
+msgstr "Sembolik bağlantıları koru"
 
 #. i18n: ectx: whatsthis, entry (PreserveSymlinks), group (Synchronization)
 #: smb4k.kcfg:306
 #, kde-format
 msgid "Copy symlinks as symlinks (-l, --links)."
-msgstr "Sembolik bağları, sembolik bağlar olarak kopyala (-l, --links)."
+msgstr ""
+"Sembolik bağlantıları, sembolik bağlantılar olarak kopyala (-l, --links)."
 
 #. i18n: ectx: label, entry (TransformSymlinks), group (Synchronization)
 #: smb4k.kcfg:310
 #, kde-format
 msgid "Transform symlinks"
-msgstr "Sembolik bağları dönüştür"
+msgstr "Sembolik bağlantıları dönüştür"
 
 #. i18n: ectx: whatsthis, entry (TransformSymlinks), group (Synchronization)
 #: smb4k.kcfg:311
@@ -817,7 +818,7 @@ msgstr "Sembolik bağlantıları gösterilen ögelere dönüştür (-L, --copy-l
 #: smb4k.kcfg:315
 #, kde-format
 msgid "Transform unsafe symlinks"
-msgstr "Güvenli olmayan sembolik bağları dönüştür"
+msgstr "Güvenli olmayan sembolik bağlantıları dönüştür"
 
 #. i18n: ectx: whatsthis, entry (TransformUnsafeSymlinks), group (Synchronization)
 #: smb4k.kcfg:316
@@ -850,7 +851,7 @@ msgid ""
 "with --relative you might get unexpected results."
 msgstr ""
 "Kopyalanacak ağacın dışındaki sembolik bağlantıları yok sayın (--safe-"
-"links). Ayrıca bütün tam sembolik bağlantılar da yok sayılacaktır. Eğer bu "
+"links). Ayrıca tüm tam sembolik bağlantılar da yok sayılacaktır. Eğer bu "
 "seçeneği --relative ile birlikte kullanırsanız beklenmeyen sonuçlarla "
 "karşılaşabilirsiniz."
 
@@ -858,7 +859,7 @@ msgstr ""
 #: smb4k.kcfg:325
 #, kde-format
 msgid "Munge symlinks"
-msgstr "Sembolik bağlantıları tanınamaz hale getir"
+msgstr "Sembolik bağlantıları tanınamaz hâle getir"
 
 #. i18n: ectx: whatsthis, entry (MungeSymlinks), group (Synchronization)
 #: smb4k.kcfg:326
@@ -873,7 +874,7 @@ msgid ""
 msgstr ""
 "Bu seçenek, rsync’e (1) alıcı taraftaki tüm sembolik bağlantıları, onları "
 "kullanılamaz; ancak kurtarılabilir duruma getirecek biçimde değiştirmesini "
-"veya (2) gönderen taraftaki muged durumda saklanan sembolik bağlantıları "
+"veya (2) gönderen taraftaki munged durumda saklanan sembolik bağlantıları "
 "açmasını söyler (--munge-links). Bu, beklenmedik bir yere bir sembolik "
 "bağlantıda kaymaya çalışmamak için veri kaynağına tam olarak güvenmiyorsanız "
 "yararlıdır. Daha fazla ayrıntı için rsync’in kılavuz sayfasına bakın."
@@ -882,7 +883,7 @@ msgstr ""
 #: smb4k.kcfg:330
 #, kde-format
 msgid "Preserve hard links"
-msgstr "Bağları koru"
+msgstr "Sabit bağlantıları koru"
 
 #. i18n: ectx: whatsthis, entry (PreserveHardLinks), group (Synchronization)
 #: smb4k.kcfg:331
@@ -900,7 +901,7 @@ msgstr ""
 #: smb4k.kcfg:335
 #, kde-format
 msgid "Copy directory symlinks"
-msgstr "Dizin sembolik bağlarını kopyala"
+msgstr "Dizin sembolik bağlantılarını kopyala"
 
 #. i18n: ectx: whatsthis, entry (CopyDirectorySymlinks), group (Synchronization)
 #: smb4k.kcfg:336
@@ -927,7 +928,7 @@ msgstr ""
 #: smb4k.kcfg:340
 #, kde-format
 msgid "Keep directory symlinks"
-msgstr "Dizinlerin sembolik bağlarını koru"
+msgstr "Dizin sembolik bağlantılarını koru"
 
 #. i18n: ectx: whatsthis, entry (KeepDirectorySymlinks), group (Synchronization)
 #: smb4k.kcfg:341
@@ -965,7 +966,7 @@ msgstr ""
 #: smb4k.kcfg:350
 #, kde-format
 msgid "Preserve access control lists (ACLs)"
-msgstr "Erişim denetim listelerini koru (ACL’ler)"
+msgstr "Erişim denetim listelerini (ACL’ler) koru"
 
 #. i18n: ectx: whatsthis, entry (PreserveACLs), group (Synchronization)
 #: smb4k.kcfg:351
@@ -1062,7 +1063,7 @@ msgid ""
 "user on the receiving side."
 msgstr ""
 "Sahibi koruyun (-o, --owner). Hedef dosyanın sahibi, kaynak dosyanın sahibi "
-"olarak ayarlanacaktır; ancak yalnızca alıcı rsync süper kullanıcı ile "
+"olarak ayarlanacaktır; ancak yalnızca alıcı rsync süper kullanıcı olarak "
 "çalıştırılırsa geçerlidir. Bu seçenek olmadan, alıcı tarafta sahip çağıran "
 "kullanıcı ayarlanır."
 
@@ -1070,7 +1071,7 @@ msgstr ""
 #: smb4k.kcfg:380
 #, kde-format
 msgid "Preserve device and special files"
-msgstr "Aygıt ve özel dosyaları koru"
+msgstr "Aygıt dosyalarını ve özel dosyaları koru"
 
 #. i18n: ectx: whatsthis, entry (PreserveDevicesAndSpecials), group (Synchronization)
 #: smb4k.kcfg:381
@@ -1138,7 +1139,7 @@ msgid ""
 "part of the transfer and have been successfully duplicated on the receiving "
 "side."
 msgstr ""
-"Eşzamanlanmış bütün kaynak dosyaları kaldırın (--remove-source-files). Bu, "
+"Eşzamanlanmış tüm kaynak dosyaları kaldırın (--remove-source-files). Bu, "
 "rsync uygulamasına alıcı tarafta başarılı şekilde çoğaltılmış ve aktarımın "
 "bir kısmı olan dizin olmayan ögeleri gönderen taraftan kaldırması söyler."
 
@@ -1146,7 +1147,7 @@ msgstr ""
 #: smb4k.kcfg:400
 #, kde-format
 msgid "Delete extraneous files"
-msgstr "Fazlalık dosyaları sil"
+msgstr "Fazladan dosyaları sil"
 
 #. i18n: ectx: whatsthis, entry (DeleteExtraneous), group (Synchronization)
 #: smb4k.kcfg:401
@@ -1164,7 +1165,7 @@ msgstr ""
 #: smb4k.kcfg:405
 #, kde-format
 msgid "Delete files before transfer"
-msgstr "Aktarmadan önce dosyaları sil"
+msgstr "Aktarımdan önce dosyaları sil"
 
 #. i18n: ectx: whatsthis, entry (DeleteBefore), group (Synchronization)
 #: smb4k.kcfg:406
@@ -1236,7 +1237,7 @@ msgstr ""
 #: smb4k.kcfg:425
 #, kde-format
 msgid "Delete even if I/O errors occur"
-msgstr "Girdi çıktı (I/O) hatası oluşursa sil"
+msgstr "G/Ç hataları oluşsa bile sil"
 
 #. i18n: ectx: whatsthis, entry (IgnoreErrors), group (Synchronization)
 #: smb4k.kcfg:426
@@ -1290,7 +1291,7 @@ msgstr ""
 #: smb4k.kcfg:440
 #, kde-format
 msgid "Value for DeleteMaximum config entry"
-msgstr "DeleteMaximun yapılandırma girdisi değeri"
+msgstr "DeleteMaximum yapılandırma girdisi değeri"
 
 #. i18n: ectx: label, entry (UseMinimalTransferSize), group (Synchronization)
 #: smb4k.kcfg:446
@@ -1402,7 +1403,7 @@ msgstr ""
 #: smb4k.kcfg:488
 #, kde-format
 msgid "Exclude files matching this pattern:"
-msgstr "Bu dizgi ile eşleşen dosyaları dışla:"
+msgstr "Bu dizgiyle eşleşen dosyaları dışla:"
 
 #. i18n: ectx: whatsthis, entry (UseExcludePattern), group (Synchronization)
 #: smb4k.kcfg:489
@@ -1412,7 +1413,7 @@ msgid ""
 "special filter rule. For further information on filter rules see rsync's "
 "manual page."
 msgstr ""
-"Belli bir dizgi ile eşleşen dosyaları dışlayın (--excluded=DİZGİ). Bu özel "
+"Belli bir dizgi ile eşleşen dosyaları dışlayın (--exclude=DİZGİ). Bu özel "
 "bir süzme kuralıdır. Süzme kuralları ile ilgili daha fazla bilgi için rsync "
 "uygulamasının kılavuzuna bakın."
 
@@ -1426,7 +1427,7 @@ msgstr "Dosya dışlamak için kullanılan dizgi"
 #: smb4k.kcfg:498
 #, kde-format
 msgid "Read exclude patterns from:"
-msgstr "Şuradan dışlanan dizgileri oku:"
+msgstr "Dışlama dizgilerini şuradan oku:"
 
 #. i18n: ectx: whatsthis, entry (UseExcludeFrom), group (Synchronization)
 #: smb4k.kcfg:499
@@ -1437,10 +1438,10 @@ msgid ""
 "read from a file. This is a special filter rule. For further information on "
 "filter rules see rsync's manual page."
 msgstr ""
-"Bir dosyadan dışlanacak dizgileri okuyun (--excluded-from=DOSYA). Bu "
-"seçenek, dışlanacak dizginin dosyadan okunması dışında --excluded=DİZGİ "
-"seçeneği ile benzerdir. Bu özel bir süzme kuralıdır. Süzme kuralları ile "
-"ilgili daha fazla bilgi için rsync kılavuzuna bakın."
+"Bir dosyadan dışlanacak dizgileri okuyun (--exclude-from=DOSYA). Bu seçenek, "
+"dışlanacak dizginin dosyadan okunması dışında --exclude=DİZGİ seçeneği ile "
+"benzerdir. Bu özel bir süzme kuralıdır. Süzme kuralları ile ilgili daha "
+"fazla bilgi için rsync kılavuzuna bakın."
 
 #. i18n: ectx: label, entry (ExcludeFrom), group (Synchronization)
 #: smb4k.kcfg:503
@@ -1452,7 +1453,7 @@ msgstr "Dışlanacak dizgilerin okunduğu dosya"
 #: smb4k.kcfg:508
 #, kde-format
 msgid "Include files matching this pattern:"
-msgstr "Bu özellik ile örtüşen dosyaları içer:"
+msgstr "Bu dizgiyle eşleşen dosyaları içer:"
 
 #. i18n: ectx: whatsthis, entry (UseIncludePattern), group (Synchronization)
 #: smb4k.kcfg:509
@@ -1476,7 +1477,7 @@ msgstr "Dosya içermek için kullanılacak dizgi"
 #: smb4k.kcfg:518
 #, kde-format
 msgid "Read include patterns from:"
-msgstr "Şuradan içerilen dizgileri oku:"
+msgstr "İçerme dizgilerini şuradan oku:"
 
 #. i18n: ectx: whatsthis, entry (UseIncludeFrom), group (Synchronization)
 #: smb4k.kcfg:519
@@ -1516,13 +1517,13 @@ msgstr ""
 "Özel dosya süzme kuralları ekleyin (-f, --filter=KURAL). Bu seçenek "
 "aktarılacak dosyaların listesinden belirli dosyaları dışlamak için kurallar "
 "eklemenize izin verir. Bu kurallar olduğu gibi rsync komutuna eklenecektir. "
-"Dolayısıyla her kural, --filter=… argümanı ile başlamalıdır."
+"Dolayısıyla her kural, --filter=… bağımsız değişkeni ile başlamalıdır."
 
 #. i18n: ectx: label, entry (CustomFilteringRules), group (Synchronization)
 #: smb4k.kcfg:533
 #, kde-format
 msgid "Custom filter rules"
-msgstr "Özel süzgeç kuralları"
+msgstr "Özel süzme kuralları"
 
 #. i18n: ectx: label, entry (UseFFilterRule), group (Synchronization)
 #: smb4k.kcfg:538
@@ -1558,7 +1559,7 @@ msgid ""
 "normally contain filter rules that can be activated by choosing the --"
 "filter='dir-merge /.rsync-filter' rule and deselecting this one."
 msgstr ""
-"Bu kural, aktarımdan .rsycn-filter dosyalarını süzer. Bu dosyalar normalde --"
+"Bu kural, aktarımdan .rsync-filter dosyalarını süzer. Bu dosyalar normalde --"
 "filter='dir-merge /.rsync-filter' kuralını seçerek ve seçimi kaldırarak "
 "etkinleştirilebilen süzme kurallarını içerir."
 
@@ -1566,7 +1567,7 @@ msgstr ""
 #: smb4k.kcfg:548
 #, kde-format
 msgid "Handle sparse files efficiently"
-msgstr "Dağınık dosyaları becerikli şekilde kullan"
+msgstr "Seyrek dosyaları verimli işle"
 
 #. i18n: ectx: whatsthis, entry (EfficientSparseFileHandling), group (Synchronization)
 #: smb4k.kcfg:549
@@ -1618,7 +1619,7 @@ msgstr ""
 #: smb4k.kcfg:563
 #, kde-format
 msgid "Only update files that already exist"
-msgstr "Yalnızca olan dosyaları güncelle"
+msgstr "Yalnızca hâlihazırda var olan dosyaları güncelle"
 
 #. i18n: ectx: whatsthis, entry (UpdateExisting), group (Synchronization)
 #: smb4k.kcfg:564
@@ -1631,7 +1632,7 @@ msgid ""
 "delete extraneous files)."
 msgstr ""
 "Alıcı tarafta yeni dosya oluşturmayı atlayın (--existing). Bu, rsync "
-"uygulamasına hedefte henüz olmayan dosyaları (dizinlerde dahil) oluşturma "
+"uygulamasına hedefte henüz olmayan dosyaları (dizinlerde dâhil) oluşturma "
 "işlemini atlamasını söyler. Eğer bu seçenek --ignore-existing seçeneği ile "
 "birleştirilirse hiçbir dosya güncellenemeyecektir (eğer yapmak istediğiniz "
 "yalnızca fazlalık dosyaları silmek ise bu seçenek kullanışlı olabilir)."
@@ -1656,7 +1657,7 @@ msgstr ""
 #: smb4k.kcfg:573
 #, kde-format
 msgid "Delay updates until the end of transfer"
-msgstr "Aktarımın soununa kadar güncellemeleri geciktir"
+msgstr "Güncellemeleri aktarımın sonuna kadar geciktir"
 
 #. i18n: ectx: whatsthis, entry (DelayUpdates), group (Synchronization)
 #: smb4k.kcfg:574
@@ -1669,14 +1670,14 @@ msgid ""
 msgstr ""
 "Güncellemeleri aktarımın sonuna kadar geciktirin (--delay-updates). Bu "
 "seçenek aktarım sonuna kadar tutulduğu dizine güncellenen her dosyadan "
-"geçici dosya koyar, bütün dosyalar yeniden adlandırıldığında peş peşe yerine "
+"geçici dosya koyar, tüm dosyalar yeniden adlandırıldığında peş peşe yerine "
 "kopyalanır."
 
 #. i18n: ectx: label, entry (MakeBackups), group (Synchronization)
 #: smb4k.kcfg:578
 #, kde-format
 msgid "Make backups"
-msgstr "Yedekleme yap"
+msgstr "Yedekle"
 
 #. i18n: ectx: whatsthis, entry (MakeBackups), group (Synchronization)
 #: smb4k.kcfg:579
@@ -1732,7 +1733,7 @@ msgstr "Yedekleme dizini"
 #: smb4k.kcfg:603
 #, kde-format
 msgid "Force fixed checksum block size:"
-msgstr "Düzeltilmiş dosya özeti blok boyutunu zorla:"
+msgstr "Sabit sağlama toplamı blok boyutunu zorla:"
 
 #. i18n: ectx: whatsthis, entry (UseBlockSize), group (Synchronization)
 #: smb4k.kcfg:604
@@ -1754,7 +1755,7 @@ msgstr "Blok boyutu"
 #: smb4k.kcfg:614
 #, kde-format
 msgid "Set block/file checksum seed:"
-msgstr "Blok/dosya özeti kaynağını buna göre ayarla:"
+msgstr "Blok/dosya sağlama toplamı tohumunu ayarla:"
 
 #. i18n: ectx: whatsthis, entry (UseChecksumSeed), group (Synchronization)
 #: smb4k.kcfg:615
@@ -1780,7 +1781,7 @@ msgstr "UseChecksumSeed ayar seçeneği değeri"
 #: smb4k.kcfg:625
 #, kde-format
 msgid "Skip files based on checksum"
-msgstr "Özet tabanlı dosyaları atla"
+msgstr "Dosyaları sağlama toplamına göre atla"
 
 #. i18n: ectx: whatsthis, entry (UseChecksum), group (Synchronization)
 #: smb4k.kcfg:626
@@ -1901,7 +1902,7 @@ msgstr "Zeroconf ile bilinmeyen bir hata oluştu."
 #: smb4kmountsettings_bsd.kcfg:13 smb4kmountsettings_linux.kcfg:18
 #, kde-format
 msgid "Set the user and group ID"
-msgstr "Kullanıcı ve grup kimliğini ayarlayın"
+msgstr "Kullanıcı ve grup kimliğini ayarla"
 
 #. i18n: ectx: whatsthis, entry (UseIds), group (Mounting)
 #: smb4kmountsettings_bsd.kcfg:14 smb4kmountsettings_linux.kcfg:19
@@ -1975,7 +1976,7 @@ msgstr ""
 #: smb4kmountsettings_bsd.kcfg:41 smb4kmountsettings_linux.kcfg:41
 #, kde-format
 msgid "Client character set:"
-msgstr "İstemcinin karakter kümesi:"
+msgstr "İstemci karakter kümesi:"
 
 #. i18n: ectx: label, entry (ClientCharset), group (Mounting)
 #. i18n: ectx: label, entry (ServerCodepage), group (Mounting)
@@ -2327,7 +2328,7 @@ msgstr "unicode"
 #: smb4kmountsettings_bsd.kcfg:223 smb4kmountsettings_linux.kcfg:231
 #, kde-format
 msgid "Unmount all personal shares on exit"
-msgstr "Çıkışta bütün kişisel paylaşımların bağlantılarını kes"
+msgstr "Çıkışta tüm kişisel paylaşımların bağlantısını kes"
 
 #. i18n: ectx: whatsthis, entry (UnmountSharesOnExit), group (Mounting)
 #: smb4kmountsettings_bsd.kcfg:224 smb4kmountsettings_linux.kcfg:232
@@ -2336,7 +2337,7 @@ msgid ""
 "Unmount all shares that belong to you when the program exits. Shares that "
 "are owned by other users are ignored."
 msgstr ""
-"Programdan çıkıldığında size ait bütün paylaşımlarır bağlantılarını keser. "
+"Programdan çıkıldığında size ait tüm paylaşımların bağlantılarını keser. "
 "Diğer kullanıcıların paylaşımlarını yok sayar."
 
 #. i18n: ectx: label, entry (RemountShares), group (Mounting)
@@ -2355,7 +2356,7 @@ msgid ""
 "ignored. Please note that this setting does not affect the automatic "
 "remounting of shares when your computer woke up from a sleep state."
 msgstr ""
-"Programdan çıktığınızda veya profil değiştirdiğinizde bütün bağlanmış "
+"Programdan çıktığınızda veya profil değiştirdiğinizde tüm bağlanmış "
 "paylaşımlarınızı yeniden bağlayın. Eğer bir paylaşımın yeniden bağlanması "
 "başarısız olursa Smb4K, sonraki kerede başlarken yeniden deneyecektir. Diğer "
 "kullanıcılar tarafından bağlanan paylaşımlar yok sayılacaktır. Lütfen bu "
@@ -2416,7 +2417,7 @@ msgstr ""
 #: smb4kmountsettings_bsd.kcfg:252 smb4kmountsettings_linux.kcfg:260
 #, kde-format
 msgid "Force the unmounting of inaccessible shares"
-msgstr "Erişilemez paylaşımların bağlantılarını kesmeye zorla"
+msgstr "Erişilemez paylaşımların bağlantısını kesmeye zorla"
 
 #. i18n: ectx: whatsthis, entry (ForceUnmountInaccessible), group (Mounting)
 #: smb4kmountsettings_bsd.kcfg:253 smb4kmountsettings_linux.kcfg:261
@@ -2435,7 +2436,7 @@ msgstr ""
 #: smb4kmountsettings_bsd.kcfg:257 smb4kmountsettings_linux.kcfg:265
 #, kde-format
 msgid "Detect all shares that are mounted on the system"
-msgstr "Sistemde bağlı bütün paylaşımları tespit et"
+msgstr "Sistemde bağlı tüm paylaşımları algıla"
 
 #. i18n: ectx: whatsthis, entry (DetectAllShares), group (Mounting)
 #: smb4kmountsettings_bsd.kcfg:258 smb4kmountsettings_linux.kcfg:266
@@ -2445,15 +2446,15 @@ msgid ""
 "also all other mounts using the SMBFS and CIFS file system that are present "
 "on the system."
 msgstr ""
-"Sizin sahibi olduğunuz ve bağladığınız paylaşımları, aynı zamanda sistemde "
-"sunulan SMBFS ve CIFS dosya sistemini kullanan diğer tüm paylaşımları da "
-"göremeyeceksiniz."
+"Yalnızca sizin bağladığınız ve sahibi olduğunuz paylaşımları değil, sistemde "
+"bulunan ve SMBFS veya CIFS dosya sistemini kullanan diğer tüm bağlamaları da "
+"görürsünüz."
 
 #. i18n: ectx: label, entry (CifsUnixExtensionsSupport), group (Mounting)
 #: smb4kmountsettings_linux.kcfg:13
 #, kde-format
 msgid "All or most of the servers support the CIFS Unix extensions"
-msgstr "Tüm veya sunucuların çoğu CIFS Unix eklentilerini destekler"
+msgstr "Sunucuların tümü veya çoğu CIFS Unix uzantılarını destekliyor"
 
 #. i18n: ectx: whatsthis, entry (CifsUnixExtensionsSupport), group (Mounting)
 #: smb4kmountsettings_linux.kcfg:14
@@ -2551,7 +2552,7 @@ msgstr ""
 #: smb4kmountsettings_linux.kcfg:129
 #, kde-format
 msgid "read-write"
-msgstr "okunur ve yazılır"
+msgstr "okunur–yazılır"
 
 #. i18n: ectx: label, entry (WriteAccess), group (Mounting)
 #: smb4kmountsettings_linux.kcfg:132
@@ -2563,7 +2564,7 @@ msgstr "salt okunur"
 #: smb4kmountsettings_linux.kcfg:138
 #, kde-format
 msgid "Definitely assign the UID"
-msgstr "Kesinlikle UID ata"
+msgstr "UID’yi kesinlikle ata"
 
 #. i18n: ectx: whatsthis, entry (ForceUID), group (Mounting)
 #: smb4kmountsettings_linux.kcfg:139
@@ -2575,13 +2576,13 @@ msgid ""
 msgstr ""
 "Dosya ve dizinler için sunucu tarafından sağlanan kullanıcı kimliğini (UID) "
 "yok saymak ve iletilen UID değeri olarak her zaman sahibini atamak için "
-"istemciyi (yani tarafınızı) bilgilendir."
+"istemciyi (yani sizin tarafınızı) yönlendirin."
 
 #. i18n: ectx: label, entry (ForceGID), group (Mounting)
 #: smb4kmountsettings_linux.kcfg:143
 #, kde-format
 msgid "Definitely assign the GID"
-msgstr "Kesinlikle GID ata"
+msgstr "GID’yi kesinlikle ata"
 
 #. i18n: ectx: whatsthis, entry (ForceGID), group (Mounting)
 #: smb4kmountsettings_linux.kcfg:144
@@ -2593,13 +2594,13 @@ msgid ""
 msgstr ""
 "Dosya ve dizinler için sunucu tarafından sağlanan grup kimliğini (GID) yok "
 "saymak ve iletilen GID değeri olarak her zaman sahibini atamak için "
-"istemciyi (yani tarafınızı) bilgilendir."
+"istemciyi (yani sizin tarafınızı) yönlendirin."
 
 #. i18n: ectx: label, entry (PermissionChecks), group (Mounting)
 #: smb4kmountsettings_linux.kcfg:148
 #, kde-format
 msgid "Do permission checks"
-msgstr "İzin denetimi yap"
+msgstr "İzin denetimleri yap"
 
 #. i18n: ectx: whatsthis, entry (PermissionChecks), group (Mounting)
 #: smb4kmountsettings_linux.kcfg:149
@@ -2613,7 +2614,7 @@ msgid ""
 msgstr ""
 "Bir dosya veya dizini değiştirmek için doğru UID/GID sahipliğinizi, istemci "
 "tarafı (yani sizin tarafınız) denetleyecek. Eğer sunucu(lar) CIFS Unix "
-"Eklentilerini destekliyorsa ve siz dosya ve dizinlere erişim hakkına sahip "
+"Uzantılarını destekliyorsa ve siz dosya ve dizinlere erişim hakkına sahip "
 "değilseniz bu özelliği kapatabilirsiniz. Bu ayar standart ACL denetimini "
 "etkilemez."
 
@@ -2663,7 +2664,7 @@ msgstr ""
 #: smb4kmountsettings_linux.kcfg:163
 #, kde-format
 msgid "Do not send byte range lock requests"
-msgstr "Bayt erimi kilit istekleri gönderme"
+msgstr "Bayt aralığı kilitleme istekleri gönderme"
 
 #. i18n: ectx: whatsthis, entry (NoLocking), group (Mounting)
 #: smb4kmountsettings_linux.kcfg:164
@@ -2674,10 +2675,10 @@ msgid ""
 "(and most CIFS servers do not yet support requesting advisory byte range "
 "locks)."
 msgstr ""
-"Sunucuya bayt erimi kilit istekleri göndermeyin. Bu, CIFS tarzı zorunlu bayt "
-"erimi kilitlerini bozan kimi uygulamalar için gereklidir (ve henüz tavsiye "
-"niteliğinde bayt erimi kilitlerini istemeyi desteklemeyen çoğu CIFS "
-"sunucuları için)."
+"Sunucuya bayt aralığı kilit istekleri göndermeyin. Bu, CIFS tarzı zorunlu "
+"bayt aralığı kilitlerini bozan kimi uygulamalar için gereklidir (ve henüz "
+"tavsiye niteliğinde bayt aralığı kilitlerini istemeyi desteklemeyen çoğu "
+"CIFS sunucuları için)."
 
 #. i18n: ectx: label, entry (TranslateReservedChars), group (Mounting)
 #: smb4kmountsettings_linux.kcfg:168
@@ -2695,11 +2696,10 @@ msgid ""
 "that were created with such characters. This has no effect if the server "
 "does not support Unicode."
 msgstr ""
-"Erimi yeniden eşlemlemek için ayrılmış yedi karakterin altısını çevir "
-"(sütun, soru işareti, veriyolu, yıldız, büyüktür ve küçüktür karakterleri "
-"dahil, ters eğik çizgi hariç) (yukarıdaki 0xF000). Bu bazı karakterler ile "
-"oluşturulan dosyaları açmanıza olanak sağlar. Eğer sunucu Unicode "
-"desteklemiyorsa hiçbir etkisi olmaz."
+"Yedi ayrılmış karakterin altısını (iki nokta, soru imi, dikey çizgi, yıldız, "
+"büyüktür ve küçüktür karakterleri dâhil, ters bölü hariç) yeniden eşlemleme "
+"aralığına (0xF000 üstü) çevirin. Bu, bu tür karakterlerle oluşturulmuş "
+"dosyaları açmanızı sağlar. Sunucu Unicode desteklemiyorsa bir etkisi olmaz."
 
 #. i18n: ectx: label, entry (UseCacheMode), group (Mounting)
 #: smb4kmountsettings_linux.kcfg:173
@@ -2746,13 +2746,13 @@ msgstr "Dosya verilerini hiçbir şekilde ön bellekte tutma"
 #: smb4kmountsettings_linux.kcfg:184
 #, kde-format
 msgid "Follow the CIFS/SMB2 protocol strictly"
-msgstr "CIFS/SMB2 protokülünü kesinlikle izle"
+msgstr "CIFS/SMB2 protokolünü sıkı biçimde izle"
 
 #. i18n: ectx: label, entry (CacheMode), group (Mounting)
 #: smb4kmountsettings_linux.kcfg:187
 #, kde-format
 msgid "Allow loose caching semantics"
-msgstr "Anlamsal olarak gevşek biçimde ön belleğe almaya izin ver"
+msgstr "Gevşek ön bellekleme anlam bilimine izin ver"
 
 #. i18n: ectx: label, entry (UseSecurityMode), group (Mounting)
 #: smb4kmountsettings_linux.kcfg:193
@@ -2914,43 +2914,42 @@ msgstr ""
 #: smb4knotification.cpp:246
 #, kde-format
 msgid "Mounting the share <b>%1</b> failed: <tt>%2</tt>"
-msgstr "<b>%1</b> paylaşımını bağlama işlemi başarısız oldu: <tt>%2</tt>"
+msgstr "<b>%1</b> paylaşımı bağlanamadı: <tt>%2</tt>"
 
 #: smb4knotification.cpp:248
 #, kde-format
 msgid "Mounting the share <b>%1</b> failed."
-msgstr "<b>%1</b> paylaşımını bağlama işlemi başarısız oldu."
+msgstr "<b>%1</b> paylaşımı bağlanamadı."
 
 #: smb4knotification.cpp:264
 #, kde-format
 msgid "Mounting the share %1 failed: %2"
-msgstr "%1 paylaşımını bağlama işlemi başarısız oldu: %2"
+msgstr "%1 paylaşımı bağlanamadı: %2"
 
 #: smb4knotification.cpp:266
 #, kde-format
 msgid "Mounting the share %1 failed."
-msgstr "%1 paylaşımını bağlama işlemi başarısız oldu."
+msgstr "%1 paylaşımı bağlanamadı."
 
 #: smb4knotification.cpp:285
 #, kde-format
 msgid "Unmounting the share <b>%1</b> failed: <tt>%2</tt>"
-msgstr ""
-"<b>%1</b> paylaşımını bağlantısını kesme işlemi başarısız oldu: <tt>%2</tt>"
+msgstr "<b>%1</b> paylaşımının bağlantısı kesilemedi: <tt>%2</tt>"
 
 #: smb4knotification.cpp:287
 #, kde-format
 msgid "Unmounting the share <b>%1</b> failed."
-msgstr "<b>%1</b> paylaşımının bağlantısını kesme işlemi başarısız oldu."
+msgstr "<b>%1</b> paylaşımının bağlantısı kesilemedi."
 
 #: smb4knotification.cpp:303
 #, kde-format
 msgid "Unmounting the share %1 failed: %2"
-msgstr "%1 paylaşımının bağlantısını kesme işlemi başarısız oldu: %2"
+msgstr "%1 paylaşımının bağlantısı kesilemedi: %2"
 
 #: smb4knotification.cpp:305
 #, kde-format
 msgid "Unmounting the share %1 failed."
-msgstr "%1 paylaşımının bağlantısını kesme işlemi başarısız oldu."
+msgstr "%1 paylaşımının bağlantısı kesilemedi."
 
 #: smb4knotification.cpp:318
 #, kde-format
@@ -2986,7 +2985,7 @@ msgstr "%1 komutu bulunamadı. Lütfen kurulumunuzu denetleyin."
 #: smb4knotification.cpp:377 smb4knotification.cpp:381
 #, kde-format
 msgid "The share <b>%1</b> is a printer and cannot be bookmarked."
-msgstr "<b>%1</b> paylaşımı bir yazıcıdır ve yeri imi olarak eklenemez."
+msgstr "<b>%1</b> paylaşımı bir yazıcıdır ve yer imi olarak eklenemez."
 
 #: smb4knotification.cpp:394
 #, kde-format
@@ -3118,7 +3117,7 @@ msgstr "Geçirilen URL geçersiz."
 msgid ""
 "The network communication failed with the following error message: <tt>%1</"
 "tt>"
-msgstr "Ağ iletişimi, aşağıdaki hata iletisiyle başarısız oldu: <s>%1</s>"
+msgstr "Ağ iletişimi, aşağıdaki hata iletisiyle başarısız oldu: <tt>%1</tt>"
 
 #: smb4knotification.cpp:713
 #, kde-format
@@ -3128,12 +3127,12 @@ msgstr "Ağ iletişimi, aşağıdaki hata iletisiyle başarısız oldu: %1"
 #: smb4knotification.cpp:726
 #, kde-format
 msgid "An error with the Zeroconf service occurred: <tt>%1</tt>"
-msgstr "Zeroconf hizmetiyle ilgili bilinmeyen bir hata oluştu: <s>%1</s>"
+msgstr "Zeroconf hizmetiyle ilgili bir hata oluştu: <tt>%1</tt>"
 
 #: smb4knotification.cpp:730
 #, kde-format
 msgid "An error with the Zeroconf service occurred: %1"
-msgstr "Zeroconf hizmetiyle ilgili bilinmeyen bir hata oluştu: %1"
+msgstr "Zeroconf hizmetiyle ilgili bir hata oluştu: %1"
 
 #: smb4knotification.cpp:743
 #, kde-format

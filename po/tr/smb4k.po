@@ -12,8 +12,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: extragear-network-kde4\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-25 01:03+0000\n"
-"PO-Revision-Date: 2026-12-24 17:53+0300\n"
+"POT-Creation-Date: 2026-12-30 01:10+0000\n"
+"PO-Revision-Date: 2026-12-29 22:52+0300\n"
 "Last-Translator: Emir SARI <emir_sari@icloud.com>\n"
 "Language-Team: Turkish <kde-l10n-tr@kde.org>\n"
 "Language: tr\n"
@@ -148,7 +148,7 @@ msgstr ""
 #: smb4k/main.cpp:165
 #, kde-format
 msgid "Set the active profile to <profile>."
-msgstr "Etkin <profil>’i ayarlayın."
+msgstr "Etkin profili <profil> olarak ayarla."
 
 #: smb4k/main.cpp:168
 #, kde-format
@@ -273,7 +273,7 @@ msgstr "Bağlama"
 #: smb4k/smb4ksynchronizationdialog.cpp:47
 #, kde-format
 msgid "Synchronization"
-msgstr "Eşleme"
+msgstr "Eşzamanlama"
 
 #: smb4k/smb4kconfigdialog.cpp:129
 #, kde-format
@@ -415,12 +415,12 @@ msgstr "Temel Ayarlar"
 #: smb4k/smb4kconfigpagemounting.cpp:167 smb4k/smb4kconfigpagemounting.cpp:453
 #, kde-format
 msgid "Common Options"
-msgstr "Genel Seçenekler"
+msgstr "Ortak Seçenekler"
 
 #: smb4k/smb4kconfigpagemounting.cpp:207
 #, kde-format
 msgid "CIFS Unix Extensions Support"
-msgstr "CIFS Unix Eklenti Desteği"
+msgstr "CIFS Unix Uzantıları Desteği"
 
 #: smb4k/smb4kconfigpagemounting.cpp:225 smb4k/smb4kconfigpagemounting.cpp:460
 #: smb4k/smb4kcustomsettingseditorwidget.cpp:124
@@ -469,7 +469,7 @@ msgstr "Bağlama Ayarları"
 #: smb4k/smb4kcustomsettingseditorwidget.cpp:418
 #, kde-format
 msgid "Browse Settings"
-msgstr "Ayarlara Göz At"
+msgstr "Tarama Ayarları"
 
 #: smb4k/smb4kconfigpagenetwork.cpp:137
 #, kde-format
@@ -552,7 +552,7 @@ msgstr "Bağlantılar"
 #: smb4k/smb4kconfigpagesynchronization.cpp:210
 #, kde-format
 msgid "File Handling"
-msgstr "Dosya Kullanımı"
+msgstr "Dosya İşleme"
 
 #: smb4k/smb4kconfigpagesynchronization.cpp:218
 #, kde-format
@@ -583,7 +583,7 @@ msgstr "Dosyalar"
 #: smb4k/smb4kconfigpagesynchronization.cpp:348
 #, kde-format
 msgid " kB"
-msgstr "kB"
+msgstr " kB"
 
 #: smb4k/smb4kconfigpagesynchronization.cpp:373
 #: smb4k/smb4kconfigpagesynchronization.cpp:592
@@ -655,7 +655,7 @@ msgstr "Paylaşım Görünümü"
 #: smb4k/smb4kconfigpageuserinterface.cpp:162
 #, kde-format
 msgid "Program Launch"
-msgstr "Program Başlat"
+msgstr "Program Başlatma"
 
 #: smb4k/smb4kcustomsettingseditor.cpp:29
 #, kde-format
@@ -689,7 +689,7 @@ msgstr "Bu paylaşımı her zaman yeniden bağla"
 #: smb4k/smb4kcustomsettingseditorwidget.cpp:118
 #, kde-format
 msgid "This server supports the CIFS Unix extensions"
-msgstr "Bu sunucu, CIFS Unix uzantılarını destekler"
+msgstr "Bu sunucu CIFS Unix uzantılarını destekliyor"
 
 #: smb4k/smb4kcustomsettingseditorwidget.cpp:253
 #: smb4k/smb4kcustomsettingseditorwidget.cpp:429
@@ -739,7 +739,7 @@ msgstr "<b>%1</b> paylaşımı için lütfen bir kullanıcı adı belirtin."
 #: smb4k/smb4kmainwindow.cpp:107
 #, kde-format
 msgid "Dock Widgets"
-msgstr "Araç Takımlarını Rıhtımla"
+msgstr "Rıhtım Araç Takımları"
 
 #: smb4k/smb4kmainwindow.cpp:180 smb4k/smb4ksharesmenu.cpp:39
 #, kde-format
@@ -759,7 +759,7 @@ msgstr ""
 #: smb4k/smb4kmainwindow.cpp:283
 #, kde-format
 msgid "Docking"
-msgstr "Kilitleme"
+msgstr "Rıhtımlama"
 
 #: smb4k/smb4kmainwindow.cpp:338
 #, kde-format
@@ -776,12 +776,12 @@ msgstr[1] "Şu anda bağlanmış %1 paylaşım var."
 #: smb4k/smb4kmainwindow.cpp:479
 #, kde-format
 msgid "Looking for workgroups and domains..."
-msgstr "Çalışma gruplarına ve alanlara bakılıyor…"
+msgstr "Çalışma grupları ve etki alanları aranıyor…"
 
 #: smb4k/smb4kmainwindow.cpp:484
 #, kde-format
 msgid "Looking for hosts in domain %1..."
-msgstr "%1 alanındaki ana bilgisayarlara bakılıyor…"
+msgstr "%1 etki alanındaki ana bilgisayarlar aranıyor…"
 
 #: smb4k/smb4kmainwindow.cpp:489
 #, kde-format
@@ -887,11 +887,11 @@ msgstr "IP Adresi"
 #: smb4k/smb4knetworkbrowser.cpp:45
 #, kde-format
 msgid "Comment"
-msgstr "Açıklama"
+msgstr "Yorum"
 
 #: smb4k/smb4knetworkbrowserdockwidget.cpp:101
-#: smb4k/smb4knetworkbrowserdockwidget.cpp:390
-#: smb4k/smb4knetworkbrowserdockwidget.cpp:456
+#: smb4k/smb4knetworkbrowserdockwidget.cpp:388
+#: smb4k/smb4knetworkbrowserdockwidget.cpp:454
 #, kde-format
 msgid "Scan Netwo&rk"
 msgstr "Ağı Ta&ra"
@@ -899,7 +899,7 @@ msgstr "Ağı Ta&ra"
 #: smb4k/smb4knetworkbrowserdockwidget.cpp:103
 #, kde-format
 msgid "&Abort"
-msgstr "İ&ptal"
+msgstr "İ&ptal Et"
 
 #: smb4k/smb4knetworkbrowserdockwidget.cpp:115
 #, kde-format
@@ -976,23 +976,23 @@ msgid "&Unmount"
 msgstr "&Bağlantıyı Kes"
 
 #: smb4k/smb4knetworkbrowserdockwidget.cpp:221
-#: smb4k/smb4knetworkbrowserdockwidget.cpp:969
+#: smb4k/smb4knetworkbrowserdockwidget.cpp:967
 #, kde-format
 msgid "Ctrl+M"
 msgstr "Kontrol+M"
 
-#: smb4k/smb4knetworkbrowserdockwidget.cpp:407
-#: smb4k/smb4knetworkbrowserdockwidget.cpp:419
+#: smb4k/smb4knetworkbrowserdockwidget.cpp:405
+#: smb4k/smb4knetworkbrowserdockwidget.cpp:417
 #, kde-format
 msgid "Scan Compute&r"
 msgstr "Bilgisayarı &Tara"
 
-#: smb4k/smb4knetworkbrowserdockwidget.cpp:444
+#: smb4k/smb4knetworkbrowserdockwidget.cpp:442
 #, kde-format
 msgid "Scan Wo&rkgroup"
 msgstr "Çalışma &Grubunu Tara"
 
-#: smb4k/smb4knetworkbrowserdockwidget.cpp:971
+#: smb4k/smb4knetworkbrowserdockwidget.cpp:969
 #: smb4k/smb4ksharesviewdockwidget.cpp:177
 #, kde-format
 msgid "Ctrl+U"
@@ -1016,17 +1016,17 @@ msgstr "Ara"
 #: smb4k/smb4knetworksearchtoolbar.cpp:54
 #, kde-format
 msgid "Stop"
-msgstr "Dur"
+msgstr "Durdur"
 
 #: smb4k/smb4knetworksearchtoolbar.cpp:63
 #, kde-format
 msgid "Item Down"
-msgstr "Öge Aşağı"
+msgstr "Sonraki Öge"
 
 #: smb4k/smb4knetworksearchtoolbar.cpp:72
 #, kde-format
 msgid "Item Up"
-msgstr "Öge Yukarı"
+msgstr "Önceki Öge"
 
 #: smb4k/smb4knetworksearchtoolbar.cpp:81
 #, kde-format
@@ -1184,7 +1184,7 @@ msgid ""
 "<qt>There is no active connection to the share <b>%1</b>! You cannot drop "
 "any files here.</qt>"
 msgstr ""
-"<qt><b>%1</b> paylaşımına etkin bir bağlantı yok! Buraya herhangi bir dosya  "
+"<qt><b>%1</b> paylaşımına etkin bir bağlantı yok! Buraya herhangi bir dosya "
 "bırakamazsınız.</qt>"
 
 #: smb4k/smb4ksynchronizationdialog.cpp:62
@@ -1233,7 +1233,7 @@ msgstr "Ana bilgisayar"
 #: smb4k/smb4ktooltip.cpp:150 smb4k/smb4ktooltip.cpp:166
 #, kde-format
 msgid "Comment:"
-msgstr "Açıklama:"
+msgstr "Yorum:"
 
 #: smb4k/smb4ktooltip.cpp:163
 #, kde-format

@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: smb4k\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-25 01:03+0000\n"
+"POT-Creation-Date: 2026-12-30 01:10+0000\n"
 "PO-Revision-Date: 2026-11-21 21:52+0100\n"
 "Last-Translator: Shinjo Park <kde@peremen.name>\n"
 "Language-Team: Korean <kde-kr@kde.org>\n"
@@ -879,8 +879,8 @@ msgid "Comment"
 msgstr "설명"
 
 #: smb4k/smb4knetworkbrowserdockwidget.cpp:101
-#: smb4k/smb4knetworkbrowserdockwidget.cpp:390
-#: smb4k/smb4knetworkbrowserdockwidget.cpp:456
+#: smb4k/smb4knetworkbrowserdockwidget.cpp:388
+#: smb4k/smb4knetworkbrowserdockwidget.cpp:454
 #, kde-format
 msgid "Scan Netwo&rk"
 msgstr "네트워크 검색(&K)"
@@ -965,23 +965,23 @@ msgid "&Unmount"
 msgstr "마운트 해제(&U)"
 
 #: smb4k/smb4knetworkbrowserdockwidget.cpp:221
-#: smb4k/smb4knetworkbrowserdockwidget.cpp:969
+#: smb4k/smb4knetworkbrowserdockwidget.cpp:967
 #, kde-format
 msgid "Ctrl+M"
 msgstr "Ctrl+M"
 
-#: smb4k/smb4knetworkbrowserdockwidget.cpp:407
-#: smb4k/smb4knetworkbrowserdockwidget.cpp:419
+#: smb4k/smb4knetworkbrowserdockwidget.cpp:405
+#: smb4k/smb4knetworkbrowserdockwidget.cpp:417
 #, kde-format
 msgid "Scan Compute&r"
 msgstr "컴퓨터 검색(&R)"
 
-#: smb4k/smb4knetworkbrowserdockwidget.cpp:444
+#: smb4k/smb4knetworkbrowserdockwidget.cpp:442
 #, kde-format
 msgid "Scan Wo&rkgroup"
 msgstr "작업 그룹 검색(&R)"
 
-#: smb4k/smb4knetworkbrowserdockwidget.cpp:971
+#: smb4k/smb4knetworkbrowserdockwidget.cpp:969
 #: smb4k/smb4ksharesviewdockwidget.cpp:177
 #, kde-format
 msgid "Ctrl+U"

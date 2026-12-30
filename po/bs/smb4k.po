@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kde 49i410\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-25 01:03+0000\n"
+"POT-Creation-Date: 2026-12-30 01:10+0000\n"
 "PO-Revision-Date: 2015-02-24 23:16+0100\n"
 "Last-Translator: Samir Ribić <megaribi@epn.ba>\n"
 "Language-Team: Bosnian\n"
@@ -944,8 +944,8 @@ msgid "Comment"
 msgstr "Komentar"
 
 #: smb4k/smb4knetworkbrowserdockwidget.cpp:101
-#: smb4k/smb4knetworkbrowserdockwidget.cpp:390
-#: smb4k/smb4knetworkbrowserdockwidget.cpp:456
+#: smb4k/smb4knetworkbrowserdockwidget.cpp:388
+#: smb4k/smb4knetworkbrowserdockwidget.cpp:454
 #, kde-format
 msgid "Scan Netwo&rk"
 msgstr "Skeniraj mrežu"
@@ -1031,23 +1031,23 @@ msgid "&Unmount"
 msgstr "&Demontirati"
 
 #: smb4k/smb4knetworkbrowserdockwidget.cpp:221
-#: smb4k/smb4knetworkbrowserdockwidget.cpp:969
+#: smb4k/smb4knetworkbrowserdockwidget.cpp:967
 #, kde-format
 msgid "Ctrl+M"
 msgstr ""
 
-#: smb4k/smb4knetworkbrowserdockwidget.cpp:407
-#: smb4k/smb4knetworkbrowserdockwidget.cpp:419
+#: smb4k/smb4knetworkbrowserdockwidget.cpp:405
+#: smb4k/smb4knetworkbrowserdockwidget.cpp:417
 #, kde-format
 msgid "Scan Compute&r"
 msgstr "Skeniraj Compjute&r"
 
-#: smb4k/smb4knetworkbrowserdockwidget.cpp:444
+#: smb4k/smb4knetworkbrowserdockwidget.cpp:442
 #, kde-format
 msgid "Scan Wo&rkgroup"
 msgstr "Skeniraj  Ra&rdnugrupu"
 
-#: smb4k/smb4knetworkbrowserdockwidget.cpp:971
+#: smb4k/smb4knetworkbrowserdockwidget.cpp:969
 #: smb4k/smb4ksharesviewdockwidget.cpp:177
 #, kde-format
 msgid "Ctrl+U"
