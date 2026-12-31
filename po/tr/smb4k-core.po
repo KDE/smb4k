@@ -12,7 +12,7 @@ msgstr ""
 "Project-Id-Version: extragear-network-kde4\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-25 01:03+0000\n"
-"PO-Revision-Date: 2026-12-29 22:51+0300\n"
+"PO-Revision-Date: 2026-12-30 17:05+0300\n"
 "Last-Translator: Emir SARI <emir_sari@icloud.com>\n"
 "Language-Team: Turkish <kde-l10n-tr@kde.org>\n"
 "Language: tr\n"
@@ -584,7 +584,7 @@ msgstr ""
 #: smb4k.kcfg:237
 #, kde-format
 msgid "Synchronization prefix:"
-msgstr "Eşzamanlama öneki:"
+msgstr "Eşzamanlama ön eki:"
 
 #. i18n: ectx: whatsthis, entry (RsyncPrefix), group (Synchronization)
 #: smb4k.kcfg:238
@@ -595,7 +595,7 @@ msgid ""
 "elsewhere, you will be able to choose a different path before the actual "
 "synchronization begins."
 msgstr ""
-"Bu önek altında, eşleme için hedef dizin oluşturulacaktır. Bununla beraber, "
+"Bu ön ek altında, eşleme için hedef dizin oluşturulacaktır. Bununla beraber, "
 "eğer belirli bir paylaşımın verilerini başka bir yerde depolamak "
 "istiyorsanız gerçek eşleme başlamadan önce farklı bir yol seçebilirsiniz."
 
@@ -775,10 +775,10 @@ msgid ""
 "no file should be skipped. The default list of suffixes will be replaced by "
 "this list. For further details, see the manual page of rsync."
 msgstr ""
-"Sıkıştırılmayacak dosya soneklerinin listesinin üzerine yazın (--skip-"
+"Sıkıştırılmayacak dosya son eklerinin listesinin üzerine yazın (--skip-"
 "compress=LİSTE). LİSTE, eğik çizgilerle ayrılmış bir veya daha fazla dosya "
-"soneki (nokta olmadan) olmalıdır. Hiçbir dosyanın atlanmaması gerektiğini "
-"belirtmek için boş bir dizge belirtebilirsiniz. Varsayılan sonekler listesi "
+"son eki (nokta olmadan) olmalıdır. Hiçbir dosyanın atlanmaması gerektiğini "
+"belirtmek için boş bir dizge belirtebilirsiniz. Varsayılan son ekler listesi "
 "bu liste ile değiştirilecektir. Daha fazla ayrıntı için rsync’in kılavuz "
 "sayfasına bakın."
 
@@ -1690,8 +1690,8 @@ msgid ""
 msgstr ""
 "Yedekleme yapın (-b --backup). Bu seçenekle önceden var olan hedefteki "
 "dosyalar silindi veya aktarıldı olarak yeniden adlandırılır. --backup-"
-"dir=DİZİN ve --suffix=SONEK kullanarak yedeklenmiş dosyaların nereye gittiği "
-"ve son ek olarak ne eklendiğini denetleyebilirsiniz."
+"dir=DİZİN ve --suffix=SON-EK kullanarak yedeklenmiş dosyaların nereye "
+"gittiği ve son ek olarak ne eklendiğini denetleyebilirsiniz."
 
 #. i18n: ectx: label, entry (UseBackupSuffix), group (Synchronization)
 #: smb4k.kcfg:583
@@ -1703,7 +1703,7 @@ msgstr "Yedekleme son eki:"
 #: smb4k.kcfg:584
 #, kde-format
 msgid "Use this suffix for backups (--suffix=SUFFIX)."
-msgstr "Yedeklemeler için bu soneki kullan (--suffix=SONEK)."
+msgstr "Yedeklemeler için bu son eki kullan (--suffix=SON-EK)."
 
 #. i18n: ectx: label, entry (BackupSuffix), group (Synchronization)
 #: smb4k.kcfg:588
